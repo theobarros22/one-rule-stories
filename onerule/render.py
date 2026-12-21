@@ -22,7 +22,7 @@ def _upstream():
     import studio
 
     def load():
-        lib = ct.CDLL(str(library.target() if library.target().is_file() else library.build()))
+        lib = ct.CDLL(str(library.build() if library.stale() else library.target()))
         lib.texture_id.argtypes, lib.texture_id.restype = (ct.c_char_p, ct.c_int), None
         lib.prepare.argtypes = (ct.c_int, ct.c_float)
         lib.camera.restype = lib.geometry.restype = ct.c_void_p
@@ -30,6 +30,40 @@ def _upstream():
         return lib
     director.library = studio.library = load
     return director, studio
+
+
+SPOKEN, WAITING, OUTLINE = "#ffd21f", "#ffffff", "#171319"
+
+
+def _labels(plan):
+    """{frame: (picture, position)}. Captions in capitals, with the word being spoken in yellow."""
+    from PIL import Image, ImageDraw, ImageFont
+    big, out = 3, {}  # drawn three times larger, then reduced, for clean edges
+    font_file = os.environ.get("B6_FONT", "src/ArchivoBlack.ttf")
+    for cue in plan.cues:
+        words = [w["text"].rstrip(",:;").upper() for w in cue["words"]]
+        size = plan.width * (0.045 if plan.wide else 0.064)
+        while True:
+            font = ImageFont.truetype(font_file, round(size * big))
+            widths, gap, edge = [font.getlength(w) for w in words], font.getlength(" ") * 1.1, round(0.1 * font.size)
+            total = sum(widths) + gap * (len(words) - 1)
+            if total <= plan.width * big * 0.86:
+                break
+            size *= 0.94
+        ascent, descent = font.getmetrics()
+        first, last = round(cue["start"] * FPS), min(round(cue["end"] * FPS), plan.n)
+        begins = [first] + [round(w["start"] * FPS) for w in cue["words"][1:]] + [last]
+        for i in range(len(words)):
+            tile = Image.new("RGBA", (round(total) + 2 * edge + 12, ascent + descent + 2 * edge + 12))
+            draw, x = ImageDraw.Draw(tile), edge + 6
+            for j, word in enumerate(words):
+                draw.text((x, edge + 6), word, font=font, fill=SPOKEN if i == j else WAITING, stroke_width=edge, stroke_fill=OUTLINE)
+                x += widths[j] + gap
+            tile = tile.resize((tile.width // big, tile.height // big), Image.Resampling.LANCZOS)
+            place = (plan.width - tile.width) // 2, round(plan.height * (0.838 if plan.wide else 0.735) - tile.height / 2)
+            for f in range(begins[i], min(begins[i + 1], last)):
+                out[f] = tile, place
+    return out
 
 
 def _rig_plan(studio):
@@ -49,6 +83,10 @@ def _rig_plan(studio):
             return self._lib.finishShot()
 
     class RigPlan(studio.Plan):
+        def __init__(self, folder, short, *args, **options):
+            super().__init__(folder, short, *args, **options)
+            self.labels = _labels(self)
+
         def frame(self, lib, t):
             shot = next(s for s in reversed(self.shots) if s["start"] <= t)
             rigs = [o for o in shot["objects"] if "rig" in o]
@@ -139,7 +177,7 @@ def film(project, out, cache, short=1080, aa=1):
     doc = json.loads((project / "shots.json").read_text(encoding="utf-8"))
     meta = json.loads((project / "project.json").read_text(encoding="utf-8"))
     cues = json.loads((project / "captions.json").read_text(encoding="utf-8"))
-    code = digest([(HERE / n).read_text(encoding="utf-8") for n in ("rig.py", "render.py", "native/rig.h")]
+    code = digest([(HERE / n).read_text(encoding="utf-8") for n in ("rig.py", "render.py", "library.py", "native/rig.h")]
                   + [(STUDIO / "studio.py").read_text(encoding="utf-8")])
     cuts = [round(s["start"] * FPS) for s in doc["shots"]] + [round(meta["duration"] * FPS)]
     cache.mkdir(parents=True, exist_ok=True)

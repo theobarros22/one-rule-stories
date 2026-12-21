@@ -91,6 +91,9 @@ def _camera(stage, sheet, index, shot, t0, t1, az, at, lifts, tracks, where):
     lift = lifts.get(focus, (0.0, 0.0))
     follow = tracks.get(focus) or next(iter(tracks.values()), None) if move == "follow" else None
     adjust = shot.get("wide_adjust", {})
+    # A slow arc around the subject, so the scenery slides behind it. It passes the sheet's angle halfway through the
+    # shot and changes side at every cut. Close framings get less: the face has to stay readable.
+    swing = min(0.2, 0.06 * (t1 - t0)) * (0.45 if span < 1.6 else 1.0) * (1 if index % 2 else -1) * shot.get("arc", 1)
 
     def view(factor, dz=0.0, daz=0.0):
         if follow:
@@ -99,8 +102,9 @@ def _camera(stage, sheet, index, shot, t0, t1, az, at, lifts, tracks, where):
             return camera(rail["aim"], rail["span"], distance, rail["az"], rail["el"], blur, light=light)
         a = [base[0], base[1], base[2] + height + dz + lift[0]]
         b = [base[0], base[1], base[2] + height + dz + lift[1] + (0.6 if move == "rise" else 0.0)]
+        turn = key(t0, az + daz - swing, t1, az + daz + swing, e="linear") if swing else az + daz
         return camera(key(t0, a, t1, b), key(t0, span * zoom[0] * factor, t1, span * zoom[1] * factor), distance,
-                      az + daz, tilt, blur, light=light)
+                      turn, tilt, blur, light=light)
 
     c = view(1.0)
     args = [c.pop(k) for k in ("aim", "span", "distance", "azimuth", "elevation", "blur", "roll", "light")]

@@ -5,9 +5,11 @@
   python -m onerule frames  SHEET.json OUT.jpg         two frames per shot, to judge the staging before rendering
   python -m onerule approve SHEET.json --by NAME       record a person's approval; any later edit cancels it
   python -m onerule align   SHEET.json VOICE WORDS     find the time of every word in your narration (English)
+  python -m onerule voice   SHEET.json VOICE.wav WORDS --voice am_michael     speak the story with a free offline voice
   python -m onerule render  SHEET.json OUT.mp4         render (only the shots that changed since last time)
 """
 import argparse
+import json
 from functools import partial
 from pathlib import Path
 
@@ -21,6 +23,12 @@ def main():
     p.add_argument("sheet", type=Path)
     p.add_argument("voice", type=Path)
     p.add_argument("words", type=Path)
+    p = sub.add_parser("voice")
+    p.add_argument("sheet", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("words", type=Path)
+    p.add_argument("--voice", default="am_michael", help="am_michael, af_heart (English), pm_alex, pf_dora (Portuguese), ...")
+    p.add_argument("--speed", type=float, default=1.0)
     for name in ("check", "table", "approve", "frames", "render"):
         p = sub.add_parser(name)
         p.add_argument("sheet", type=Path)
@@ -51,8 +59,12 @@ def main():
     elif a.command == "approve":
         sh.approve(a.sheet, sheet, a.by)
         print(f"approved by {a.by}")
+    elif a.command == "voice":
+        from .voice import narrate
+        words = narrate(sheet, a.out, a.voice, a.speed)
+        a.words.write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{a.out}: {len(words)} words, last one ends at {words[-1]['end']:.2f} s")
     elif a.command == "align":
-        import json
         from .align import align
         if not a.voice.is_file():
             raise SystemExit(f"audio file not found: {a.voice}")

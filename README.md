@@ -90,10 +90,10 @@ cd one-rule-stories
 Read the example, look at two frames from each shot, approve it, and render it:
 
 ```bash
-.venv/bin/python -m onerule table   examples/lost-things-float/sheet.json
-.venv/bin/python -m onerule frames  examples/lost-things-float/sheet.json frames.jpg
-.venv/bin/python -m onerule approve examples/lost-things-float/sheet.json --by "Your name"
-.venv/bin/python -m onerule render  examples/lost-things-float/sheet.json example.mp4 --short 540
+./story table   examples/lost-things-float/sheet.json
+./story frames  examples/lost-things-float/sheet.json frames.jpg
+./story approve examples/lost-things-float/sheet.json --by "Your name"
+./story render  examples/lost-things-float/sheet.json example.mp4 --short 540
 ```
 
 Drop `--short 540` for the final `1080 × 1920`. Add `--ratio 16:9` for a horizontal version of the same story.
@@ -123,19 +123,28 @@ It writes the sheet, inspects the preview frames, fixes what does not read, and 
 
 ### Add your narration
 
-Record the words in `say`, or use any voice tool whose license lets you publish the result. Then:
+Record the words in `say`, use any voice tool whose license lets you publish the result, or let the free voice read it.
+[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) runs on your computer, after one 200 MB download:
 
 ```bash
-.venv/bin/python -m pip install pocketsphinx      # once; with uv: uv pip install --python .venv pocketsphinx
-.venv/bin/python -m onerule align  sheet.json voice.mp3 words.json     # English; see the docs for other languages
-.venv/bin/python -m onerule render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
+./setup.sh voice     # once
+./story voice  sheet.json voice.wav words.json --voice am_michael     # pm_alex or pf_dora for Portuguese
+./story render sheet.json video.mp4 --voice voice.wav --words words.json
+```
+
+With your own recording, `align` finds the words:
+
+```bash
+./story align  sheet.json voice.mp3 words.json     # English; see the docs for other languages
+./story render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
 ```
 
 ## What it cannot do yet
 
 - Five characters and four worlds. Only the street gets dark at night.
 - No lip sync. Characters act with face and body while a narrator speaks.
-- Tested on Linux only. It should run on macOS and on Windows through Git Bash or WSL, but nobody has confirmed it.
+- Setup and a short render are tested on Linux, macOS and Windows at every change, on machines without a real graphics card.
+  Reports from computers with one are welcome.
 - `align` understands English only.
 
 If one of these bothers you, [help is welcome](CONTRIBUTING.md).

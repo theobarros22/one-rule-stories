@@ -2,14 +2,54 @@ name: tests
 on: [push, pull_request]
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash   # Git Bash on Windows, as in the README
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg (and a software Vulkan driver on Linux)
+        run: |
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update && sudo apt-get install -y ffmpeg mesa-vulkan-drivers ;;
+            Windows) choco install ffmpeg -y --no-progress ;;
+            macOS) brew install ffmpeg ;;
+          esac
       - run: ./setup.sh
-      - run: .venv/bin/python -m unittest discover tests
+      - name: Unit tests
+        run: |
+          python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
+          "$python" -m unittest discover tests
+      - name: Contact sheet of two shots, compared with a reference
+        run: |
+          python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
+          mkdir smoke
+          "$python" tests/shorten.py smoke/two.json 2
+          ./story table smoke/two.json
+          ./story frames smoke/two.json smoke/frames.jpg
+          "$python" tests/looks_right.py smoke/frames.jpg
+      - name: Approve and render half a second
+        run: |
+          python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
+          "$python" tests/shorten.py smoke/half.json 1 0.5
+          if ./story render smoke/half.json smoke/video.mp4 --short 180; then echo "rendered without approval"; exit 1; fi
+          ./story approve smoke/half.json --by "CI"
+          ./story render smoke/half.json smoke/video.mp4 --short 180
+          ./story render smoke/half.json smoke/again.mp4 --short 180 | grep "0 of 1 shots"
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames smoke/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ matrix.os }}
+          path: |
+            smoke/frames.jpg
+            smoke/video.mp4

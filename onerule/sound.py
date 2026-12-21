@@ -15,7 +15,7 @@ def mix(sheet, folder, starts, duration, out, voice=None, music=None, music_db=-
         chains.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,{chain.replace('LOOP,', '')}[a{n}]")
         labels.append(f"[a{n}]")
     if voice:
-        source(voice, f"atrim=0:{duration}")
+        source(voice, f"atrim=0:{duration},apad=whole_dur={duration}")
     if music:
         source(music, f"LOOP,atrim=0:{duration},volume={music_db}dB,afade=t=out:st={max(0, duration - 2.5)}:d=2.5")
     for shot, t in zip(sheet["shots"], starts):

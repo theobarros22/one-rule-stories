@@ -2,11 +2,13 @@
 import copy
 import json
 import math
+import subprocess
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 
-from onerule import rig, scene, sheet as sh
+from onerule import rig, scene, sheet as sh, sound, voice
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = sorted(ROOT.glob("examples/*/sheet.json"))
@@ -99,6 +101,20 @@ class Sheets(unittest.TestCase):
     def test_captions_never_overlap(self):
         cues = sh.captions(sh.timing(self.sheet)[2])
         self.assertTrue(all(a["end"] <= b["start"] + 1e-9 for a, b in zip(cues, cues[1:])))
+
+    def test_free_voice_word_times(self):
+        self.assertEqual(voice.sentences("Keys. Hats. One left shoe."), [["Keys."], ["Hats."], ["One", "left", "shoe."]])
+        times = voice.spread(["One", "left", "shoe."], [2, 4, 2], 1.0, 2.0)
+        self.assertEqual([w["start"] for w in times] + [times[-1]["end"]], [1.0, 1.25, 1.75, 2.0])
+
+    def test_sound_covers_the_picture(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for length in (5.93, 6.4):  # a voice that ends before the picture, and one that ends after it
+                spoken, out = Path(folder) / "voice.wav", Path(folder) / "mix.wav"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=300:r=24000:d={length}", str(spoken)], check=True)
+                sound.mix(dict(shots=[]), folder, [], 6.0, out, voice=spoken)
+                with wave.open(str(out)) as f:
+                    self.assertAlmostEqual(f.getnframes() / f.getframerate(), 6.0, delta=1 / 30)
 
 
 if __name__ == "__main__":

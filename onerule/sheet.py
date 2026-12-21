@@ -18,7 +18,7 @@ HEIGHTS = {"eye": 0.08, "high": 0.45, "low": -0.04}
 CAMERA_MOVES = ("still", "push_in", "pull_back", "follow", "rise")
 ACTIONS = ("stand", "walk", "run", "sit", "hug", "float")
 SHOT_FIELDS = {"id", "what", "framing", "angle", "camera_height", "camera_move", "focus", "aim_height", "seconds", "emotion",
-               "say", "world", "light", "actors", "props", "sounds", "wide_adjust", "note"}
+               "say", "world", "light", "actors", "props", "sounds", "wide_adjust", "note", "arc"}
 ACTOR_FIELDS = {"who", "does", "at", "from", "to", "with", "emotion", "their_emotion", "look", "begin", "end", "facing",
                 "change", "bench", "lift", "reach", "dx", "dy"}
 PROP_FIELDS = {"kind", "at", "height", "color", "bob", "begin", "dx", "dy", "size"}
@@ -85,6 +85,9 @@ def problems(sheet):
         choice(sid, shot, "angle", ANGLES, "front")
         choice(sid, shot, "camera_height", HEIGHTS, "eye")
         choice(sid, shot, "camera_move", CAMERA_MOVES, "still")
+        arc = shot.get("arc", 1)
+        if isinstance(arc, bool) or not isinstance(arc, (int, float)) or abs(arc) > 3:
+            out.append(f"{sid}: arc must be a number from -3 to 3 (0 = no arc)")
         light = shot.get("light", "day")
         if not isinstance(light, (int, float)) and light not in LIGHT:
             out.append(f"{sid}: light must be one of {list(LIGHT)} or a number")
@@ -220,7 +223,8 @@ def captions(words, limit=17):
             line = []
     if line:
         groups.append(line)
-    out = [dict(text=" ".join(w["text"] for w in g).rstrip(",:;"), start=g[0]["start"], end=g[-1]["end"]) for g in groups]
+    out = [dict(text=" ".join(w["text"] for w in g).rstrip(",:;"), start=g[0]["start"], end=g[-1]["end"],
+                words=[dict(text=w["text"], start=w["start"]) for w in g]) for g in groups]
     for a, b in zip(out, out[1:]):
         a["end"] = min(max(a["end"], a["start"] + 0.5), b["start"])
     return out
