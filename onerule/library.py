@@ -50,4 +50,4 @@ def build():
 
 
 if __name__ == "__main__":
-    print("built", build())
+    print("built", build()) if stale() else print("already built", target())

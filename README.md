@@ -32,6 +32,38 @@
 
 ---
 
+## 🎬 Clone the format of a viral short
+
+**Give it a video you admire. Get an original one with the same rhythm.** Eight Claude Code agents take it from the reference to a folder
+that is ready to post, and stop for your answer three times on the way.
+
+```bash
+./setup.sh studio
+claude
+> /clone-format reference.mp4
+```
+
+| | |
+|---|---|
+| 1. **Measure** | Every cut, the length of every shot, the movement, the loudness |
+| 2. **Write** | Three new ideas with the same structure. You choose one |
+| 3. **Stage** | Shots, acting and camera, with two frames of each. Nothing renders before your yes |
+| 4. **Render** | On your computer, then compared with the reference, number by number |
+| 5. **Pack** | Video, cover, subtitles, post text and a list of checks. You post it |
+
+It clones the **format**: rhythm, structure, movement. The story, characters, lines, voice and music are new, because the old ones belong
+to someone. Meet the agents and see how it measures in **[Clone a format](docs/CLONE_A_FORMAT.md)**.
+
+### Made with this engine
+
+| **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |
+|:---:|:---:|:---:|
+| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](examples/lost-things-float/sheet.json) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](examples/lies-make-you-shorter/sheet.json) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](examples/a-mala-do-segredo/sheet.json) |
+
+Original stories. Click one to open the sheet it was made from.
+
+---
+
 ## 🔥 Why One-Rule Stories? Real Format Proof (20.5M+ Real Views)
 
 > **Ride the new Claude Opus 5.6 release and monetize viral 3D Shorts, Reels & TikTok — without paying per-video AI video API fees.**

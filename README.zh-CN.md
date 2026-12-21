@@ -32,6 +32,28 @@
 
 ---
 
+## 🎬 克隆爆款短片的"格式"
+
+**给它一条你欣赏的视频，得到一条节奏相同的原创短片。** 八个 Claude Code 智能体从参考视频一路做到可发布的文件夹，途中三次停下来等你确认。
+
+```bash
+./setup.sh studio
+claude
+> /clone-format reference.mp4
+```
+
+克隆的是**格式**：节奏、结构、运动。故事、角色、台词、配音和音乐全部重新创作。详见 **[Clone a format](docs/CLONE_A_FORMAT.md)**（英文）。
+
+### 由本引擎制作
+
+| **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |
+|:---:|:---:|:---:|
+| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](examples/lost-things-float/sheet.json) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](examples/lies-make-you-shorter/sheet.json) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](examples/a-mala-do-segredo/sheet.json) |
+
+Original stories. Click one to open the sheet it was made from.
+
+---
+
 ## 🔥 借势全新 Opus 5.6，打造海外变现爆款动画（真实 2050 万+ 播放验证）
 
 > 以下展示**同类型真实单规则动画的实际播放量**（不虚标数据），并适配面向全球 Shorts、Reels 与 TikTok 的英文字幕模式：

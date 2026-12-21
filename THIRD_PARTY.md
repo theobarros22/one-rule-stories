@@ -45,7 +45,7 @@ The license text is in its folder, next to the font.
 
 ## Python packages
 
-Installed by `setup.sh`, not included here: wgpu, numpy, resvg-py, Pillow, pocketsphinx and, where there is no C++ compiler, ziglang, each under its own license.
+Installed by `setup.sh`, not included here: wgpu, numpy, resvg-py, Pillow, pocketsphinx and, where there is no C++ compiler, ziglang. `./setup.sh studio` adds opencv-python-headless. Each is under its own license.
 
 ## Kokoro (optional)
 

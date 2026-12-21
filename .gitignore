@@ -4,3 +4,5 @@ vendor/
 onerule/bin/
 __pycache__/
 *.mp4
+stories/
+!docs/videos/*.mp4

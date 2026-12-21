@@ -8,7 +8,9 @@ import unittest
 import wave
 from pathlib import Path
 
-from onerule import rig, scene, sheet as sh, sound, voice
+import numpy as np
+
+from onerule import pack, rig, scene, sheet as sh, sound, study, voice
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = sorted(ROOT.glob("examples/*/sheet.json"))
@@ -115,6 +117,24 @@ class Sheets(unittest.TestCase):
                 sound.mix(dict(shots=[]), folder, [], 6.0, out, voice=spoken)
                 with wave.open(str(out)) as f:
                     self.assertAlmostEqual(f.getnframes() / f.getframerate(), 6.0, delta=1 / 30)
+
+
+class Studio(unittest.TestCase):
+    def test_cuts_are_found_and_movement_is_not_a_cut(self):
+        noise = np.random.default_rng(1).integers(0, 255, (3, 40, 90, 3), np.uint8).repeat(8, 1).repeat(4, 2)
+        shots = [np.stack([np.roll(noise[k], i, 1)[:study.H, :study.W] for i in range(n)]) for k, n in enumerate((20, 31, 12))]
+        self.assertEqual(study.cuts(np.concatenate(shots)), [0, 20, 51])
+
+    def test_subtitles(self):
+        self.assertEqual(pack.srt([dict(text="Hi.", start=0.5, end=61.25)]), "1\n00:00:00,500 --> 00:01:01,250\nHi.\n")
+
+    def test_every_agent_has_a_name_and_a_place_in_the_docs(self):
+        guide = (ROOT / "docs/CLONE_A_FORMAT.md").read_text(encoding="utf-8")
+        agents = sorted((ROOT / ".claude/agents").glob("*.md"))
+        self.assertEqual(len(agents), 8)
+        for path in agents:
+            self.assertIn(f"\nname: {path.stem}\n", path.read_text(encoding="utf-8"))
+            self.assertIn(path.stem, guide)
 
 
 if __name__ == "__main__":

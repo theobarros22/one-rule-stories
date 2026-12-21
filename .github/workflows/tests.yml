@@ -47,6 +47,12 @@ jobs:
           ./story render smoke/half.json smoke/video.mp4 --short 180
           ./story render smoke/half.json smoke/again.mp4 --short 180 | grep "0 of 1 shots"
           ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames smoke/video.mp4
+      - name: Studio tools
+        run: |
+          ./setup.sh studio
+          ./story study smoke/video.mp4 smoke/study
+          if ./story pack smoke/half.json smoke/video.mp4 smoke/ready; then echo "packed a silent, tiny video"; exit 1; fi
+          grep "NOT READY" smoke/ready/checks.txt
       - uses: actions/upload-artifact@v4
         with:
           name: smoke-${{ matrix.os }}

@@ -32,6 +32,38 @@
 
 ---
 
+## 🎬 Clone o formato de um vídeo viral
+
+**Entregue um vídeo que você admira. Receba um original com o mesmo ritmo.** Oito agentes do Claude Code vão da referência até uma pasta
+pronta para postar, e param três vezes no caminho para ouvir a sua resposta.
+
+```bash
+./setup.sh studio
+claude
+> /clone-format referencia.mp4
+```
+
+| | |
+|---|---|
+| 1. **Medir** | Cada corte, a duração de cada plano, o movimento, o volume |
+| 2. **Escrever** | Três ideias novas com a mesma estrutura. Você escolhe uma |
+| 3. **Encenar** | Planos, atuação e câmera, com dois quadros de cada. Nada renderiza antes do seu sim |
+| 4. **Renderizar** | No seu computador, e depois comparar com a referência, número por número |
+| 5. **Empacotar** | Vídeo, capa, legendas, texto do post e uma lista de checagens. Quem posta é você |
+
+O que se clona é o **formato**: ritmo, estrutura, movimento. História, personagens, falas, voz e música são novos, porque os antigos têm
+dono. Conheça os agentes e as medições em **[Clone a format](docs/CLONE_A_FORMAT.md)** (em inglês).
+
+### Feitos com este motor
+
+| **A mala do segredo** | **Lost things float** (inglês) | **Every lie makes you shorter** (inglês) |
+|:---:|:---:|:---:|
+| [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="Um homem ao lado de uma mala maior do que ele">](examples/a-mala-do-segredo/sheet.json) | [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objetos flutuam sobre a rua e depois o narrador flutua também">](examples/lost-things-float/sheet.json) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="Um prefeito minúsculo ao lado do vizinho, e o narrador minúsculo tentando alcançar uma chave">](examples/lies-make-you-shorter/sheet.json) |
+
+Histórias originais. Clique em uma para abrir a ficha que deu origem a ela.
+
+---
+
 ## 🔥 Aproveite o Lançamento do Opus 5.6 & Monetize Animações Virais (20,5M+ Views Reais)
 
 > **Transforme ideias de "uma única regra estranha" em canais monetizados de Shorts, Reels e TikTok em inglês — pagando R$ 0 por vídeo renderizado.**
