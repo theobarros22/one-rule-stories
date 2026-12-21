@@ -9,7 +9,7 @@
 *In this town, whatever gets lost floats into the air until someone comes back for it.*
 
 <!-- DEMO VIDEO: the full demo with narration goes here, linked from docs/images/demo-poster.png -->
-<p align="center"><img src="docs/images/example.gif" width="270" alt="The example story: lost things float over a street, and then the narrator starts to float too"></p>
+<p align="center"><img src="docs/images/example.gif" width="250" alt="The example story: lost things float over a street, and then the narrator starts to float too"></p>
 <p align="center"><i>The example in this repository, rendered by this engine. Its shot sheet was written with Claude Opus 5.6.</i></p>
 
 [Português](README.pt-BR.md) · [The shot sheet](docs/SHOT_SHEET.md) · [Contributing](CONTRIBUTING.md) · [Credits](THIRD_PARTY.md)
@@ -45,7 +45,8 @@ Read the example, look at two frames from each shot, approve it and render it:
 
 Drop `--short 540` for the final 1080 x 1920. Add `--ratio 16:9` for a horizontal version of the same story.
 
-No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower.
+No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower:
+the 33-second example took 5 min 18 s at 540p on a 4-core cloud machine.
 
 ## Make your own story
 
@@ -73,6 +74,7 @@ It writes the sheet, looks at the frames, fixes what does not read, and waits fo
 Record the words in `say`, or use any voice tool whose license lets you publish the result. Then:
 
 ```bash
+.venv/bin/python -m pip install pocketsphinx      # once; with uv: uv pip install --python .venv pocketsphinx
 .venv/bin/python -m onerule align  sheet.json voice.mp3 words.json     # English; see the docs for other languages
 .venv/bin/python -m onerule render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
 ```

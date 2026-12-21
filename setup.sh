@@ -28,4 +28,4 @@ else
   .venv/bin/pip install -q -r "$UP/$SKILL/assets/b6/studio/requirements.txt"
 fi
 .venv/bin/python -B -m onerule.library
-echo "Ready. Try: .venv/bin/python -m onerule render examples/lost-things-float/sheet.json out.mp4 --short 540"
+echo "Ready. Try: .venv/bin/python -m onerule frames examples/lost-things-float/sheet.json frames.jpg"

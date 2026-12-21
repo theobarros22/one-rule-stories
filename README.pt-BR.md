@@ -4,7 +4,7 @@
 
 *Nesta cidade, tudo o que se perde flutua no ar até alguém voltar para buscar.*
 
-<p align="center"><img src="docs/images/example.gif" width="270" alt="A história de exemplo: coisas perdidas flutuam sobre a rua, até que o narrador também começa a flutuar"></p>
+<p align="center"><img src="docs/images/example.gif" width="250" alt="A história de exemplo: coisas perdidas flutuam sobre a rua, até que o narrador também começa a flutuar"></p>
 <p align="center"><i>O exemplo deste repositório, renderizado por este motor. A ficha de planos foi escrita com o Claude Opus 5.6.</i></p>
 
 [English](README.md) · [A ficha de planos](docs/SHOT_SHEET.md) · [Como colaborar](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md)
@@ -41,7 +41,8 @@ Leia o exemplo, veja dois quadros de cada plano, aprove e renderize:
 
 Tire o `--short 540` para o final em 1080 x 1920. Use `--ratio 16:9` para a versão horizontal da mesma história.
 
-Sem placa de vídeo? No Ubuntu, `sudo apt install mesa-vulkan-drivers` desenha pelo processador. Funciona, só é mais lento.
+Sem placa de vídeo? No Ubuntu, `sudo apt install mesa-vulkan-drivers` desenha pelo processador. Funciona, só é mais lento:
+o exemplo de 33 segundos levou 5 min 18 s em 540p numa máquina de nuvem com 4 núcleos.
 
 ## Faça a sua história
 
