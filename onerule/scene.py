@@ -94,6 +94,9 @@ def _camera(stage, sheet, index, shot, t0, t1, az, at, lifts, tracks, where):
     # A slow arc around the subject, so the scenery slides behind it. It passes the sheet's angle halfway through the
     # shot and changes side at every cut. Close framings get less: the face has to stay readable.
     swing = min(0.2, 0.06 * (t1 - t0)) * (0.45 if span < 1.6 else 1.0) * (1 if index % 2 else -1) * shot.get("arc", 1)
+    # On the street, looking from further left than this puts a pole right in front of the lens.
+    if shot["world"] == "street" and shot.get("angle") == "three_quarter_left":
+        az = max(az, abs(swing) - 0.38)
 
     def view(factor, dz=0.0, daz=0.0):
         if follow:

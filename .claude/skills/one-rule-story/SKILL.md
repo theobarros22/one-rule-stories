@@ -25,6 +25,7 @@ You write the shot sheet. The person approves it. The engine draws exactly what 
 
 ## Staging facts
 
+- The camera circles a little in every shot. If a pole or wall enters the frame, set `"arc"` to a negative or smaller number.
 - Characters always face the camera like paper dolls; `look` turns them left or right **on screen**.
 - In the `street` world keep people between x -1.5 and 1.5 and y 13 to 15. Only the street gets dark at night.
 - `fay` turns blue in the street world. Use her in the garden.
@@ -33,9 +34,10 @@ You write the shot sheet. The person approves it. The engine draws exactly what 
 
 ## Sound
 
-The engine adds no sound of its own. When the person has a narration file whose words match `say`:
+With no recording, `./setup.sh voice` once and then `./story voice SHEET voice.wav words.json --voice am_michael` (Portuguese: `pm_alex`)
+speaks the story for free. The engine adds no sound of its own. When the person has a narration file whose words match `say`:
 
-1. `onerule align SHEET voice.mp3 words.json` finds the time of every word (English). Other languages need word times from the voice tool.
+1. `./story align SHEET voice.mp3 words.json` finds the time of every word (English). Other languages need word times from the voice tool.
 2. Pass `--voice voice.mp3 --words words.json` to `frames` and `render`. Cuts and captions then follow the voice.
 3. Changing `say` after recording means recording again.
 

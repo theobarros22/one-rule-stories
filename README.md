@@ -53,6 +53,14 @@ Drop `--short 540` for the final 1080 x 1920. Add `--ratio 16:9` for a horizonta
 No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower:
 the 33-second example took 5 min 5 s at 540p on a 4-core cloud machine.
 
+## The example stories
+
+| Sheet | The rule | Voice used |
+|---|---|---|
+| [lost-things-float](examples/lost-things-float/sheet.json) | Whatever gets lost floats until someone comes back for it | `am_michael` |
+| [lies-make-you-shorter](examples/lies-make-you-shorter/sheet.json) | Every lie makes the liar a little shorter | `am_michael`, `--speed 0.95` |
+| [a-mala-do-segredo](examples/a-mala-do-segredo/sheet.json) (Portuguese) | Whoever keeps a secret carries a suitcase as big as the secret | `pm_alex`, `--speed 0.95` |
+
 ## Make your own story
 
 **With Claude Code.** Open this folder and say what you want. The skill in `.claude/skills` teaches it the whole process:

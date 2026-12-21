@@ -49,6 +49,12 @@ Tire o `--short 540` para o final em 1080 x 1920. Use `--ratio 16:9` para a vers
 Sem placa de vídeo? No Ubuntu, `sudo apt install mesa-vulkan-drivers` desenha pelo processador. Funciona, só é mais lento:
 o exemplo de 33 segundos levou 5 min 5 s em 540p numa máquina de nuvem com 4 núcleos.
 
+## As histórias de exemplo
+
+- [a-mala-do-segredo](examples/a-mala-do-segredo/sheet.json), em português: quem guarda um segredo carrega uma mala do tamanho dele.
+- [lost-things-float](examples/lost-things-float/sheet.json), em inglês: o que se perde flutua até alguém voltar para buscar.
+- [lies-make-you-shorter](examples/lies-make-you-shorter/sheet.json), em inglês: cada mentira deixa quem mentiu um pouco mais baixo.
+
 ## Faça a sua história
 
 **Com o Claude Code.** Abra esta pasta e diga o que quer. A skill em `.claude/skills` ensina o processo inteiro:

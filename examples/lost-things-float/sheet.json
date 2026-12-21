@@ -11,7 +11,7 @@
   "corner": {"world": "street", "x": 0.0, "y": 13.6},
   "left_side": {"world": "street", "x": -1.1, "y": 13.6},
   "right_side": {"world": "street", "x": 1.0, "y": 13.7},
-  "far_left": {"world": "street", "x": -2.6, "y": 13.6},
+  "far_left": {"world": "street", "x": -2.2, "y": 13.6},
   "bench": {"world": "street", "x": -0.4, "y": 14.4}
  },
  "shots": [
