@@ -76,7 +76,16 @@ It writes the sheet, looks at the frames, fixes what does not read, and waits fo
 
 ### Add your narration
 
-Record the words in `say`, or use any voice tool whose license lets you publish the result. Then:
+Record the words in `say`, use any voice tool whose license lets you publish the result, or let the free voice read it.
+[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) runs on your computer, after one 200 MB download:
+
+```bash
+./setup.sh voice     # once
+./story voice  sheet.json voice.wav words.json --voice am_michael     # pm_alex or pf_dora for Portuguese
+./story render sheet.json video.mp4 --voice voice.wav --words words.json
+```
+
+With your own recording, `align` finds the words:
 
 ```bash
 ./story align  sheet.json voice.mp3 words.json     # English; see the docs for other languages

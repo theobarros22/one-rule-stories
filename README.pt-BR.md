@@ -58,7 +58,16 @@ o exemplo de 33 segundos levou 5 min 5 s em 540p numa máquina de nuvem com 4 n�
 **À mão.** Copie `examples/lost-things-float/sheet.json` e mude. O `onerule check` lista cada problema, e todos os campos estão em
 [docs/SHOT_SHEET.md](docs/SHOT_SHEET.md) (em inglês).
 
-**Narração.** O `align` acha o tempo das palavras só em inglês. Em português, passe em `--words` o arquivo de tempos da sua
+**Narração.** A voz grátis [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) roda no seu computador, depois de um
+download de 200 MB:
+
+```bash
+./setup.sh voice     # uma vez
+./story voice  ficha.json voz.wav palavras.json --voice pm_alex     # ou pf_dora
+./story render ficha.json video.mp4 --voice voz.wav --words palavras.json
+```
+
+Com a sua própria gravação, o `align` acha o tempo das palavras só em inglês. Em português, passe em `--words` o arquivo de tempos da sua
 ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
 
 ## O que ainda não faz

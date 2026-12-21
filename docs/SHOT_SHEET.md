@@ -60,5 +60,9 @@ Kinds: `key`, `hat`, `shoe`, `ball`, `suitcase`, `light`, `box`, `table`. `heigh
 ./story render SHEET.json out.mp4 --voice voice.mp3 --words words.json --music song.mp3
 ```
 
+`./story voice SHEET.json voice.wav words.json --voice pm_alex` speaks the story with Kokoro (run `./setup.sh voice` once). Its word
+times are estimates inside each sentence, off by about 0.1 s on average in our English test; in English, run `align` on the result for closer ones.
+`seconds` in a shot then means the least it lasts.
+
 `align` works offline and in English. For another language, write `words.json` from your voice tool: `[{"text": "In", "start": 0.0, "end": 0.18}, ...]`. The words must match `say`.
 The final mix aims for -14 LUFS; the narrated test of the example measured -15.

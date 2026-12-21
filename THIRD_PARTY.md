@@ -47,6 +47,12 @@ The license text is in its folder, next to the font.
 
 Installed by `setup.sh`, not included here: wgpu, numpy, resvg-py, Pillow, pocketsphinx and, where there is no C++ compiler, ziglang, each under its own license.
 
+## Kokoro (optional)
+
+`./setup.sh voice` installs [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), and `./story voice` downloads the
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) weights (Apache 2.0). It pronounces words with eSpeak NG, which is GPL software.
+None of it is included here.
+
 ## Audio
 
 No voice, music or sound effect ships with this project. You are responsible for the rights to the audio you add.
