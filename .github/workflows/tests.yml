@@ -2,14 +2,46 @@ name: tests
 on: [push, pull_request]
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash   # Git Bash on Windows, as in the README
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg (and a software Vulkan driver on Linux)
+        run: |
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update && sudo apt-get install -y ffmpeg mesa-vulkan-drivers ;;
+            Windows) choco install ffmpeg -y --no-progress ;;
+            macOS) brew install ffmpeg ;;
+          esac
       - run: ./setup.sh
-      - run: .venv/bin/python -m unittest discover tests
+      - name: Unit tests
+        run: |
+          python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
+          "$python" -m unittest discover tests
+      - name: The README, on the first two shots
+        run: |
+          mkdir smoke
+          python -c "import json; s = json.load(open('examples/lost-things-float/sheet.json', encoding='utf-8')); s['shots'] = s['shots'][:2]; json.dump(s, open('smoke/sheet.json', 'w'))"
+          ./story table smoke/sheet.json
+          ./story frames smoke/sheet.json smoke/frames.jpg
+          ./story approve smoke/sheet.json --by "CI"
+          ./story render smoke/sheet.json smoke/video.mp4 --short 270
+          ffprobe -v error -show_entries format=duration smoke/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ matrix.os }}
+          path: |
+            smoke/frames.jpg
+            smoke/video.mp4

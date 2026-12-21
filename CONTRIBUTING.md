@@ -13,7 +13,7 @@ Ideas, bug reports, new props and new stories are all welcome. For anything larg
 
 ```bash
 .venv/bin/python -m unittest discover tests
-.venv/bin/python -m onerule check examples/<name>/sheet.json
+./story check examples/<name>/sheet.json
 ```
 
 If the change affects the picture, attach a before and after made with `onerule frames`.

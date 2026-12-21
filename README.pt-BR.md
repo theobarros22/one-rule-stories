@@ -33,10 +33,10 @@ cd one-rule-stories
 Leia o exemplo, veja dois quadros de cada plano, aprove e renderize:
 
 ```bash
-.venv/bin/python -m onerule table   examples/lost-things-float/sheet.json
-.venv/bin/python -m onerule frames  examples/lost-things-float/sheet.json frames.jpg
-.venv/bin/python -m onerule approve examples/lost-things-float/sheet.json --by "Seu nome"
-.venv/bin/python -m onerule render  examples/lost-things-float/sheet.json exemplo.mp4 --short 540
+./story table   examples/lost-things-float/sheet.json
+./story frames  examples/lost-things-float/sheet.json frames.jpg
+./story approve examples/lost-things-float/sheet.json --by "Seu nome"
+./story render  examples/lost-things-float/sheet.json exemplo.mp4 --short 540
 ```
 
 Tire o `--short 540` para o final em 1080 x 1920. Use `--ratio 16:9` para a versão horizontal da mesma história.

@@ -21,9 +21,10 @@ A story is one JSON file. `onerule check` explains anything it does not understa
 | `angle` | `front`, `three_quarter_left`, `three_quarter_right`, `side_left`, `side_right` |
 | `camera_height` | `eye`, `high`, `low` |
 | `camera_move` | `still`, `push_in`, `pull_back`, `follow`, `rise` |
+| `arc` | How far the camera circles during the shot, so the scenery slides behind the subject. 1 by default, 0 to hold still, up to 3, negative for the other way. `follow` shots have their own movement |
 | `focus`, `aim_height` | Role or place the camera looks at, and the height in metres |
 | `emotion` | One emotion, or a sequence: `[["surprised", 0], ["happy", 1.2]]` |
-| `say` | The exact narrated words. They also become the captions |
+| `say` | The exact narrated words. They also become the captions, with the spoken word in yellow |
 | `seconds` | Length when there is no narration. Estimated from `say` if missing |
 | `actors`, `props`, `sounds` | See below |
 | `wide_adjust` | Small camera fixes for 16:9 only: `span`, `dz`, `angle` |
@@ -55,9 +56,8 @@ Kinds: `key`, `hat`, `shoe`, `ball`, `suitcase`, `light`, `box`, `table`. `heigh
 `"sounds": [{"file": "bell.wav", "at": 0.4, "gain": -12}]`, with paths relative to the sheet.
 
 ```bash
-.venv/bin/python -m pip install pocketsphinx        # once; with uv: uv pip install --python .venv pocketsphinx
-.venv/bin/python -m onerule align SHEET.json voice.mp3 words.json
-.venv/bin/python -m onerule render SHEET.json out.mp4 --voice voice.mp3 --words words.json --music song.mp3
+./story align SHEET.json voice.mp3 words.json
+./story render SHEET.json out.mp4 --voice voice.mp3 --words words.json --music song.mp3
 ```
 
 `align` works offline and in English. For another language, write `words.json` from your voice tool: `[{"text": "In", "start": 0.0, "end": 0.18}, ...]`. The words must match `say`.

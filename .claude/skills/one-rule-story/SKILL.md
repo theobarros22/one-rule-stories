@@ -15,8 +15,8 @@ You write the shot sheet. The person approves it. The engine draws exactly what 
    The ending must follow from the rule. Short spoken sentences, one per shot.
 3. **Sheet.** Write `stories/<name>/sheet.json`. Copy the shape of `examples/lost-things-float/sheet.json`; the fields are in
    `docs/SHOT_SHEET.md`. Every shot needs something visible that the words do not already say.
-4. **Check.** `.venv/bin/python -m onerule check SHEET`. Fix everything it lists.
-5. **Look.** `.venv/bin/python -m onerule frames SHEET frames.jpg`, then open the picture. For every shot ask: can I tell who it is,
+4. **Check.** `./story check SHEET`. Fix everything it lists.
+5. **Look.** `./story frames SHEET frames.jpg`, then open the picture. For every shot ask: can I tell who it is,
    what they feel and what is happening, at phone size? Fix props that are too small, hands hidden behind heads, and people
    standing too close to the edge. Repeat until it reads.
 6. **Approval.** Show the person `onerule table SHEET` and the frames. Wait for a clear yes. Only then run

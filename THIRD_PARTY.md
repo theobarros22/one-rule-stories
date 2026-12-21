@@ -7,6 +7,7 @@ The characters, worlds, materials and WebGPU renderer (its "B6 / Studio 62" styl
 Thank you to its contributors: without that renderer this project would not exist.
 
 - `setup.sh` downloads it from the original repository at a fixed commit. It is not copied into this one.
+  When the native library is built, `onerule/library.py` makes a local copy with one line changed, so that small balls look round.
 - `onerule/native/rig.h` contains code adapted from it: `fayHead` is based on `gardenerHead` in `straw.h`,
   and `rigShot` follows the drawing order of `hero` in `actors.h`.
 - The pictures shown in this repository were rendered with its characters and worlds.
@@ -44,7 +45,7 @@ The license text is in its folder, next to the font.
 
 ## Python packages
 
-Installed by `setup.sh`, not included here: wgpu, numpy, resvg-py and Pillow, each under its own license.
+Installed by `setup.sh`, not included here: wgpu, numpy, resvg-py, Pillow, pocketsphinx and, where there is no C++ compiler, ziglang, each under its own license.
 
 ## Audio
 

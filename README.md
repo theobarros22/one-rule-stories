@@ -37,10 +37,10 @@ cd one-rule-stories
 Read the example, look at two frames from each shot, approve it and render it:
 
 ```bash
-.venv/bin/python -m onerule table   examples/lost-things-float/sheet.json
-.venv/bin/python -m onerule frames  examples/lost-things-float/sheet.json frames.jpg
-.venv/bin/python -m onerule approve examples/lost-things-float/sheet.json --by "Your name"
-.venv/bin/python -m onerule render  examples/lost-things-float/sheet.json example.mp4 --short 540
+./story table   examples/lost-things-float/sheet.json
+./story frames  examples/lost-things-float/sheet.json frames.jpg
+./story approve examples/lost-things-float/sheet.json --by "Your name"
+./story render  examples/lost-things-float/sheet.json example.mp4 --short 540
 ```
 
 Drop `--short 540` for the final 1080 x 1920. Add `--ratio 16:9` for a horizontal version of the same story.
@@ -74,9 +74,8 @@ It writes the sheet, looks at the frames, fixes what does not read, and waits fo
 Record the words in `say`, or use any voice tool whose license lets you publish the result. Then:
 
 ```bash
-.venv/bin/python -m pip install pocketsphinx      # once; with uv: uv pip install --python .venv pocketsphinx
-.venv/bin/python -m onerule align  sheet.json voice.mp3 words.json     # English; see the docs for other languages
-.venv/bin/python -m onerule render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
+./story align  sheet.json voice.mp3 words.json     # English; see the docs for other languages
+./story render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
 ```
 
 ## How it works
