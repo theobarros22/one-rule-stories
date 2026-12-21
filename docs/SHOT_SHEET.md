@@ -61,4 +61,4 @@ Kinds: `key`, `hat`, `shoe`, `ball`, `suitcase`, `light`, `box`, `table`. `heigh
 ```
 
 `align` works offline and in English. For another language, write `words.json` from your voice tool: `[{"text": "In", "start": 0.0, "end": 0.18}, ...]`. The words must match `say`.
-The final mix is set to -14 LUFS.
+The final mix aims for -14 LUFS; the narrated test of the example measured -15.
