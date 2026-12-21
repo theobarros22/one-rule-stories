@@ -20,13 +20,18 @@ run, sit, float, cry and hug. Write the sheet yourself or let an AI coding agent
 - **Runs on your computer.** Every frame is drawn by code. No video generator, no API key, no cost per video.
 - **You approve before it renders.** The engine refuses a sheet nobody approved, or one that changed afterwards.
 - **Fixing one shot costs one shot.** Everything you did not touch comes from the cache.
-- **Your voice sets the cuts.** Give it a narration and it finds each word, cuts on the voice and writes the captions.
+- **Your voice sets the cuts.** Give it a narration and it finds each word, cuts on the voice and lights up
+  each word in the captions as it is spoken.
+- **The camera is never dead.** It circles slowly in every shot, so the scenery slides behind the characters.
 - **Feet stay on the ground.** Bones have a fixed length and a planted foot does not slide. The tests check both.
 
 ## Make your first video
 
 You need Git, FFmpeg and Python 3.12 or newer ([uv](https://docs.astral.sh/uv/) is used if you have it).
-On Linux you also need `clang++` or `g++`, and a Vulkan driver.
+Python 3.12 or 3.13 is best: the narration step has no package for 3.14 on Windows yet. On Linux you also need a Vulkan driver.
+
+**On Windows, run every command below in Git Bash**, which comes with Git, not in PowerShell.
+The first setup builds a small library and takes about three minutes there.
 
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
@@ -46,7 +51,7 @@ Read the example, look at two frames from each shot, approve it and render it:
 Drop `--short 540` for the final 1080 x 1920. Add `--ratio 16:9` for a horizontal version of the same story.
 
 No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower:
-the 33-second example took 5 min 18 s at 540p on a 4-core cloud machine.
+the 33-second example took 5 min 5 s at 540p on a 4-core cloud machine.
 
 ## Make your own story
 
@@ -97,7 +102,8 @@ Record the words in `say`, or use any voice tool whose license lets you publish 
 
 - Five characters and four worlds. Only the street gets dark at night.
 - No lip sync. Characters act with face and body while a narrator speaks.
-- Tested on Linux only. It should run on macOS and on Windows through Git Bash or WSL, but nobody has confirmed it.
+- Setup and a short render are tested on Linux, macOS and Windows at every change, on machines without a real graphics card.
+  Reports from computers with one are welcome.
 - `align` understands English only.
 
 If one of these bothers you, [help is welcome](CONTRIBUTING.md).

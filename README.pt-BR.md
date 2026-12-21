@@ -16,13 +16,18 @@ Claude Code.
 - **Roda no seu computador.** Cada quadro é desenhado por código. Sem gerador de vídeo, sem chave de API, sem custo por vídeo.
 - **Você aprova antes de renderizar.** O motor recusa uma ficha que ninguém aprovou ou que mudou depois da aprovação.
 - **Corrigir um plano custa um plano.** O que você não mexeu vem do cache.
-- **A sua voz marca os cortes.** Com uma narração, ele acha cada palavra, corta na voz e escreve as legendas.
+- **A sua voz marca os cortes.** Com uma narração, ele acha cada palavra, corta na voz e acende na
+  legenda cada palavra na hora em que ela é falada.
+- **A câmera nunca fica morta.** Ela gira devagar em todo plano, e o cenário passa atrás dos personagens.
 - **O pé fica no chão.** Os ossos têm comprimento fixo e o pé apoiado não desliza. Os testes conferem os dois.
 
 ## Faça o primeiro vídeo
 
 Você precisa de Git, FFmpeg e Python 3.12 ou mais novo (o [uv](https://docs.astral.sh/uv/) é usado se estiver instalado).
-No Linux, também de `clang++` ou `g++` e de um driver Vulkan.
+Prefira o Python 3.12 ou 3.13: a etapa de narração ainda não tem pacote para o 3.14 no Windows. No Linux, também precisa de um driver Vulkan.
+
+**No Windows, rode todos os comandos abaixo no Git Bash**, que vem com o Git, e não no PowerShell.
+A primeira instalação compila uma biblioteca pequena e leva uns três minutos.
 
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
@@ -42,7 +47,7 @@ Leia o exemplo, veja dois quadros de cada plano, aprove e renderize:
 Tire o `--short 540` para o final em 1080 x 1920. Use `--ratio 16:9` para a versão horizontal da mesma história.
 
 Sem placa de vídeo? No Ubuntu, `sudo apt install mesa-vulkan-drivers` desenha pelo processador. Funciona, só é mais lento:
-o exemplo de 33 segundos levou 5 min 18 s em 540p numa máquina de nuvem com 4 núcleos.
+o exemplo de 33 segundos levou 5 min 5 s em 540p numa máquina de nuvem com 4 núcleos.
 
 ## Faça a sua história
 
@@ -60,7 +65,8 @@ ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
 
 - São cinco personagens e quatro cenários. Só a rua escurece à noite.
 - Não há sincronia labial. Os personagens atuam com rosto e corpo enquanto um narrador fala.
-- Só foi testado no Linux. Deve rodar no macOS e no Windows (Git Bash ou WSL), mas ninguém confirmou.
+- A instalação e um render curto são testados em Linux, macOS e Windows a cada mudança, em máquinas sem placa de vídeo dedicada.
+  Relatos de quem tem uma são bem-vindos.
 
 ## Uso justo, créditos e licença
 

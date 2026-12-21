@@ -30,17 +30,23 @@ jobs:
         run: |
           python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
           "$python" -m unittest discover tests
-      - name: The README, on the first two shots
+      - name: Contact sheet of two shots, compared with a reference
         run: |
-          mkdir smoke
           python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
-          "$python" -c "import json; s = json.load(open('examples/lost-things-float/sheet.json', encoding='utf-8')); s['shots'] = s['shots'][:2]; json.dump(s, open('smoke/sheet.json', 'w'))"
-          ./story table smoke/sheet.json
-          ./story frames smoke/sheet.json smoke/frames.jpg
+          mkdir smoke
+          "$python" tests/shorten.py smoke/two.json 2
+          ./story table smoke/two.json
+          ./story frames smoke/two.json smoke/frames.jpg
           "$python" tests/looks_right.py smoke/frames.jpg
-          ./story approve smoke/sheet.json --by "CI"
-          ./story render smoke/sheet.json smoke/video.mp4 --short 270
-          ffprobe -v error -show_entries format=duration smoke/video.mp4
+      - name: Approve and render half a second
+        run: |
+          python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
+          "$python" tests/shorten.py smoke/half.json 1 0.5
+          if ./story render smoke/half.json smoke/video.mp4 --short 180; then echo "rendered without approval"; exit 1; fi
+          ./story approve smoke/half.json --by "CI"
+          ./story render smoke/half.json smoke/video.mp4 --short 180
+          ./story render smoke/half.json smoke/again.mp4 --short 180 | grep "0 of 1 shots"
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames smoke/video.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: smoke-${{ matrix.os }}
