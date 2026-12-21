@@ -1,27 +1,75 @@
+<div align="center">
+
+<img src="docs/assets/branding/one-rule-logo.jpg" alt="one-rule-stories — Logo Oficial" width="180" />
+
 # one-rule-stories
 
-**Entra uma regra estranha. Sai um curta animado.**
+[🇺🇸 English](README.md) · **🇧🇷 Português** · [🇨🇳 简体中文](README.zh-CN.md)
+
+[![Licença: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+![Claude Opus 5.6 Ready](https://img.shields.io/badge/Claude_Opus_5.6-Pronto-FFB830.svg)
+![Custo Zero](https://img.shields.io/badge/Custo_por_V%C3%ADdeo-R%24_0-00E5FF.svg)
+![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)
+
+**Uma regra estranha entra. Um curta 3D viral sai — custo zero por vídeo.**
+
+</div>
+
+![one-rule-stories — Aproveite o Opus 5.6. Lucre com Animações Virais.](docs/assets/showcase/pt/hero-pt.png)
+
+### 🎬 Apresentação Animada do Projeto
+
+![Apresentação Animada — one-rule-stories](docs/assets/showcase/one-rule-presentation.gif)
+
+---
 
 *Nesta cidade, tudo o que se perde flutua no ar até alguém voltar para buscar.*
 
-<p align="center"><img src="docs/images/example.gif" width="250" alt="A história de exemplo: coisas perdidas flutuam sobre a rua, até que o narrador também começa a flutuar"></p>
-<p align="center"><i>O exemplo deste repositório, renderizado por este motor. A ficha de planos foi escrita com o Claude Opus 5.6.</i></p>
+<p align="center"><img src="docs/images/example.gif" width="260" alt="História de exemplo: objetos perdidos flutuam pela rua até o próprio narrador começar a flutuar"></p>
+<p align="center"><i>Exemplo real incluído neste repositório, renderizado 100% localmente por este motor. O roteiro (shot sheet) foi escrito com <b>Claude Opus 5.6</b>.</i></p>
 
-[English](README.md) · [A ficha de planos](docs/SHOT_SHEET.md) · [Como colaborar](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md)
+[Especificação do Shot Sheet](docs/SHOT_SHEET.md) · [Como contribuir](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md) · [Arquitetura Interativa ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
-O one-rule-stories transforma uma **ficha de planos** (um arquivo JSON curto) em um curta 3D vertical ou horizontal, com
-personagens que andam, correm, sentam, flutuam, choram e se abraçam. Escreva a ficha você mesmo ou com um agente de IA, como o
-Claude Code.
+---
 
-- **Roda no seu computador.** Cada quadro é desenhado por código. Sem gerador de vídeo, sem chave de API, sem custo por vídeo.
-- **Você aprova antes de renderizar.** O motor recusa uma ficha que ninguém aprovou ou que mudou depois da aprovação.
-- **Corrigir um plano custa um plano.** O que você não mexeu vem do cache.
-- **A sua voz marca os cortes.** Com uma narração, ele acha cada palavra, corta na voz e acende na
-  legenda cada palavra na hora em que ela é falada.
-- **A câmera nunca fica morta.** Ela gira devagar em todo plano, e o cenário passa atrás dos personagens.
-- **O pé fica no chão.** Os ossos têm comprimento fixo e o pé apoiado não desliza. Os testes conferem os dois.
+## 🔥 Aproveite o Lançamento do Opus 5.6 & Monetize Animações Virais (20,5M+ Views Reais)
 
-## Faça o primeiro vídeo
+> **Transforme ideias de "uma única regra estranha" em canais monetizados de Shorts, Reels e TikTok em inglês — pagando R$ 0 por vídeo renderizado.**
+> Os números abaixo são **visualizações reais de animações desse formato**, já com legendas adaptadas para o público global em inglês:
+
+![Prova Real — 20,5M+ Views Reais em Animações de Uma Regra](docs/assets/showcase/pt/viral-proof-pt.png)
+
+O `one-rule-stories` transforma um **shot sheet** (um pequeno arquivo JSON) em um curta animado 3D vertical (`1080×1920`) ou horizontal (`16:9`), com personagens que andam, correm, sentam, flutuam, choram e abraçam:
+
+- **Roda 100% no seu computador (R$ 0 por vídeo).** Cada quadro é desenhado por código (WebGPU + rig C++). Sem gerador de vídeo pago, sem chave de API, sem custo por render.
+- **Você aprova antes de renderizar.** O motor trava o hash e recusa qualquer roteiro não aprovado ou alterado depois.
+- **Corrigir uma cena custa uma cena.** Tudo o que você não mudou vem direto do cache por plano.
+- **Sua voz define os cortes.** Entregue a narração e o motor alinha cada palavra, corta na voz e gera as legendas.
+- **Pés firmes no chão.** Ossos com comprimento fixo e zero deslize nos pés — verificado por testes automatizados.
+
+---
+
+## ⚙️ Como funciona & Arquitetura Interativa (Archify)
+
+![Como funciona o one-rule-stories](docs/assets/showcase/pt/how-it-works-pt.png)
+
+### 🗺️ Arquitetura Interativa & Story Guiado (Archify)
+
+> Clique abaixo para abrir o **diagrama interativo completo + Story guiado de ~60s** no navegador (zoom, busca de módulos, *Semantic Passport* clicável e exportação **1080p60 MP4/WebM**):
+>
+> [![Explorar Arquitetura Interativa](https://img.shields.io/badge/🗺️_Explorar_Arquitetura_Interativa-Archify_Story_Live-FFB830?style=for-the-badge)](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
+
+[![Arquitetura Animada do one-rule-stories (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
+
+---
+
+## 🎭 Personagens, Mundos & Garantias Testadas
+
+![Elenco, Mundos e Garantias do Motor](docs/assets/showcase/pt/cast-and-tests-pt.png)
+
+---
+
+## ⚡ Faça o primeiro vídeo
 
 Você precisa de Git, FFmpeg e Python 3.12 ou mais novo (o [uv](https://docs.astral.sh/uv/) é usado se estiver instalado).
 Prefira o Python 3.12 ou 3.13: a etapa de narração ainda não tem pacote para o 3.14 no Windows. No Linux, também precisa de um driver Vulkan.
@@ -61,7 +109,7 @@ o exemplo de 33 segundos levou 5 min 5 s em 540p numa máquina de nuvem com 4 n�
 
 > Faça uma história em que, nesta cidade, cada mentira faz chover em cima de quem mentiu.
 
-**À mão.** Copie `examples/lost-things-float/sheet.json` e mude. O `onerule check` lista cada problema, e todos os campos estão em
+**À mão.** Copie `examples/lost-things-float/sheet.json` e mude. O `./story check` lista cada problema, e todos os campos estão em
 [docs/SHOT_SHEET.md](docs/SHOT_SHEET.md) (em inglês).
 
 **Narração.** A voz grátis [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) roda no seu computador, depois de um
