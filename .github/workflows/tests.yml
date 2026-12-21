@@ -33,9 +33,11 @@ jobs:
       - name: The README, on the first two shots
         run: |
           mkdir smoke
-          python -c "import json; s = json.load(open('examples/lost-things-float/sheet.json', encoding='utf-8')); s['shots'] = s['shots'][:2]; json.dump(s, open('smoke/sheet.json', 'w'))"
+          python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
+          "$python" -c "import json; s = json.load(open('examples/lost-things-float/sheet.json', encoding='utf-8')); s['shots'] = s['shots'][:2]; json.dump(s, open('smoke/sheet.json', 'w'))"
           ./story table smoke/sheet.json
           ./story frames smoke/sheet.json smoke/frames.jpg
+          "$python" tests/looks_right.py smoke/frames.jpg
           ./story approve smoke/sheet.json --by "CI"
           ./story render smoke/sheet.json smoke/video.mp4 --short 270
           ffprobe -v error -show_entries format=duration smoke/video.mp4
