@@ -1,31 +1,84 @@
-<!-- COVER: when docs/images/cover.png exists, put it here:
-<p align="center"><img src="docs/images/cover.png" alt="one-rule-stories" width="100%"></p>
--->
+<div align="center">
+
+<img src="docs/assets/branding/one-rule-logo.jpg" alt="one-rule-stories — Official Logo" width="180" />
 
 # one-rule-stories
 
-**One strange rule in. An animated short out.**
+**🇺🇸 English** · [🇧🇷 Português](README.pt-BR.md) · [🇨🇳 简体中文](README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+![Claude Opus 5.6 Ready](https://img.shields.io/badge/Claude_Opus_5.6-Ready-FFB830.svg)
+![Zero API Cost](https://img.shields.io/badge/Render_Cost-%240_Per_Video-00E5FF.svg)
+![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)
+
+**One strange rule in. A viral 3D animated short out — $0 per render.**
+
+</div>
+
+![one-rule-stories — Ride Opus 5.6. Build Viral 3D Shorts.](docs/assets/showcase/en/hero-en.png)
+
+### 🎬 Animated Project Tour
+
+![Animated Project Tour — one-rule-stories](docs/assets/showcase/one-rule-presentation.gif)
+
+---
 
 *In this town, whatever gets lost floats into the air until someone comes back for it.*
 
-<!-- DEMO VIDEO: the full demo with narration goes here, linked from docs/images/demo-poster.png -->
-<p align="center"><img src="docs/images/example.gif" width="250" alt="The example story: lost things float over a street, and then the narrator starts to float too"></p>
-<p align="center"><i>The example in this repository, rendered by this engine. Its shot sheet was written with Claude Opus 5.6.</i></p>
+<p align="center"><img src="docs/images/example.gif" width="260" alt="The example story: lost things float over a street, and then the narrator starts to float too"></p>
+<p align="center"><i>Real 3D short included in this repository, rendered 100% locally by this engine. Its shot sheet was written with <b>Claude Opus 5.6</b>.</i></p>
 
-[Português](README.pt-BR.md) · [The shot sheet](docs/SHOT_SHEET.md) · [Contributing](CONTRIBUTING.md) · [Credits](THIRD_PARTY.md)
+[The shot sheet](docs/SHOT_SHEET.md) · [Contributing](CONTRIBUTING.md) · [Credits](THIRD_PARTY.md) · [Interactive Architecture ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
-one-rule-stories turns a **shot sheet** (a short JSON file) into a vertical or horizontal 3D short, with characters who walk,
-run, sit, float, cry and hug. Write the sheet yourself or let an AI coding agent such as Claude Code write it with you.
+---
 
-- **Runs on your computer.** Every frame is drawn by code. No video generator, no API key, no cost per video.
+## 🔥 Why One-Rule Stories? Real Format Proof (20.5M+ Real Views)
+
+> **Ride the new Claude Opus 5.6 release and monetize viral 3D Shorts, Reels & TikTok — without paying per-video AI video API fees.**
+> Below are **real view counts from actual one-rule animations** (translated to English captions for the global Shorts/Reels audience):
+
+![Real Viral Proof — 20.5M+ Real Views Across One-Rule Shorts](docs/assets/showcase/en/viral-proof-en.png)
+
+`one-rule-stories` turns a **shot sheet** (a short JSON file) into a vertical (`1080×1920`) or horizontal (`16:9`) 3D short, with characters who walk, run, sit, float, cry, and hug. Write the sheet yourself or let **Claude Opus 5.6** (via the built-in `.claude/skills/one-rule-story` skill) write and refine it with you:
+
+- **Runs 100% on your computer ($0 per video).** Every frame is drawn by code (WebGPU + C++ rig). No video generator API key, no credit burn, no per-video cost.
 - **You approve before it renders.** The engine refuses a sheet nobody approved, or one that changed afterwards.
-- **Fixing one shot costs one shot.** Everything you did not touch comes from the cache.
-- **Your voice sets the cuts.** Give it a narration and it finds each word, cuts on the voice and writes the captions.
-- **Feet stay on the ground.** Bones have a fixed length and a planted foot does not slide. The tests check both.
+- **Fixing one shot costs one shot.** Everything you did not touch comes straight from the per-shot cache.
+- **Your voice sets the cuts.** Give it a narration and it aligns every word, cuts on the voice, and writes the captions.
+- **Feet stay on the ground.** Bones have a fixed length and a planted foot does not slide. Automated tests verify both.
 
-## Make your first video
+---
 
-You need Git, FFmpeg and Python 3.12 or newer ([uv](https://docs.astral.sh/uv/) is used if you have it).
+## ⚙️ How it works & Interactive Architecture (Archify)
+
+![How one-rule-stories works — From One Strange Rule to 3D Viral Short](docs/assets/showcase/en/how-it-works-en.png)
+
+### 🗺️ Interactive Architecture & Guided Story (Archify)
+
+> Click below to open the **live interactive architecture & 60s guided Story player** (zoom, module search, clickable *Semantic Passport*, and one-click **1080p60 MP4/WebM export**):
+>
+> [![Explore Interactive Architecture](https://img.shields.io/badge/🗺️_Explore_Interactive_Architecture-Archify_Story_Live-FFB830?style=for-the-badge)](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
+
+[![one-rule-stories Animated Architecture Story (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
+
+1. The **sheet** says who does what, where, with which emotion, and how the camera sees it.
+2. The engine turns it into a scene. A deterministic C++ skeleton solver places every joint, for every frame.
+3. The renderer from [Stickman Video Director](https://github.com/doorlessai/stickman-video-director) paints it with WebGPU.
+4. FFmpeg joins the shots, the captions, and your sound.
+
+---
+
+## 🎭 Characters, Worlds & Verified Engine Guarantees
+
+![Cast, Worlds & Verified Engine Guarantees](docs/assets/showcase/en/cast-and-tests-en.png)
+
+`fay`, `kit`, `bruno`, `edd`, and `ivy`, from Stickman Video Director. Any of them can be a child with `"size": 0.7`.
+
+---
+
+## ⚡ Make your first video
+
+You need Git, FFmpeg, and Python 3.12 or newer ([uv](https://docs.astral.sh/uv/) is used if you have it).
 On Linux you also need `clang++` or `g++`, and a Vulkan driver.
 
 ```bash
@@ -34,7 +87,7 @@ cd one-rule-stories
 ./setup.sh
 ```
 
-Read the example, look at two frames from each shot, approve it and render it:
+Read the example, look at two frames from each shot, approve it, and render it:
 
 ```bash
 .venv/bin/python -m onerule table   examples/lost-things-float/sheet.json
@@ -43,20 +96,19 @@ Read the example, look at two frames from each shot, approve it and render it:
 .venv/bin/python -m onerule render  examples/lost-things-float/sheet.json example.mp4 --short 540
 ```
 
-Drop `--short 540` for the final 1080 x 1920. Add `--ratio 16:9` for a horizontal version of the same story.
+Drop `--short 540` for the final `1080 × 1920`. Add `--ratio 16:9` for a horizontal version of the same story.
 
-No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower:
-the 33-second example took 5 min 18 s at 540p on a 4-core cloud machine.
+No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower: the 33-second example took 5 min 18 s at 540p on a 4-core cloud machine.
 
-## Make your own story
+## 🤖 Make your own story with Claude Opus 5.6
 
-**With Claude Code.** Open this folder and say what you want. The skill in `.claude/skills` teaches it the whole process:
+**With Claude Code (Opus 5.6).** Open this folder and say what you want. The skill in `.claude/skills/one-rule-story` teaches it the entire process:
 
-> Make a story where, in this town, every lie makes it rain on the liar.
+> *Make a story where, in this town, every lie makes it rain on the liar.*
 
-It writes the sheet, looks at the frames, fixes what does not read, and waits for your yes before rendering.
+It writes the sheet, inspects the preview frames, fixes what does not read, and waits for your approval before rendering.
 
-**By hand.** Copy `examples/lost-things-float/sheet.json` and change it. A shot looks like this:
+**By hand.** Copy `examples/lost-things-float/sheet.json` and edit it. A shot looks like this:
 
 ```json
 {"id": "S03", "what": "The hat comes down to him because he came back for it",
@@ -79,21 +131,6 @@ Record the words in `say`, or use any voice tool whose license lets you publish 
 .venv/bin/python -m onerule render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
 ```
 
-## How it works
-
-<!-- IMAGE: docs/images/how-it-works.png -->
-
-1. The **sheet** says who does what, where, with which emotion, and how the camera sees it.
-2. The engine turns it into a scene. A small skeleton solver places every joint, for every frame.
-3. The renderer from [Stickman Video Director](https://github.com/doorlessai/stickman-video-director) paints it with WebGPU.
-4. FFmpeg joins the shots, the captions and your sound.
-
-## Characters
-
-<!-- IMAGE: docs/images/cast.png -->
-
-`fay`, `kit`, `bruno`, `edd` and `ivy`, from Stickman Video Director. Any of them can be a child with `"size": 0.7`.
-
 ## What it cannot do yet
 
 - Five characters and four worlds. Only the street gets dark at night.
@@ -105,12 +142,10 @@ If one of these bothers you, [help is welcome](CONTRIBUTING.md).
 
 ## Use it fairly
 
-Tell your own stories. Do not copy another creator's plot, characters, voice or look, and only add audio you may publish.
+Tell your own stories. Do not copy another creator's plot, characters, voice, or look, and only add audio you may publish.
 
 ## Credits and license
 
-MIT, see [LICENSE](LICENSE). The characters, worlds and renderer come from Stickman Video Director, also MIT, by its contributors.
-Details in [THIRD_PARTY.md](THIRD_PARTY.md).
+MIT, see [LICENSE](LICENSE). The characters, worlds, and renderer come from Stickman Video Director, also MIT, by its contributors. Details in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-Claude and Claude Code are products of Anthropic. This is an independent project, not affiliated with, sponsored or endorsed by
-Anthropic.
+Claude and Claude Code are products of Anthropic. This is an independent project, not affiliated with, sponsored, or endorsed by Anthropic.
