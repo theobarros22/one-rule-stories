@@ -1,0 +1,64 @@
+# The shot sheet
+
+A story is one JSON file. `onerule check` explains anything it does not understand.
+
+## Top level
+
+| Field | Meaning |
+|---|---|
+| `title`, `rule` | Name of the story and its one rule |
+| `cast` | Role name to `{"model": "edd", "size": 1}`. Models: `fay`, `kit`, `bruno`, `edd`, `ivy`. Use size 0.7 for a child |
+| `places` | Place name to `{"world": "street", "x": 0, "y": 13.6}`. Worlds: `street`, `garden`, `sea`, `sky` |
+| `shots` | The shots, in order |
+
+## A shot
+
+| Field | Values |
+|---|---|
+| `id`, `what` | Unique id, and what the viewer sees in one sentence |
+| `world`, `light` | A world; `day`, `dusk`, `night` or a number from 0 to 1. Night only works in `street` |
+| `framing` | `wide`, `group`, `medium`, `close`, `detail` |
+| `angle` | `front`, `three_quarter_left`, `three_quarter_right`, `side_left`, `side_right` |
+| `camera_height` | `eye`, `high`, `low` |
+| `camera_move` | `still`, `push_in`, `pull_back`, `follow`, `rise` |
+| `focus`, `aim_height` | Role or place the camera looks at, and the height in metres |
+| `emotion` | One emotion, or a sequence: `[["surprised", 0], ["happy", 1.2]]` |
+| `say` | The exact narrated words. They also become the captions |
+| `seconds` | Length when there is no narration. Estimated from `say` if missing |
+| `actors`, `props`, `sounds` | See below |
+| `wide_adjust` | Small camera fixes for 16:9 only: `span`, `dz`, `angle` |
+
+Emotions: `neutral`, `happy`, `tender`, `laughing`, `proud`, `sad`, `crying`, `worried`, `surprised`, `idea`, `nervous`,
+`straining`, `suspicious`, `sly`, `ironic`, `smug`, `wink`, `doubtful`.
+
+## Actors
+
+| `does` | Needs | Also accepts |
+|---|---|---|
+| `stand` (default) | `at` | `reach` |
+| `walk`, `run` | `from`, `to` | `begin`, `end` in seconds |
+| `sit` | `at` | `facing`, `change` (`sit` or `stand`), `begin`, `bench` |
+| `float` | `at` | `lift` in metres, one number or `[start, end]`, `begin`, `reach` |
+| `hug` | `at`, `with` | `their_emotion`, `begin` |
+
+Every actor takes `who`, `emotion`, `look` (a role, a place, `camera`, `up`, `down`, `left`, `right`), `dx` and `dy`.
+`reach` raises a hand: `{"hand": "right", "begin": 0.5, "up": 1.7, "side": 0.5}`. `hand` can be `left`, `right` or `both`.
+
+## Props
+
+`{"kind": "hat", "at": "corner", "height": [2.5, 1.84], "size": 1.6, "bob": true, "color": "3f6fb5"}`
+
+Kinds: `key`, `hat`, `shoe`, `ball`, `suitcase`, `light`, `box`, `table`. `height` is one number or `[start, end]`.
+
+## Sounds and narration
+
+`"sounds": [{"file": "bell.wav", "at": 0.4, "gain": -12}]`, with paths relative to the sheet.
+
+```bash
+.venv/bin/python -m pip install pocketsphinx        # once; with uv: uv pip install --python .venv pocketsphinx
+.venv/bin/python -m onerule align SHEET.json voice.mp3 words.json
+.venv/bin/python -m onerule render SHEET.json out.mp4 --voice voice.mp3 --words words.json --music song.mp3
+```
+
+`align` works offline and in English. For another language, write `words.json` from your voice tool: `[{"text": "In", "start": 0.0, "end": 0.18}, ...]`. The words must match `say`.
+The final mix is set to -14 LUFS.

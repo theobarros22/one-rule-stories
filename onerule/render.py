@@ -1,0 +1,175 @@
+"""Scene -> pictures. Draws through upstream's Screen, adds the rigs, and re-renders only the shots that changed."""
+import ctypes as ct
+import json
+import math
+import os
+import subprocess
+import time
+from pathlib import Path
+
+from . import library, rig
+from .paths import HERE, STUDIO, require_upstream
+from .sheet import FPS, digest
+
+
+def _upstream():
+    """Upstream's modules read art/ and src/ relative to the working directory."""
+    require_upstream()
+    import sys
+    sys.path.insert(0, str(STUDIO))
+    os.chdir(STUDIO)
+    import director
+    import studio
+
+    def load():
+        lib = ct.CDLL(str(library.target() if library.target().is_file() else library.build()))
+        lib.texture_id.argtypes, lib.texture_id.restype = (ct.c_char_p, ct.c_int), None
+        lib.prepare.argtypes = (ct.c_int, ct.c_float)
+        lib.camera.restype = lib.geometry.restype = ct.c_void_p
+        lib.rigShot.argtypes, lib.rigShot.restype = (ct.c_int, ct.c_char_p, ct.POINTER(ct.c_float)), None
+        return lib
+    director.library = studio.library = load
+    return director, studio
+
+
+def _rig_plan(studio):
+    hidden = {"shape": "ball", "at": [0, 0, -50], "size": [0.001] * 3, "color": "#000000"}
+
+    class Finish:
+        """Passes calls through to the library, but draws the rigs just before the frame closes."""
+
+        def __init__(self, lib, draw):
+            self._lib, self._draw = lib, draw
+
+        def __getattr__(self, name):
+            return getattr(self._lib, name)
+
+        def finishShot(self):
+            self._draw()
+            return self._lib.finishShot()
+
+    class RigPlan(studio.Plan):
+        def frame(self, lib, t):
+            shot = next(s for s in reversed(self.shots) if s["start"] <= t)
+            rigs = [o for o in shot["objects"] if "rig" in o]
+            others = [o for o in shot["objects"] if "rig" not in o]
+            az = studio.fields(shot["camera"], studio.CAMS, t, self.tracks)[4]
+            right = [math.cos(az), math.sin(az), 0.0]
+
+            def value(x, when):
+                return studio.value(x, when, self.tracks)
+
+            def draw():
+                for o in rigs:
+                    joints = rig.pose(o, t, right, value)
+                    if lib:
+                        lib.rigShot(studio.CAST.index(o["rig"]), value(o["face"], t).encode("ascii"), studio.buf(joints))
+            whole = self.shots
+            self.shots = [dict(shot, objects=others + [hidden])]
+            try:
+                count = super().frame(Finish(lib, draw) if lib else None, t)
+            finally:
+                self.shots = whole
+            if not lib:
+                draw()
+            return count
+    return RigPlan
+
+
+class Film:
+    def __init__(self, project, short, aa=1):
+        self.director, self.studio = _upstream()
+        self.plan = _rig_plan(self.studio)(Path(project), short)
+        self.size = (self.plan.width, self.plan.height)
+        self.aa, self.screen = aa, None
+
+    def picture(self, i):
+        if self.screen is None:
+            self.screen = self.director.Screen("rock", self.plan.width, self.aa, self.plan)
+        raw = self.screen.render(i / FPS)
+        image = self.director.Image.frombuffer("RGBA", self.size, raw, "raw", "RGBA", 0, 1)
+        if i in self.plan.labels:
+            image.alpha_composite(*self.plan.labels[i])
+        return image
+
+
+def write_project(folder, stage, ratio, duration, captions, mix):
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def save(name, data):
+        (folder / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    save("project.json", dict(style="B6", renderer="b6-studio-62", ratio=ratio, duration=duration, scene="shots.json"))
+    save("shots.json", stage.data(ratio))
+    save("captions.json", captions)
+    mix(folder / "mix.wav")
+
+
+def contact_sheet(project, starts, ids, duration, out, short=360):
+    from PIL import Image, ImageDraw
+    film = Film(project, short)
+    tiles = []
+    for name, a, b in zip(ids, starts, starts[1:] + [duration]):
+        for t in (a + 0.15 * (b - a), a + 0.85 * (b - a)):
+            image = film.picture(round(t * FPS)).convert("RGB")
+            image = image.resize((image.width * 240 // min(image.size), image.height * 240 // min(image.size)))
+            draw = ImageDraw.Draw(image)
+            draw.rectangle([0, 0, 90, 16], fill="black")
+            draw.text((4, 2), f"{name}  {t:.1f}s", fill="white")
+            tiles.append(image)
+    columns = 8 if film.size[1] > film.size[0] else 4
+    w, h = tiles[0].size
+    sheet = Image.new("RGB", (w * min(columns, len(tiles)), h * math.ceil(len(tiles) / columns)))
+    for i, tile in enumerate(tiles):
+        sheet.paste(tile, (w * (i % columns), h * (i // columns)))
+    sheet.save(out, quality=88)
+
+
+def _references(x, found):
+    if isinstance(x, str) and x.startswith("@"):
+        found.add(x[1:])
+    elif isinstance(x, (dict, list, tuple)):
+        for v in x.values() if isinstance(x, dict) else x:
+            _references(v, found)
+    return found
+
+
+def film(project, out, cache, short=1080, aa=1):
+    """Render shot by shot. A finished shot is reused until something that affects it changes."""
+    project, out, cache = Path(project), Path(out), Path(cache)
+    doc = json.loads((project / "shots.json").read_text(encoding="utf-8"))
+    meta = json.loads((project / "project.json").read_text(encoding="utf-8"))
+    cues = json.loads((project / "captions.json").read_text(encoding="utf-8"))
+    code = digest([(HERE / n).read_text(encoding="utf-8") for n in ("rig.py", "render.py", "native/rig.h")]
+                  + [(STUDIO / "studio.py").read_text(encoding="utf-8")])
+    cuts = [round(s["start"] * FPS) for s in doc["shots"]] + [round(meta["duration"] * FPS)]
+    cache.mkdir(parents=True, exist_ok=True)
+    parts, todo = [], []
+    for i, shot in enumerate(doc["shots"]):
+        a, b = cuts[i], cuts[i + 1]
+        tracks = {k: doc["tracks"][k] for k in sorted(_references(shot, set()))}
+        text = [c for c in cues if c["end"] * FPS > a and c["start"] * FPS < b]
+        name = digest([{k: v for k, v in shot.items() if k != "beat"}, tracks, text, a, b, short, aa, meta["ratio"], code])
+        parts.append(cache / f"{name}.mp4")
+        if not parts[-1].exists():
+            todo.append((i, a, b, parts[-1]))
+    print(f"{len(todo)} of {len(parts)} shots to render", flush=True)
+    began, frames = time.time(), 0
+    drawer = Film(project, short, aa) if todo else None
+    for i, a, b, part in todo:
+        partial = part.with_suffix(".partial.mp4")
+        command = ["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "%dx%d" % drawer.size,
+                   "-r", str(FPS), "-i", "pipe:0", "-vf", "scale=out_color_matrix=bt709,format=yuv420p", "-color_primaries", "bt709",
+                   "-color_trc", "bt709", "-colorspace", "bt709", "-c:v", "libx264", "-crf", "16", "-preset", "fast", str(partial)]
+        with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
+            for k in range(a, b):
+                encoder.stdin.write(drawer.picture(k).tobytes())
+        if encoder.returncode:
+            raise SystemExit("ffmpeg failed")
+        partial.replace(part)
+        frames += b - a
+        print(f"  {doc['shots'][i]['beat']}  ({b - a} frames)", flush=True)
+    listing = cache / "concat.txt"
+    listing.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts), encoding="utf-8")
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-i", str(project / "mix.wav"),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
+    print(f"{out}: {frames} new frames in {time.time() - began:.0f} s", flush=True)

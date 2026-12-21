@@ -1,0 +1,73 @@
+# one-rule-stories
+
+**Entra uma regra estranha. Sai um curta animado.**
+
+*Nesta cidade, tudo o que se perde flutua no ar até alguém voltar para buscar.*
+
+<p align="center"><img src="docs/images/example.gif" width="270" alt="A história de exemplo: coisas perdidas flutuam sobre a rua, até que o narrador também começa a flutuar"></p>
+<p align="center"><i>O exemplo deste repositório, renderizado por este motor. A ficha de planos foi escrita com o Claude Opus 5.6.</i></p>
+
+[English](README.md) · [A ficha de planos](docs/SHOT_SHEET.md) · [Como colaborar](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md)
+
+O one-rule-stories transforma uma **ficha de planos** (um arquivo JSON curto) em um curta 3D vertical ou horizontal, com
+personagens que andam, correm, sentam, flutuam, choram e se abraçam. Escreva a ficha você mesmo ou com um agente de IA, como o
+Claude Code.
+
+- **Roda no seu computador.** Cada quadro é desenhado por código. Sem gerador de vídeo, sem chave de API, sem custo por vídeo.
+- **Você aprova antes de renderizar.** O motor recusa uma ficha que ninguém aprovou ou que mudou depois da aprovação.
+- **Corrigir um plano custa um plano.** O que você não mexeu vem do cache.
+- **A sua voz marca os cortes.** Com uma narração, ele acha cada palavra, corta na voz e escreve as legendas.
+- **O pé fica no chão.** Os ossos têm comprimento fixo e o pé apoiado não desliza. Os testes conferem os dois.
+
+## Faça o primeiro vídeo
+
+Você precisa de Git, FFmpeg e Python 3.12 ou mais novo (o [uv](https://docs.astral.sh/uv/) é usado se estiver instalado).
+No Linux, também de `clang++` ou `g++` e de um driver Vulkan.
+
+```bash
+git clone https://github.com/theobarros22/one-rule-stories
+cd one-rule-stories
+./setup.sh
+```
+
+Leia o exemplo, veja dois quadros de cada plano, aprove e renderize:
+
+```bash
+.venv/bin/python -m onerule table   examples/lost-things-float/sheet.json
+.venv/bin/python -m onerule frames  examples/lost-things-float/sheet.json frames.jpg
+.venv/bin/python -m onerule approve examples/lost-things-float/sheet.json --by "Seu nome"
+.venv/bin/python -m onerule render  examples/lost-things-float/sheet.json exemplo.mp4 --short 540
+```
+
+Tire o `--short 540` para o final em 1080 x 1920. Use `--ratio 16:9` para a versão horizontal da mesma história.
+
+Sem placa de vídeo? No Ubuntu, `sudo apt install mesa-vulkan-drivers` desenha pelo processador. Funciona, só é mais lento.
+
+## Faça a sua história
+
+**Com o Claude Code.** Abra esta pasta e diga o que quer. A skill em `.claude/skills` ensina o processo inteiro:
+
+> Faça uma história em que, nesta cidade, cada mentira faz chover em cima de quem mentiu.
+
+**À mão.** Copie `examples/lost-things-float/sheet.json` e mude. O `onerule check` lista cada problema, e todos os campos estão em
+[docs/SHOT_SHEET.md](docs/SHOT_SHEET.md) (em inglês).
+
+**Narração.** O `align` acha o tempo das palavras só em inglês. Em português, passe em `--words` o arquivo de tempos da sua
+ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
+
+## O que ainda não faz
+
+- São cinco personagens e quatro cenários. Só a rua escurece à noite.
+- Não há sincronia labial. Os personagens atuam com rosto e corpo enquanto um narrador fala.
+- Só foi testado no Linux. Deve rodar no macOS e no Windows (Git Bash ou WSL), mas ninguém confirmou.
+
+## Uso justo, créditos e licença
+
+Conte as suas próprias histórias. Não copie enredo, personagens, voz ou visual de outro criador, e só use áudio que você pode
+publicar.
+
+Licença MIT, veja [LICENSE](LICENSE). Personagens, cenários e renderizador vêm do
+[Stickman Video Director](https://github.com/doorlessai/stickman-video-director), também MIT. Detalhes em
+[THIRD_PARTY.md](THIRD_PARTY.md).
+
+Claude e Claude Code são produtos da Anthropic. Este é um projeto independente, sem afiliação, patrocínio ou apoio da Anthropic.

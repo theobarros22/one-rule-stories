@@ -1,0 +1,83 @@
+"""one-rule-stories: turn an approved shot sheet into an animated short.
+
+  python -m onerule check   SHEET.json                 list every problem in the sheet
+  python -m onerule table   SHEET.json                 print the sheet as a readable table
+  python -m onerule frames  SHEET.json OUT.jpg         two frames per shot, to judge the staging before rendering
+  python -m onerule approve SHEET.json --by NAME       record a person's approval; any later edit cancels it
+  python -m onerule align   SHEET.json VOICE WORDS     find the time of every word in your narration (English)
+  python -m onerule render  SHEET.json OUT.mp4         render (only the shots that changed since last time)
+"""
+import argparse
+from functools import partial
+from pathlib import Path
+
+from .paths import require_upstream
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="onerule", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("align")
+    p.add_argument("sheet", type=Path)
+    p.add_argument("voice", type=Path)
+    p.add_argument("words", type=Path)
+    for name in ("check", "table", "approve", "frames", "render"):
+        p = sub.add_parser(name)
+        p.add_argument("sheet", type=Path)
+        if name == "approve":
+            p.add_argument("--by", required=True, help="who approved it")
+        if name in ("frames", "render"):
+            p.add_argument("out", type=Path)
+            p.add_argument("--ratio", choices=["9:16", "16:9"], default="9:16")
+            p.add_argument("--voice", type=Path, help="narration audio")
+            p.add_argument("--words", type=Path, help='word times: [{"text": "In", "start": 0.0, "end": 0.2}, ...]')
+        if name == "render":
+            p.add_argument("--music", type=Path)
+            p.add_argument("--music-db", type=float, default=-17.0)
+            p.add_argument("--short", type=int, default=1080, help="shorter side in pixels (540 for a quick preview)")
+            p.add_argument("--aa", type=int, choices=[1, 2], default=1, help="2 = smoother edges, slower")
+    a = ap.parse_args()
+    require_upstream()
+    from . import sheet as sh
+    sheet = sh.load(a.sheet)
+    found = sh.problems(sheet)
+    if found:
+        raise SystemExit("The sheet has problems:\n  " + "\n  ".join(found))
+    waiting = sh.pending(a.sheet, sheet)
+    if a.command == "check":
+        print(f"ok: {len(sheet['shots'])} shots; " + (waiting or "approved"))
+    elif a.command == "table":
+        print(sh.table(a.sheet, sheet), end="")
+    elif a.command == "approve":
+        sh.approve(a.sheet, sheet, a.by)
+        print(f"approved by {a.by}")
+    elif a.command == "align":
+        import json
+        from .align import align
+        if not a.voice.is_file():
+            raise SystemExit(f"audio file not found: {a.voice}")
+        words = align(sheet, a.voice)
+        a.words.write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{len(words)} words, last one ends at {words[-1]['end']:.2f} s")
+    else:
+        if a.command == "render" and waiting:
+            raise SystemExit(f"Not rendering: {waiting}. Look at 'table' and 'frames', then run 'approve'.")
+        if bool(a.voice) != bool(a.words):
+            raise SystemExit("--voice and --words go together")
+        from . import render, scene, sound
+        out = a.out.resolve()
+        stage, starts, duration, words = scene.build(sheet, sh.load(a.words) if a.words else None)
+        work = a.sheet.resolve().parent / ".onerule"
+        project = work / f"{a.sheet.stem}-{a.ratio.replace(':', 'x')}"
+        mix = partial(sound.mix, sheet, a.sheet.resolve().parent, starts, duration, voice=a.voice,
+                      music=getattr(a, "music", None), music_db=getattr(a, "music_db", 0.0))
+        render.write_project(project, stage, a.ratio, duration, sh.captions(words), mix)
+        if a.command == "frames":
+            render.contact_sheet(project, starts, [s["id"] for s in sheet["shots"]], duration, out)
+            print(out)
+        else:
+            render.film(project, out, work / "cache", a.short, a.aa)
+
+
+if __name__ == "__main__":
+    main()
