@@ -43,6 +43,14 @@ claude
 > /clone-format reference.mp4
 ```
 
+| | |
+|---|---|
+| 1. **测量** | 剪辑点、每个镜头的时长、运动量、响度 |
+| 2. **写作** | 三个结构相同的全新创意，由你选一个 |
+| 3. **分镜** | 镜头、表演与运镜，每个镜头两帧预览。你同意之前不会渲染 |
+| 4. **渲染** | 在你的电脑上完成，再与参考视频逐项对比数据 |
+| 5. **打包** | 视频、封面、字幕、发布文案和检查清单。由你自己发布 |
+
 克隆的是**格式**：节奏、结构、运动。故事、角色、台词、配音和音乐全部重新创作。详见 **[Clone a format](docs/CLONE_A_FORMAT.md)**（英文）。
 
 ### 由本引擎制作
@@ -101,6 +109,11 @@ claude
 
 ## ⚡ 快速生成你的第一条 3D 短片
 
+你需要 Git、FFmpeg 和 Python 3.12 或更高版本（如果已安装 [uv](https://docs.astral.sh/uv/)，会自动使用）。
+推荐 Python 3.12 或 3.13：旁白功能在 Windows 上还没有适用于 3.14 的软件包。Linux 还需要 Vulkan 驱动。
+
+**在 Windows 上，请在 Git Bash 中运行以下所有命令**（随 Git 一起安装），不要使用 PowerShell。首次安装会编译一个小型库，需要三到五分钟。
+
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
 cd one-rule-stories
@@ -113,6 +126,48 @@ cd one-rule-stories
 ```
 
 移除 `--short 540` 即可导出高清 `1080 × 1920` 竖屏成片；添加 `--ratio 16:9` 可输出横屏版本。
+
+没有显卡？在 Ubuntu 上，`sudo apt install mesa-vulkan-drivers` 可以用处理器绘制，只是更慢：33 秒的示例在 4 核云主机上以 540p 渲染用时 5 分 5 秒。
+在配备 RTX 3050（6 GB）的 Windows 笔记本上，同一个故事以 1080 x 1920 渲染用时 2 分 34 秒。
+
+## 示例故事
+
+- [lost-things-float](examples/lost-things-float/sheet.json)（英文）：丢失的东西会飘在空中，直到有人回来找它。
+- [lies-make-you-shorter](examples/lies-make-you-shorter/sheet.json)（英文）：每说一次谎，说谎的人就变矮一点。
+- [a-mala-do-segredo](examples/a-mala-do-segredo/sheet.json)（葡萄牙文）：保守秘密的人要提着一个和秘密一样大的行李箱。
+
+## 创作你自己的故事
+
+**使用 Claude Code。** 打开本文件夹，说出你想要的故事。`.claude/skills` 中的技能会教它完整流程：
+
+> 写一个故事：在这座小镇，每说一次谎，雨就会落在说谎的人头上。
+
+它会编写分镜表、查看预览帧、修正看不清楚的地方，并在渲染前等待你的批准。
+
+**手动编写。** 复制 `examples/lost-things-float/sheet.json` 并修改。`./story check` 会列出所有问题，全部字段见
+[docs/SHOT_SHEET.md](docs/SHOT_SHEET.md)（英文）。
+
+**旁白。** 免费语音 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M)（Apache 2.0）在你的电脑上运行，只需下载一次（200 MB）：
+
+```bash
+./setup.sh voice     # 只需一次
+./story voice  sheet.json voice.wav words.json --voice am_michael     # 英文；葡萄牙文用 pm_alex 或 pf_dora
+./story render sheet.json video.mp4 --voice voice.wav --words words.json
+```
+
+如果使用你自己的录音，`align` 只能识别英文。其他语言请通过 `--words` 传入配音工具生成的时间文件：
+`[{"text": "In", "start": 0.0, "end": 0.18}, ...]`。默认字幕字体不含中文字符，中文旁白和中文字幕尚未测试。
+
+## 目前还做不到的事
+
+- 只有五个角色和四个场景，只有街道有夜景。
+- 没有口型同步：旁白讲述时，角色用表情和身体表演。
+- 每次改动都会在 Linux、macOS 和 Windows 上测试安装和一段短渲染，测试机没有独立显卡。
+  完整的英文 README 也在配备 RTX 3050 的 Windows 笔记本上走过一遍。欢迎反馈其他显卡的情况。
+
+## 合理使用
+
+讲你自己的故事。不要复制其他创作者的情节、角色、声音或画面风格，只使用你有权发布的音频。
 
 ## 开源协议与致谢
 
