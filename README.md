@@ -27,6 +27,7 @@
 
 <p align="center"><img src="docs/images/example.gif" width="260" alt="The example story: lost things float over a street, and then the narrator starts to float too"></p>
 <p align="center"><i>Real 3D short included in this repository, rendered 100% locally by this engine. Its shot sheet was written with <b>Claude Opus 5.6</b>.</i></p>
+<p align="center"><b><a href="docs/videos/lost-things-float.mp4">▶ Watch the full story with sound (33 s)</a></b></p>
 
 [The shot sheet](docs/SHOT_SHEET.md) · [Contributing](CONTRIBUTING.md) · [Credits](THIRD_PARTY.md) · [Interactive Architecture ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
@@ -58,9 +59,9 @@ to someone. Meet the agents and see how it measures in **[Clone a format](docs/C
 
 | **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |
 |:---:|:---:|:---:|
-| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](examples/lost-things-float/sheet.json) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](examples/lies-make-you-shorter/sheet.json) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](examples/a-mala-do-segredo/sheet.json) |
+| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](docs/videos/lost-things-float.mp4) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](docs/videos/lies-make-you-shorter.mp4) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](docs/videos/a-mala-do-segredo.mp4) |
 
-Original stories. Click one to open the sheet it was made from.
+Original stories, with narration. Click one to watch it in full HD. The sheets are in [`examples/`](examples), so you can make them again.
 
 ---
 

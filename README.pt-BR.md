@@ -27,6 +27,7 @@
 
 <p align="center"><img src="docs/images/example.gif" width="260" alt="História de exemplo: objetos perdidos flutuam pela rua até o próprio narrador começar a flutuar"></p>
 <p align="center"><i>Exemplo real incluído neste repositório, renderizado 100% localmente por este motor. O roteiro (shot sheet) foi escrito com <b>Claude Opus 5.6</b>.</i></p>
+<p align="center"><b><a href="docs/videos/lost-things-float.mp4">▶ Assista à história completa, com som, em inglês (33 s)</a></b></p>
 
 [Especificação do Shot Sheet](docs/SHOT_SHEET.md) · [Como contribuir](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md) · [Arquitetura Interativa ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
@@ -58,9 +59,9 @@ dono. Conheça os agentes e as medições em **[Clone a format](docs/CLONE_A_FOR
 
 | **A mala do segredo** | **Lost things float** (inglês) | **Every lie makes you shorter** (inglês) |
 |:---:|:---:|:---:|
-| [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="Um homem ao lado de uma mala maior do que ele">](examples/a-mala-do-segredo/sheet.json) | [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objetos flutuam sobre a rua e depois o narrador flutua também">](examples/lost-things-float/sheet.json) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="Um prefeito minúsculo ao lado do vizinho, e o narrador minúsculo tentando alcançar uma chave">](examples/lies-make-you-shorter/sheet.json) |
+| [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="Um homem ao lado de uma mala maior do que ele">](docs/videos/a-mala-do-segredo.mp4) | [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objetos flutuam sobre a rua e depois o narrador flutua também">](docs/videos/lost-things-float.mp4) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="Um prefeito minúsculo ao lado do vizinho, e o narrador minúsculo tentando alcançar uma chave">](docs/videos/lies-make-you-shorter.mp4) |
 
-Histórias originais. Clique em uma para abrir a ficha que deu origem a ela.
+Histórias originais, com narração. Clique em uma para assistir em Full HD. As fichas estão em [`examples/`](examples), para você refazer.
 
 ---
 

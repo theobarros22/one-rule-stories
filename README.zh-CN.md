@@ -27,6 +27,7 @@
 
 <p align="center"><img src="docs/images/example.gif" width="260" alt="示例动画：失物漂浮在街道上空，随后旁白自己也开始漂浮"></p>
 <p align="center"><i>仓库内置的真实 3D 样片，100% 由本引擎本地代码渲染，分镜表由 <b>Claude Opus 5.6</b> 编写。</i></p>
+<p align="center"><b><a href="docs/videos/lost-things-float.mp4">▶ 观看完整有声版（英文，33 秒）</a></b></p>
 
 [分镜表规范](docs/SHOT_SHEET.md) · [参与贡献](CONTRIBUTING.md) · [致谢](THIRD_PARTY.md) · [在线交互式架构图 ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
@@ -48,9 +49,9 @@ claude
 
 | **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |
 |:---:|:---:|:---:|
-| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](examples/lost-things-float/sheet.json) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](examples/lies-make-you-shorter/sheet.json) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](examples/a-mala-do-segredo/sheet.json) |
+| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](docs/videos/lost-things-float.mp4) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](docs/videos/lies-make-you-shorter.mp4) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](docs/videos/a-mala-do-segredo.mp4) |
 
-Original stories. Click one to open the sheet it was made from.
+均为原创故事，带旁白。点击即可观看全高清版本，分镜表在 [`examples/`](examples)。
 
 ---
 
