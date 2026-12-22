@@ -116,7 +116,7 @@ You need Git, FFmpeg and Python 3.12 or newer ([uv](https://docs.astral.sh/uv/) 
 Python 3.12 or 3.13 is best: the narration step has no package for 3.14 on Windows yet. On Linux you also need a Vulkan driver.
 
 **On Windows, run every command below in Git Bash**, which comes with Git, not in PowerShell.
-The first setup builds a small library and takes about three minutes there.
+The first setup builds a small library and takes three to five minutes there.
 
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
@@ -136,6 +136,7 @@ Read the example, look at two frames from each shot, approve it, and render it:
 Drop `--short 540` for the final `1080 × 1920`. Add `--ratio 16:9` for a horizontal version of the same story.
 
 No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower: the 33-second example took 5 min 5 s at 540p on a 4-core cloud machine.
+On a Windows laptop with an RTX 3050 (6 GB), the same story took 2 min 34 s in full 1080 x 1920.
 
 ## The example stories
 
@@ -189,7 +190,7 @@ With your own recording, `align` finds the words:
 - Five characters and four worlds. Only the street gets dark at night.
 - No lip sync. Characters act with face and body while a narrator speaks.
 - Setup and a short render are tested on Linux, macOS and Windows at every change, on machines without a real graphics card.
-  Reports from computers with one are welcome.
+  The whole README was also followed on a Windows laptop with an RTX 3050. Reports from other cards are welcome.
 - `align` understands English only.
 
 If one of these bothers you, [help is welcome](CONTRIBUTING.md).

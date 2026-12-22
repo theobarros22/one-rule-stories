@@ -13,6 +13,9 @@ You need [Claude Code](https://code.claude.com/docs), and this repository with t
 claude
 ```
 
+The agents ask for the newest Opus your Claude Code knows. Opus 5.6 needs version 2.1.354 or later: check with `claude --version` and
+update with `claude update`. Older versions use an older Opus.
+
 Put the reference video on your computer and write:
 
 > /clone-format reference.mp4

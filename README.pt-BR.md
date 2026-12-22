@@ -108,7 +108,7 @@ Você precisa de Git, FFmpeg e Python 3.12 ou mais novo (o [uv](https://docs.ast
 Prefira o Python 3.12 ou 3.13: a etapa de narração ainda não tem pacote para o 3.14 no Windows. No Linux, também precisa de um driver Vulkan.
 
 **No Windows, rode todos os comandos abaixo no Git Bash**, que vem com o Git, e não no PowerShell.
-A primeira instalação compila uma biblioteca pequena e leva uns três minutos.
+A primeira instalação compila uma biblioteca pequena e leva de três a cinco minutos.
 
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
@@ -129,6 +129,7 @@ Tire o `--short 540` para o final em 1080 x 1920. Use `--ratio 16:9` para a vers
 
 Sem placa de vídeo? No Ubuntu, `sudo apt install mesa-vulkan-drivers` desenha pelo processador. Funciona, só é mais lento:
 o exemplo de 33 segundos levou 5 min 5 s em 540p numa máquina de nuvem com 4 núcleos.
+Num notebook Windows com RTX 3050 (6 GB), a mesma história levou 2 min 34 s em 1080 x 1920.
 
 ## As histórias de exemplo
 
@@ -162,7 +163,7 @@ ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
 - São cinco personagens e quatro cenários. Só a rua escurece à noite.
 - Não há sincronia labial. Os personagens atuam com rosto e corpo enquanto um narrador fala.
 - A instalação e um render curto são testados em Linux, macOS e Windows a cada mudança, em máquinas sem placa de vídeo dedicada.
-  Relatos de quem tem uma são bem-vindos.
+  O README inteiro também foi seguido num notebook Windows com RTX 3050. Relatos de outras placas são bem-vindos.
 
 ## Uso justo, créditos e licença
 

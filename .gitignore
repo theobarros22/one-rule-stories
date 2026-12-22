@@ -6,3 +6,5 @@ __pycache__/
 *.mp4
 stories/
 !docs/videos/*.mp4
+/frames.jpg
+*.approval.json

@@ -52,6 +52,6 @@ case "${1:-}" in   # optional: the free narrator, and the tools the agents use t
   voice) install kokoro-onnx==0.6.1 ;;
   studio) install kokoro-onnx==0.6.1 opencv-python-headless ;;
 esac
-echo "Building the native library (about three minutes the first time on Windows)..."
+echo "Building the native library (three to five minutes the first time on Windows)..."
 "$PYTHON" -B -m onerule.library
 echo "Ready. Try: ./story frames examples/lost-things-float/sheet.json frames.jpg"
