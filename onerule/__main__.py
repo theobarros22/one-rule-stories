@@ -7,6 +7,8 @@
   python -m onerule align   SHEET.json VOICE WORDS     find the time of every word in your narration (English)
   python -m onerule voice   SHEET.json VOICE.wav WORDS --voice am_michael     speak the story with a free offline voice
   python -m onerule render  SHEET.json OUT.mp4         render (only the shots that changed since last time)
+  python -m onerule study   VIDEO.mp4 FOLDER           measure the format of a video: cuts, rhythm, movement, loudness
+  python -m onerule pack    SHEET.json VIDEO FOLDER    check a finished video and collect what you need to post it
 """
 import argparse
 import json
@@ -23,6 +25,17 @@ def main():
     p.add_argument("sheet", type=Path)
     p.add_argument("voice", type=Path)
     p.add_argument("words", type=Path)
+    p = sub.add_parser("study")
+    p.add_argument("video", type=Path)
+    p.add_argument("folder", type=Path)
+    p.add_argument("--against", type=Path, help="format.json of the reference, to compare")
+    p = sub.add_parser("pack")
+    p.add_argument("sheet", type=Path)
+    p.add_argument("video", type=Path)
+    p.add_argument("folder", type=Path)
+    p.add_argument("--ratio", choices=["9:16", "16:9"], default="9:16")
+    p.add_argument("--cover", help="id of the shot to use as the cover")
+    p.add_argument("--text", type=Path, help="text file with the caption of the post")
     p = sub.add_parser("voice")
     p.add_argument("sheet", type=Path)
     p.add_argument("out", type=Path)
@@ -41,10 +54,18 @@ def main():
             p.add_argument("--words", type=Path, help='word times: [{"text": "In", "start": 0.0, "end": 0.2}, ...]')
         if name == "render":
             p.add_argument("--music", type=Path)
-            p.add_argument("--music-db", type=float, default=-17.0)
+            p.add_argument("--music-db", type=float, default=-12.0, help="level of the music before it steps back for the voice")
             p.add_argument("--short", type=int, default=1080, help="shorter side in pixels (540 for a quick preview)")
             p.add_argument("--aa", type=int, choices=[1, 2], default=1, help="2 = smoother edges, slower")
     a = ap.parse_args()
+    if a.command == "study":
+        from . import study
+        result = study.study(a.video, a.folder)
+        if a.against:
+            print(study.compare(json.loads(a.against.read_text(encoding="utf-8")), result))
+        else:
+            print(json.dumps({k: v for k, v in result.items() if k != "shot_list"}, indent=1))
+        return
     require_upstream()
     from . import sheet as sh
     sheet = sh.load(a.sheet)
@@ -59,6 +80,14 @@ def main():
     elif a.command == "approve":
         sh.approve(a.sheet, sheet, a.by)
         print(f"approved by {a.by}")
+    elif a.command == "pack":
+        from .pack import pack
+        project = a.sheet.resolve().parent / ".onerule" / f"{a.sheet.stem}-{a.ratio.replace(':', 'x')}"
+        report, ready = pack(sheet, a.video, project, a.folder, not waiting, a.cover, a.text)
+        print("\n".join(report))
+        if not ready:
+            raise SystemExit("Not ready to post: fix what failed and pack again.")
+        print(f"ready to post: {a.folder}")
     elif a.command == "voice":
         from .voice import narrate
         words = narrate(sheet, a.out, a.voice, a.speed)

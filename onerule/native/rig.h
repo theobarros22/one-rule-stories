@@ -157,9 +157,9 @@ void fayHead(V skull,V R,V U,V N,F size,F yaw,F pitch,F phase,string face,F look
  orb(bud+flowerN*(.018*size),.036*size,ink);orb(bud+flowerN*(.028*size),.032*size,{0xff9d25,2});
 }
 
-// p (53 floats): 16 world-space XYZ points + 5 scalars
+// p (54 floats): 16 world-space XYZ points + 6 scalars
 //  0 hips 1 neck 2/3 hip L/R 4/5 knee L/R 6/7 ankle L/R 8/9 toe L/R
-//  10/11 shoulder L/R 12/13 elbow L/R 14/15 hand L/R | 48 size 49 look 50 gaze 51 blink 52 tilt
+//  10/11 shoulder L/R 12/13 elbow L/R 14/15 hand L/R | 48 size 49 look 50 gaze 51 blink 52 tilt 53 turn (head and chest; look moves the eyes)
 PUB void rigShot(int role,const char* faceC,float* p){
   static const char* names[]={"fay","kit","bruno","edd","ivy"};
   if(role<0||role>4)return;
@@ -167,7 +167,7 @@ PUB void rigShot(int role,const char* faceC,float* p){
   // free pose: turns off the renderer's built-in demo timeline (brows, "sly", fixed blinks), as castShot does
   struct FreePose{FreePose(F b){freePose=true;freeBlink=b;}~FreePose(){freePose=false;}} freePoseGuard(p[51]);
   auto P=[&](int i){return V{p[3*i],p[3*i+1],p[3*i+2]};};
-  F size=p[48],look=p[49],gazeY=p[50],blink=p[51],tilt=p[52];
+  F size=p[48],look=p[49],gazeY=p[50],blink=p[51],tilt=p[52],turn=p[53];
   bool girl=who=="fay",strong=who=="bruno",kit=who=="kit";
   V u=horizon(),n=cr(u,Z);
   V hip=P(0),neck=P(1);
@@ -182,7 +182,7 @@ PUB void rigShot(int role,const char* faceC,float* p){
     penJoint(h,knee,ank,w,ink,u*side,.53f,side);
     line(ank,tip,w,ink);orb(tip,w,ink);
   }
-  F chest=look*.282f,pelvis=look*.133f;
+  F chest=turn*.282f,pelvis=turn*.133f;
   if(girl||kit||strong)tailored(who,hip,neck,axis,n,size,chest,pelvis);
   else sprite("cast_"+who+"body",lerp(hip,neck,.48f)+n*(.018f*size),u,Z,(strong?1.003f:.862f)*size,(girl?.843f:.809f)*size,-lean);
   // Arms: shoulder, elbow and hand arrive already solved.
@@ -195,7 +195,7 @@ PUB void rigShot(int role,const char* faceC,float* p){
   F angle=-lean*.59f+tilt;
   V head=neck+size*(Z*(.288f*cosf(lean*.81f))+u*(.30f*sinf(lean*.81f)));
   V R=u*cosf(angle)+Z*sinf(angle),U=Z*cosf(angle)-u*sinf(angle),H=head+n*(.105f*size);
-  F yaw=look*(girl?.57f:kit?.72f:strong?.55f:.441f);
+  F yaw=turn*(girl?.57f:kit?.72f:strong?.55f:.441f);
   F pitch=-(kit?.112f:.244f)*gazeY;
   V N=norm(eye-H);
   R=norm(R-N*dot(R,N));U=cr(N,R);

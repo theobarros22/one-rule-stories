@@ -32,6 +32,7 @@ def _upstream():
     return director, studio
 
 
+BLUR_PICTURES, SHUTTER = 8, 0.5  # a blurred frame is the average of 8 moments while a 180 degree shutter is open
 SPOKEN, WAITING, OUTLINE = "#ffd21f", "#ffffff", "#171319"
 
 
@@ -47,7 +48,7 @@ def _labels(plan):
             font = ImageFont.truetype(font_file, round(size * big))
             widths, gap, edge = [font.getlength(w) for w in words], font.getlength(" ") * 1.1, round(0.1 * font.size)
             total = sum(widths) + gap * (len(words) - 1)
-            if total <= plan.width * big * 0.86:
+            if total <= plan.width * big * (0.86 if plan.wide else 0.76):  # upright, the right edge belongs to the buttons of the apps
                 break
             size *= 0.94
         ascent, descent = font.getmetrics()
@@ -120,15 +121,28 @@ class Film:
         self.plan = _rig_plan(self.studio)(Path(project), short)
         self.size = (self.plan.width, self.plan.height)
         self.aa, self.screen = aa, None
+        self.blurred = json.loads((Path(project) / "project.json").read_text(encoding="utf-8")).get("blurred", [])
 
     def picture(self, i):
         if self.screen is None:
             self.screen = self.director.Screen("rock", self.plan.width, self.aa, self.plan)
-        raw = self.screen.render(i / FPS)
+        if any(a - 1e-3 <= i / FPS < b - 1e-3 for a, b in self.blurred):
+            raw = self._blurred(i)
+        else:
+            raw = self.screen.render(i / FPS)
         image = self.director.Image.frombuffer("RGBA", self.size, raw, "raw", "RGBA", 0, 1)
         if i in self.plan.labels:
             image.alpha_composite(*self.plan.labels[i])
         return image
+
+
+    def _blurred(self, i):
+        """The shutter closes before the next frame opens, so two shots never mix at a cut."""
+        import numpy as np
+        total = np.zeros(self.size[0] * self.size[1] * 4, np.uint16)
+        for k in range(BLUR_PICTURES):
+            total += np.frombuffer(self.screen.render((i + SHUTTER * k / BLUR_PICTURES) / FPS), np.uint8)
+        return ((total + BLUR_PICTURES // 2) // BLUR_PICTURES).astype(np.uint8).tobytes()
 
 
 def write_project(folder, stage, ratio, duration, captions, mix):
@@ -136,7 +150,7 @@ def write_project(folder, stage, ratio, duration, captions, mix):
 
     def save(name, data):
         (folder / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    save("project.json", dict(style="B6", renderer="b6-studio-62", ratio=ratio, duration=duration, scene="shots.json"))
+    save("project.json", dict(style="B6", renderer="b6-studio-62", ratio=ratio, duration=duration, scene="shots.json", blurred=stage.blurred))
     save("shots.json", stage.data(ratio))
     save("captions.json", captions)
     mix(folder / "mix.wav")
@@ -186,7 +200,8 @@ def film(project, out, cache, short=1080, aa=1):
         a, b = cuts[i], cuts[i + 1]
         tracks = {k: doc["tracks"][k] for k in sorted(_references(shot, set()))}
         text = [c for c in cues if c["end"] * FPS > a and c["start"] * FPS < b]
-        name = digest([{k: v for k, v in shot.items() if k != "beat"}, tracks, text, a, b, short, aa, meta["ratio"], code])
+        blurred = [m for m in meta["blurred"] if m[1] * FPS > a and m[0] * FPS < b]
+        name = digest([{k: v for k, v in shot.items() if k != "beat"}, tracks, text, blurred, a, b, short, aa, meta["ratio"], code])
         parts.append(cache / f"{name}.mp4")
         if not parts[-1].exists():
             todo.append((i, a, b, parts[-1]))

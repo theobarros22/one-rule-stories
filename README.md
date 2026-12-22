@@ -27,8 +27,51 @@
 
 <p align="center"><img src="docs/images/example.gif" width="260" alt="The example story: lost things float over a street, and then the narrator starts to float too"></p>
 <p align="center"><i>Real 3D short included in this repository, rendered 100% locally by this engine. Its shot sheet was written with <b>Claude Opus 5.6</b>.</i></p>
+<p align="center"><b><a href="docs/videos/lost-things-float.mp4">▶ Watch the full story with sound (33 s)</a></b></p>
 
 [The shot sheet](docs/SHOT_SHEET.md) · [Contributing](CONTRIBUTING.md) · [Credits](THIRD_PARTY.md) · [Interactive Architecture ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
+
+---
+
+## 🎬 Clone the format of a viral short
+
+**Give it a video you admire. Get an original one with the same rhythm.** Eight Claude Code agents take it from the reference to a folder
+that is ready to post, and stop for your answer three times on the way.
+
+```bash
+./setup.sh studio
+claude
+> /clone-format reference.mp4
+```
+
+| | |
+|---|---|
+| 1. **Measure** | Where it cuts, the length of every shot, the movement, the loudness |
+| 2. **Write** | Three new ideas with the same structure. You choose one |
+| 3. **Stage** | Shots, acting and camera, with two frames of each. Nothing renders before your yes |
+| 4. **Render** | On your computer, then compared with the reference, number by number |
+| 5. **Pack** | Video, cover, subtitles, post text and a list of checks. You post it |
+
+It clones the **format**: rhythm, structure, movement. The story, characters, lines, voice and music are new, because the old ones belong
+to someone. Meet the agents and see how it measures in **[Clone a format](docs/CLONE_A_FORMAT.md)**.
+
+### Made with this engine
+
+| **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |
+|:---:|:---:|:---:|
+| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](docs/videos/lost-things-float.mp4) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](docs/videos/lies-make-you-shorter.mp4) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](docs/videos/a-mala-do-segredo.mp4) |
+
+Original stories, with narration. Click one to watch it in full HD. The sheets are in [`examples/`](examples), so you can make them again.
+
+### What got better
+
+<p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="The same two lines before and now: the character runs in fear and slips, instead of jogging and standing still"></p>
+
+Characters now flee, slip and fall, with motion blur on the fast moments. Their eyes move before the head. Music steps back for the voice,
+and captions stay clear of the buttons in the apps.
+
+**Movement on top of the camera's own: 0.42 in the first version, 0.90 now**, for the same story (pixels per frame at 180 x 320). Three
+popular shorts by other people measured 0.85, 1.42 and 1.84, so there is still ground to cover.
 
 ---
 
@@ -44,7 +87,8 @@
 - **Runs 100% on your computer ($0 per video).** Every frame is drawn by code (WebGPU + C++ rig). No video generator API key, no credit burn, no per-video cost.
 - **You approve before it renders.** The engine refuses a sheet nobody approved, or one that changed afterwards.
 - **Fixing one shot costs one shot.** Everything you did not touch comes straight from the per-shot cache.
-- **Your voice sets the cuts.** Give it a narration and it aligns every word, cuts on the voice, and writes the captions.
+- **Your voice sets the cuts.** Give it a narration and it aligns every word, cuts on the voice, and lights up each word in the captions as it is spoken.
+- **The camera is never dead.** It circles slowly in every shot, so the scenery slides behind the characters.
 - **Feet stay on the ground.** Bones have a fixed length and a planted foot does not slide. Automated tests verify both.
 
 ---
@@ -106,8 +150,11 @@
 
 ## ⚡ Make your first video
 
-You need Git, FFmpeg, and Python 3.12 or newer ([uv](https://docs.astral.sh/uv/) is used if you have it).
-On Linux you also need `clang++` or `g++`, and a Vulkan driver.
+You need Git, FFmpeg and Python 3.12 or newer ([uv](https://docs.astral.sh/uv/) is used if you have it).
+Python 3.12 or 3.13 is best: the narration step has no package for 3.14 on Windows yet. On Linux you also need a Vulkan driver.
+
+**On Windows, run every command below in Git Bash**, which comes with Git, not in PowerShell.
+The first setup builds a small library and takes three to five minutes there.
 
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
@@ -126,7 +173,16 @@ Read the example, look at two frames from each shot, approve it, and render it:
 
 Drop `--short 540` for the final `1080 × 1920`. Add `--ratio 16:9` for a horizontal version of the same story.
 
-No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower: the 33-second example took 5 min 18 s at 540p on a 4-core cloud machine.
+No graphics card? On Ubuntu, `sudo apt install mesa-vulkan-drivers` draws on the processor. It works, only slower: the 33-second example took 5 min 5 s at 540p on a 4-core cloud machine.
+On a Windows laptop with an RTX 3050 (6 GB), the same story took 2 min 34 s in full 1080 x 1920.
+
+## The example stories
+
+| Sheet | The rule | Voice used |
+|---|---|---|
+| [lost-things-float](examples/lost-things-float/sheet.json) | Whatever gets lost floats until someone comes back for it | `am_michael` |
+| [lies-make-you-shorter](examples/lies-make-you-shorter/sheet.json) | Every lie makes the liar a little shorter | `am_michael`, `--speed 0.95` |
+| [a-mala-do-segredo](examples/a-mala-do-segredo/sheet.json) (Portuguese) | Whoever keeps a secret carries a suitcase as big as the secret | `pm_alex`, `--speed 0.95` |
 
 ## 🤖 Make your own story with Claude Opus 5.6
 
@@ -147,7 +203,7 @@ It writes the sheet, inspects the preview frames, fixes what does not read, and 
  "props": [{"kind": "hat", "at": "corner", "size": 1.6, "height": [2.5, 1.84]}]}
 ```
 
-`onerule check` lists every problem in plain words. All fields are in [docs/SHOT_SHEET.md](docs/SHOT_SHEET.md).
+`./story check` lists every problem in plain words. All fields are in [docs/SHOT_SHEET.md](docs/SHOT_SHEET.md).
 
 ### Add your narration
 
@@ -172,7 +228,7 @@ With your own recording, `align` finds the words:
 - Five characters and four worlds. Only the street gets dark at night.
 - No lip sync. Characters act with face and body while a narrator speaks.
 - Setup and a short render are tested on Linux, macOS and Windows at every change, on machines without a real graphics card.
-  Reports from computers with one are welcome.
+  The whole README was also followed on a Windows laptop with an RTX 3050. Reports from other cards are welcome.
 - `align` understands English only.
 
 If one of these bothers you, [help is welcome](CONTRIBUTING.md).

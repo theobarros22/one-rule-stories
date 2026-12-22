@@ -27,8 +27,47 @@
 
 <p align="center"><img src="docs/images/example.gif" width="260" alt="示例动画：失物漂浮在街道上空，随后旁白自己也开始漂浮"></p>
 <p align="center"><i>仓库内置的真实 3D 样片，100% 由本引擎本地代码渲染，分镜表由 <b>Claude Opus 5.6</b> 编写。</i></p>
+<p align="center"><b><a href="docs/videos/lost-things-float.mp4">▶ 观看完整有声版（英文，33 秒）</a></b></p>
 
 [分镜表规范](docs/SHOT_SHEET.md) · [参与贡献](CONTRIBUTING.md) · [致谢](THIRD_PARTY.md) · [在线交互式架构图 ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
+
+---
+
+## 🎬 克隆爆款短片的"格式"
+
+**给它一条你欣赏的视频，得到一条节奏相同的原创短片。** 八个 Claude Code 智能体从参考视频一路做到可发布的文件夹，途中三次停下来等你确认。
+
+```bash
+./setup.sh studio
+claude
+> /clone-format reference.mp4
+```
+
+| | |
+|---|---|
+| 1. **测量** | 剪辑点、每个镜头的时长、运动量、响度 |
+| 2. **写作** | 三个结构相同的全新创意，由你选一个 |
+| 3. **分镜** | 镜头、表演与运镜，每个镜头两帧预览。你同意之前不会渲染 |
+| 4. **渲染** | 在你的电脑上完成，再与参考视频逐项对比数据 |
+| 5. **打包** | 视频、封面、字幕、发布文案和检查清单。由你自己发布 |
+
+克隆的是**格式**：节奏、结构、运动。故事、角色、台词、配音和音乐全部重新创作。详见 **[Clone a format](docs/CLONE_A_FORMAT.md)**（英文）。
+
+### 由本引擎制作
+
+| **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |
+|:---:|:---:|:---:|
+| [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objects float over a street and then the narrator floats too">](docs/videos/lost-things-float.mp4) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="A tiny mayor beside a neighbor, and a tiny narrator reaching for a key">](docs/videos/lies-make-you-shorter.mp4) | [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="A man beside a suitcase taller than he is">](docs/videos/a-mala-do-segredo.mp4) |
+
+均为原创故事，带旁白。点击即可观看全高清版本，分镜表在 [`examples/`](examples)。
+
+### 改进了什么
+
+<p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="The same two lines before and now: the character runs in fear and slips, instead of jogging and standing still"></p>
+
+角色现在会惊慌奔跑、滑倒，快速动作带有动态模糊；眼睛先动，头再跟上。旁白响起时音乐自动降低，字幕避开各平台的按钮区域。
+
+**除镜头运动之外的画面运动量：第一版 0.42，现在 0.90**（同一个故事，180 x 320 下每帧像素数）。我们测量的三条他人热门短片为 0.85、1.42 和 1.84，仍有差距。
 
 ---
 
@@ -70,6 +109,8 @@
 
 ![角色、场景与工程保障](docs/assets/showcase/zh/cast-and-tests-zh.png)
 
+![五个角色：fay、kit、bruno、edd 和 ivy](docs/images/characters.png)
+
 ---
 
 ## 🎨 如何用 Opus 5.6 搭建完整动态设计工作室（全流程视觉指南）
@@ -96,18 +137,65 @@
 
 ## ⚡ 快速生成你的第一条 3D 短片
 
+你需要 Git、FFmpeg 和 Python 3.12 或更高版本（如果已安装 [uv](https://docs.astral.sh/uv/)，会自动使用）。
+推荐 Python 3.12 或 3.13：旁白功能在 Windows 上还没有适用于 3.14 的软件包。Linux 还需要 Vulkan 驱动。
+
+**在 Windows 上，请在 Git Bash 中运行以下所有命令**（随 Git 一起安装），不要使用 PowerShell。首次安装会编译一个小型库，需要三到五分钟。
+
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
 cd one-rule-stories
 ./setup.sh
 
-.venv/bin/python -m onerule table   examples/lost-things-float/sheet.json
-.venv/bin/python -m onerule frames  examples/lost-things-float/sheet.json frames.jpg
-.venv/bin/python -m onerule approve examples/lost-things-float/sheet.json --by "Your name"
-.venv/bin/python -m onerule render  examples/lost-things-float/sheet.json example.mp4 --short 540
+./story table   examples/lost-things-float/sheet.json
+./story frames  examples/lost-things-float/sheet.json frames.jpg
+./story approve examples/lost-things-float/sheet.json --by "Your name"
+./story render  examples/lost-things-float/sheet.json example.mp4 --short 540
 ```
 
 移除 `--short 540` 即可导出高清 `1080 × 1920` 竖屏成片；添加 `--ratio 16:9` 可输出横屏版本。
+
+没有显卡？在 Ubuntu 上，`sudo apt install mesa-vulkan-drivers` 可以用处理器绘制，只是更慢：33 秒的示例在 4 核云主机上以 540p 渲染用时 5 分 5 秒。
+在配备 RTX 3050（6 GB）的 Windows 笔记本上，同一个故事以 1080 x 1920 渲染用时 2 分 34 秒。
+
+## 示例故事
+
+- [lost-things-float](examples/lost-things-float/sheet.json)（英文）：丢失的东西会飘在空中，直到有人回来找它。
+- [lies-make-you-shorter](examples/lies-make-you-shorter/sheet.json)（英文）：每说一次谎，说谎的人就变矮一点。
+- [a-mala-do-segredo](examples/a-mala-do-segredo/sheet.json)（葡萄牙文）：保守秘密的人要提着一个和秘密一样大的行李箱。
+
+## 创作你自己的故事
+
+**使用 Claude Code。** 打开本文件夹，说出你想要的故事。`.claude/skills` 中的技能会教它完整流程：
+
+> 写一个故事：在这座小镇，每说一次谎，雨就会落在说谎的人头上。
+
+它会编写分镜表、查看预览帧、修正看不清楚的地方，并在渲染前等待你的批准。
+
+**手动编写。** 复制 `examples/lost-things-float/sheet.json` 并修改。`./story check` 会列出所有问题，全部字段见
+[docs/SHOT_SHEET.md](docs/SHOT_SHEET.md)（英文）。
+
+**旁白。** 免费语音 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M)（Apache 2.0）在你的电脑上运行，只需下载一次（200 MB）：
+
+```bash
+./setup.sh voice     # 只需一次
+./story voice  sheet.json voice.wav words.json --voice am_michael     # 英文；葡萄牙文用 pm_alex 或 pf_dora
+./story render sheet.json video.mp4 --voice voice.wav --words words.json
+```
+
+如果使用你自己的录音，`align` 只能识别英文。其他语言请通过 `--words` 传入配音工具生成的时间文件：
+`[{"text": "In", "start": 0.0, "end": 0.18}, ...]`。默认字幕字体不含中文字符，中文旁白和中文字幕尚未测试。
+
+## 目前还做不到的事
+
+- 只有五个角色和四个场景，只有街道有夜景。
+- 没有口型同步：旁白讲述时，角色用表情和身体表演。
+- 每次改动都会在 Linux、macOS 和 Windows 上测试安装和一段短渲染，测试机没有独立显卡。
+  完整的英文 README 也在配备 RTX 3050 的 Windows 笔记本上走过一遍。欢迎反馈其他显卡的情况。
+
+## 合理使用
+
+讲你自己的故事。不要复制其他创作者的情节、角色、声音或画面风格，只使用你有权发布的音频。
 
 ## 开源协议与致谢
 

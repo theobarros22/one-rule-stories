@@ -58,13 +58,13 @@ def wave(t0, t1, base, amount, period, phase):
 
 
 def life(seed, t0, t1, gaze):
-    """Irregular blinks and small gaze drift, repeatable for the same shot and character."""
+    """Irregular blinks and small gaze drift, repeatable for the same shot and character. A directed gaze is left as it is."""
     rnd = random.Random(seed)
     times, t = [], t0 + rnd.uniform(0.4, 1.8)
     while t < t1 + 0.5:
         times.append(round(t, 2))
         t += rnd.uniform(2.2, 4.6)
-    return dict(blink=blink(*times) if times else 0, gaze=wave(t0, t1, gaze, 0.08, rnd.uniform(4.5, 6.5), rnd.uniform(0, 6.28)))
+    return dict(blink=blink(*times) if times else 0, gaze=gaze if isinstance(gaze, dict) else wave(t0, t1, gaze, 0.08, rnd.uniform(4.5, 6.5), rnd.uniform(0, 6.28)))
 
 
 # ---------------------------------------------------------------- actions
@@ -76,6 +76,21 @@ class Shot:
         self.ground = "street" if world == "street" else "flat"
 
     def look(self, at, target):
+        """(sideways, up or down) for the eyes. A sequence of targets becomes two channels; rig.py makes the head follow the eyes."""
+        if isinstance(target, list) and target and isinstance(target[0], (tuple, list)):
+            spots = [(self.t0 + dt, self._look(at, where)) for where, dt in target]
+            if len(spots) == 1:
+                return spots[0][1]
+
+            def channel(i):
+                rows = [spots[0][0], spots[0][1][i]]
+                for (_, before), (t, after) in zip(spots, spots[1:]):
+                    rows += [round(t, 3), before[i], round(t + 0.13, 3), after[i]]
+                return key(*rows)
+            return channel(0), channel(1)
+        return self._look(at, target)
+
+    def _look(self, at, target):
         if target in (None, "camera"):
             return 0.0, 0.0
         if target == "up":
@@ -132,6 +147,12 @@ def sit(s, who, model, at, expression, size=1.0, look=None, facing="right", chan
         for d in (-0.33, 0.33):
             s.stage.box([x + across[0] * d * size, y + across[1] * d * size, (floor + top) / 2 - 0.02],
                         [0.3 * size, 0.06, max(0.04, top - floor - 0.05)], "5a3a22", "wood", yaw=yaw)
+
+
+def fall(s, who, model, at, expression, size=1.0, look=None, facing="right", begin=0.0):
+    """Slips and lands sitting. `facing` is where the feet shoot to."""
+    side, gaze = s.look(at, look)
+    s.rig(who, model, expression, size, side, gaze, action="fall", start=at[:2], facing=facing, t0=s.t0 + begin)
 
 
 def hug(s, a, b, center, face_a, face_b, size_a=1.0, size_b=1.0, begin=0.0):

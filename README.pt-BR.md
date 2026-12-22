@@ -27,8 +27,51 @@
 
 <p align="center"><img src="docs/images/example.gif" width="260" alt="História de exemplo: objetos perdidos flutuam pela rua até o próprio narrador começar a flutuar"></p>
 <p align="center"><i>Exemplo real incluído neste repositório, renderizado 100% localmente por este motor. O roteiro (shot sheet) foi escrito com <b>Claude Opus 5.6</b>.</i></p>
+<p align="center"><b><a href="docs/videos/lost-things-float.mp4">▶ Assista à história completa, com som, em inglês (33 s)</a></b></p>
 
 [Especificação do Shot Sheet](docs/SHOT_SHEET.md) · [Como contribuir](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md) · [Arquitetura Interativa ↗](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
+
+---
+
+## 🎬 Clone o formato de um vídeo viral
+
+**Entregue um vídeo que você admira. Receba um original com o mesmo ritmo.** Oito agentes do Claude Code vão da referência até uma pasta
+pronta para postar, e param três vezes no caminho para ouvir a sua resposta.
+
+```bash
+./setup.sh studio
+claude
+> /clone-format referencia.mp4
+```
+
+| | |
+|---|---|
+| 1. **Medir** | Onde ele corta, a duração de cada plano, o movimento, o volume |
+| 2. **Escrever** | Três ideias novas com a mesma estrutura. Você escolhe uma |
+| 3. **Encenar** | Planos, atuação e câmera, com dois quadros de cada. Nada renderiza antes do seu sim |
+| 4. **Renderizar** | No seu computador, e depois comparar com a referência, número por número |
+| 5. **Empacotar** | Vídeo, capa, legendas, texto do post e uma lista de checagens. Quem posta é você |
+
+O que se clona é o **formato**: ritmo, estrutura, movimento. História, personagens, falas, voz e música são novos, porque os antigos têm
+dono. Conheça os agentes e as medições em **[Clone a format](docs/CLONE_A_FORMAT.md)** (em inglês).
+
+### Feitos com este motor
+
+| **A mala do segredo** | **Lost things float** (inglês) | **Every lie makes you shorter** (inglês) |
+|:---:|:---:|:---:|
+| [<img src="docs/videos/a-mala-do-segredo.gif" width="220" alt="Um homem ao lado de uma mala maior do que ele">](docs/videos/a-mala-do-segredo.mp4) | [<img src="docs/videos/lost-things-float.gif" width="220" alt="Objetos flutuam sobre a rua e depois o narrador flutua também">](docs/videos/lost-things-float.mp4) | [<img src="docs/videos/lies-make-you-shorter.gif" width="220" alt="Um prefeito minúsculo ao lado do vizinho, e o narrador minúsculo tentando alcançar uma chave">](docs/videos/lies-make-you-shorter.mp4) |
+
+Histórias originais, com narração. Clique em uma para assistir em Full HD. As fichas estão em [`examples/`](examples), para você refazer.
+
+### O que melhorou
+
+<p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="As mesmas duas falas antes e agora: o personagem foge com medo e escorrega, em vez de trotar e ficar parado"></p>
+
+Os personagens agora fogem, escorregam e caem, com desfoque de movimento nos momentos rápidos. Os olhos se movem antes da cabeça. A música
+abaixa quando a voz fala, e a legenda fica longe dos botões dos aplicativos.
+
+**Movimento além do da câmera: 0,42 na primeira versão, 0,90 agora**, na mesma história (pixels por quadro em 180 x 320). Três vídeos curtos
+populares de outras pessoas mediram 0,85, 1,42 e 1,84, então ainda há o que melhorar.
 
 ---
 
@@ -73,6 +116,8 @@ O `one-rule-stories` transforma um **shot sheet** (um pequeno arquivo JSON) em u
 
 ![Elenco, Mundos e Garantias do Motor](docs/assets/showcase/pt/cast-and-tests-pt.png)
 
+![Os cinco personagens: fay, kit, bruno, edd e ivy](docs/images/characters.png)
+
 ---
 
 ## 🎨 Como Construir um Motion Design Studio com Opus 5.6 (Guia Visual Completo)
@@ -99,35 +144,74 @@ O `one-rule-stories` transforma um **shot sheet** (um pequeno arquivo JSON) em u
 
 ## ⚡ Faça seu primeiro vídeo
 
-Você precisa de Git, FFmpeg e Python 3.12+ (`uv` é usado automaticamente se estiver instalado). No Linux, também `clang++`/`g++` e driver Vulkan.
+Você precisa de Git, FFmpeg e Python 3.12 ou mais novo (o [uv](https://docs.astral.sh/uv/) é usado se estiver instalado).
+Prefira o Python 3.12 ou 3.13: a etapa de narração ainda não tem pacote para o 3.14 no Windows. No Linux, também precisa de um driver Vulkan.
+
+**No Windows, rode todos os comandos abaixo no Git Bash**, que vem com o Git, e não no PowerShell.
+A primeira instalação compila uma biblioteca pequena e leva de três a cinco minutos.
 
 ```bash
 git clone https://github.com/theobarros22/one-rule-stories
 cd one-rule-stories
 ./setup.sh
-
-.venv/bin/python -m onerule table   examples/lost-things-float/sheet.json
-.venv/bin/python -m onerule frames  examples/lost-things-float/sheet.json frames.jpg
-.venv/bin/python -m onerule approve examples/lost-things-float/sheet.json --by "Seu nome"
-.venv/bin/python -m onerule render  examples/lost-things-float/sheet.json example.mp4 --short 540
 ```
 
-Remova `--short 540` para gerar em `1080 × 1920` final. Adicione `--ratio 16:9` para versão horizontal.
-
-### Crie sua própria história com Claude Opus 5.6
-
-Abra a pasta no **Claude Code (Opus 5.6)** — a skill em `.claude/skills/one-rule-story` já ensina o processo inteiro:
-
-> *Crie uma história onde, nesta cidade, toda mentira faz chover em cima do mentiroso.*
-
-### Adicione sua narração
+Leia o exemplo, veja dois quadros de cada plano, aprove e renderize:
 
 ```bash
-.venv/bin/python -m pip install pocketsphinx
-.venv/bin/python -m onerule align  sheet.json voice.mp3 words.json
-.venv/bin/python -m onerule render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
+./story table   examples/lost-things-float/sheet.json
+./story frames  examples/lost-things-float/sheet.json frames.jpg
+./story approve examples/lost-things-float/sheet.json --by "Seu nome"
+./story render  examples/lost-things-float/sheet.json exemplo.mp4 --short 540
 ```
 
-## Licença e créditos
+Tire o `--short 540` para o final em 1080 x 1920. Use `--ratio 16:9` para a versão horizontal da mesma história.
 
-Licença **MIT** ([LICENSE](LICENSE)). Personagens, mundos e renderizador baseados no [Stickman Video Director](https://github.com/doorlessai/stickman-video-director) (MIT). Detalhes em [THIRD_PARTY.md](THIRD_PARTY.md). Projeto independente, não afiliado à Anthropic.
+Sem placa de vídeo? No Ubuntu, `sudo apt install mesa-vulkan-drivers` desenha pelo processador. Funciona, só é mais lento:
+o exemplo de 33 segundos levou 5 min 5 s em 540p numa máquina de nuvem com 4 núcleos.
+Num notebook Windows com RTX 3050 (6 GB), a mesma história levou 2 min 34 s em 1080 x 1920.
+
+## As histórias de exemplo
+
+- [a-mala-do-segredo](examples/a-mala-do-segredo/sheet.json), em português: quem guarda um segredo carrega uma mala do tamanho dele.
+- [lost-things-float](examples/lost-things-float/sheet.json), em inglês: o que se perde flutua até alguém voltar para buscar.
+- [lies-make-you-shorter](examples/lies-make-you-shorter/sheet.json), em inglês: cada mentira deixa quem mentiu um pouco mais baixo.
+
+## Faça a sua história
+
+**Com o Claude Code.** Abra esta pasta e diga o que quer. A skill em `.claude/skills` ensina o processo inteiro:
+
+> Faça uma história em que, nesta cidade, cada mentira faz chover em cima de quem mentiu.
+
+**À mão.** Copie `examples/lost-things-float/sheet.json` e mude. O `./story check` lista cada problema, e todos os campos estão em
+[docs/SHOT_SHEET.md](docs/SHOT_SHEET.md) (em inglês).
+
+**Narração.** A voz grátis [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) roda no seu computador, depois de um
+download de 200 MB:
+
+```bash
+./setup.sh voice     # uma vez
+./story voice  ficha.json voz.wav palavras.json --voice pm_alex     # ou pf_dora
+./story render ficha.json video.mp4 --voice voz.wav --words palavras.json
+```
+
+Com a sua própria gravação, o `align` acha o tempo das palavras só em inglês. Em português, passe em `--words` o arquivo de tempos da sua
+ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
+
+## O que ainda não faz
+
+- São cinco personagens e quatro cenários. Só a rua escurece à noite.
+- Não há sincronia labial. Os personagens atuam com rosto e corpo enquanto um narrador fala.
+- A instalação e um render curto são testados em Linux, macOS e Windows a cada mudança, em máquinas sem placa de vídeo dedicada.
+  O README inteiro também foi seguido num notebook Windows com RTX 3050. Relatos de outras placas são bem-vindos.
+
+## Uso justo, créditos e licença
+
+Conte as suas próprias histórias. Não copie enredo, personagens, voz ou visual de outro criador, e só use áudio que você pode
+publicar.
+
+Licença MIT, veja [LICENSE](LICENSE). Personagens, cenários e renderizador vêm do
+[Stickman Video Director](https://github.com/doorlessai/stickman-video-director), também MIT. Detalhes em
+[THIRD_PARTY.md](THIRD_PARTY.md).
+
+Claude e Claude Code são produtos da Anthropic. Este é um projeto independente, sem afiliação, patrocínio ou apoio da Anthropic.

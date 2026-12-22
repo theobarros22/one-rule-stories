@@ -48,7 +48,10 @@ install() {
 }
 install -r "$REQUIREMENTS" $EXTRA
 install --only-binary pocketsphinx pocketsphinx 2>/dev/null || echo "Note: pocketsphinx has no package for this Python, so 'align' will not work. Everything else does."
-if [ "${1:-}" = voice ]; then install kokoro-onnx==0.6.1; fi   # optional: the free narrator
-echo "Building the native library (about three minutes the first time on Windows)..."
+case "${1:-}" in   # optional: the free narrator, and the tools the agents use to study a video
+  voice) install kokoro-onnx==0.6.1 ;;
+  studio) install kokoro-onnx==0.6.1 opencv-python-headless ;;
+esac
+echo "Building the native library (three to five minutes the first time on Windows)..."
 "$PYTHON" -B -m onerule.library
 echo "Ready. Try: ./story frames examples/lost-things-float/sheet.json frames.jpg"
