@@ -95,6 +95,8 @@ claude
 
 ![角色、场景与工程保障](docs/assets/showcase/zh/cast-and-tests-zh.png)
 
+![五个角色：fay、kit、bruno、edd 和 ivy](docs/images/characters.png)
+
 ---
 
 ## ⚡ 快速生成你的第一条 3D 短片

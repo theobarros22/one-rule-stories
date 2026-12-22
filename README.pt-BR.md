@@ -110,6 +110,8 @@ O `one-rule-stories` transforma um **shot sheet** (um pequeno arquivo JSON) em u
 
 ![Elenco, Mundos e Garantias do Motor](docs/assets/showcase/pt/cast-and-tests-pt.png)
 
+![Os cinco personagens: fay, kit, bruno, edd e ivy](docs/images/characters.png)
+
 ---
 
 ## ⚡ Faça o primeiro vídeo

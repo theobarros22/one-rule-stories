@@ -116,6 +116,8 @@ popular shorts by other people measured 0.85, 1.42 and 1.84, so there is still g
 
 ![Cast, Worlds & Verified Engine Guarantees](docs/assets/showcase/en/cast-and-tests-en.png)
 
+![The five characters: fay, kit, bruno, edd and ivy](docs/images/characters.png)
+
 `fay`, `kit`, `bruno`, `edd`, and `ivy`, from Stickman Video Director. Any of them can be a child with `"size": 0.7`.
 
 ---
