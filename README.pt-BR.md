@@ -61,6 +61,12 @@ O `one-rule-stories` transforma um **shot sheet** (um pequeno arquivo JSON) em u
 
 [![Arquitetura Animada do one-rule-stories (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
+### 📊 Telemetria Animada de Tempo & Custo (affectUI)
+
+> [![Abrir Telemetria Interativa](https://img.shields.io/badge/📊_Abrir_Telemetria_Interativa-affectUI_Live-FFB830?style=for-the-badge)](https://theobarros22.github.io/one-rule-stories/interactive/telemetry.html)
+
+[![Trace Waterfall Real na RTX 3050 — R$ 0 por Vídeo](docs/assets/showcase/one-rule-telemetry.gif)](https://theobarros22.github.io/one-rule-stories/interactive/telemetry.html)
+
 ---
 
 ## 🎭 Personagens, Mundos & Garantias Testadas

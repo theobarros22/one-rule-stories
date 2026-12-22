@@ -61,6 +61,12 @@
 
 [![one-rule-stories Animated Architecture Story (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
+### 📊 Animated Performance & Cost Telemetry (affectUI)
+
+> [![Open Interactive Telemetry](https://img.shields.io/badge/📊_Open_Interactive_Telemetry-affectUI_Live-FFB830?style=for-the-badge)](https://theobarros22.github.io/one-rule-stories/interactive/telemetry.html)
+
+[![Measured Windows RTX 3050 Trace Waterfall — $0 Per Video](docs/assets/showcase/one-rule-telemetry.gif)](https://theobarros22.github.io/one-rule-stories/interactive/telemetry.html)
+
 1. The **sheet** says who does what, where, with which emotion, and how the camera sees it.
 2. The engine turns it into a scene. A deterministic C++ skeleton solver places every joint, for every frame.
 3. The renderer from [Stickman Video Director](https://github.com/doorlessai/stickman-video-director) paints it with WebGPU.

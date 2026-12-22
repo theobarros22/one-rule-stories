@@ -58,6 +58,12 @@
 
 [![one-rule-stories 动态架构演示 (Archify)](docs/interactive/story.svg)](https://theobarros22.github.io/one-rule-stories/interactive/architecture.html)
 
+### 📊 性能与成本动态遥测图（affectUI）
+
+> [![体验交互式遥测图](https://img.shields.io/badge/📊_体验交互式遥测图-affectUI_Live-FFB830?style=for-the-badge)](https://theobarros22.github.io/one-rule-stories/interactive/telemetry.html)
+
+[![Windows RTX 3050 实测耗时瀑布图 — 单条 $0 成本](docs/assets/showcase/one-rule-telemetry.gif)](https://theobarros22.github.io/one-rule-stories/interactive/telemetry.html)
+
 ---
 
 ## 🎭 角色库、场景与自动化引擎保障
