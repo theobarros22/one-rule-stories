@@ -11,7 +11,8 @@ You make the characters act. You edit `stories/<name>/sheet.json` after `directo
 
 - One clear pose and one feeling per shot. If the feeling changes, change it on the word that causes it: `[["worried", 0], ["crying", 1.8]]`.
 - People look at what they care about. Two people in a shot look at each other or avoid each other on purpose.
-- Use `walk`, `run`, `sit`, `hug` and `float` when the story moves someone. Do not add movement that means nothing.
+- A reaction starts in the eyes. Change `look` on the word that causes it, then the emotion: `"look": [["camera", 0], ["friend", 1.1]]`.
+- Use `walk`, `run`, `flee`, `sit`, `hug`, `float` and `fall` when the story moves someone. Fear is `flee`, not `run`. Do not add movement that means nothing.
 - Nobody passes in front of the face that matters.
 - Smiling at someone else's pain reads as cruelty. Check the last emotion of every shot.
 

@@ -54,7 +54,7 @@ def main():
             p.add_argument("--words", type=Path, help='word times: [{"text": "In", "start": 0.0, "end": 0.2}, ...]')
         if name == "render":
             p.add_argument("--music", type=Path)
-            p.add_argument("--music-db", type=float, default=-17.0)
+            p.add_argument("--music-db", type=float, default=-12.0, help="level of the music before it steps back for the voice")
             p.add_argument("--short", type=int, default=1080, help="shorter side in pixels (540 for a quick preview)")
             p.add_argument("--aa", type=int, choices=[1, 2], default=1, help="2 = smoother edges, slower")
     a = ap.parse_args()

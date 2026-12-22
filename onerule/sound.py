@@ -18,6 +18,9 @@ def mix(sheet, folder, starts, duration, out, voice=None, music=None, music_db=-
         source(voice, f"atrim=0:{duration},apad=whole_dur={duration}")
     if music:
         source(music, f"LOOP,atrim=0:{duration},volume={music_db}dB,afade=t=out:st={max(0, duration - 2.5)}:d=2.5")
+    if voice and music:  # the music steps back while someone speaks and returns in the pauses
+        chains.append("[a0]asplit[spoken][key];[a1][key]sidechaincompress=threshold=0.02:ratio=5:attack=60:release=700[low]")
+        labels[:2] = ["[spoken]", "[low]"]
     for shot, t in zip(sheet["shots"], starts):
         for x in shot.get("sounds", []):
             delay = round((t + x.get("at", 0.0)) * 1000)

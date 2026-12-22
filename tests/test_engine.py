@@ -25,8 +25,9 @@ def value(x, t):
 class Skeleton(unittest.TestCase):
     def rigs(self):
         for who in ("edd", "fay"):
-            for action in ("walk", "run"):
-                yield dict(rig=who, action=action, start=[-1, 13], end=[1.5, 13], t0=0, t1=1.6 if action == "run" else 3.2, ground="street")
+            for action in ("walk", "run", "flee"):
+                yield dict(rig=who, action=action, start=[-1, 13], end=[1.5, 13], t0=0, t1=3.2 if action == "walk" else 1.6, ground="street")
+            yield dict(rig=who, action="fall", start=[0, 0], t0=0.2)
             yield dict(rig=who, action="stand", start=[0, 0])
             yield dict(rig=who, action="sit", start=[0, 0], change="sit", t0=0.5)
             yield dict(rig=who, action="float", start=[0, 0], lift=0.8)
@@ -41,8 +42,8 @@ class Skeleton(unittest.TestCase):
                         self.assertAlmostEqual(got, want, places=4, msg=f"{o['rig']} {o['action']} {name}")
 
     def test_planted_foot_does_not_slide(self):
-        for action in ("walk", "run"):
-            o = dict(rig="edd", action=action, start=[-1, 13], end=[1.5, 13], t0=0, t1=1.6 if action == "run" else 3.2, ground="street")
+        for action in ("walk", "run", "flee"):
+            o = dict(rig="edd", action=action, start=[-1, 13], end=[1.5, 13], t0=0, t1=3.2 if action == "walk" else 1.6, ground="street")
             gait, checked = rig.Gait(o), 0
             for i in range(1, 44):
                 for k in (0, 1):
@@ -52,6 +53,19 @@ class Skeleton(unittest.TestCase):
                         self.assertLess(math.dist(p[:2], q[:2]), 0.02, f"{action} frame {i}")
                         checked += 1
             self.assertGreater(checked, 3)
+
+
+    def test_a_fall_ends_on_the_ground(self):
+        for who in ("edd", "fay"):
+            end = rig.pose(dict(rig=who, action="fall", start=[0, 0], t0=0.2), 2.0, RIGHT, value)
+            points = [end[3 * i:3 * i + 3] for i in range(16)]
+            self.assertLess(points[0][2], 0.15)
+            self.assertGreaterEqual(min(p[2] for p in points), 0)
+
+    def test_the_head_turns_after_the_eyes(self):
+        look = lambda x, t: float(t >= 1.0) if x == "turning" else value(x, t)
+        eyes, head = zip(*[(p[49], p[53]) for p in (rig.pose(dict(rig="edd", start=[0, 0], look="turning"), i / 30, RIGHT, look) for i in range(60))])
+        self.assertEqual((eyes.index(1.0), head.index(1.0)), (30, 35))
 
 
 class Sheets(unittest.TestCase):
@@ -76,6 +90,17 @@ class Sheets(unittest.TestCase):
         found = "\n".join(sh.problems(bad))
         for text in ("framing", "colour", "nobody"):
             self.assertIn(text, found)
+
+    def test_only_fast_moments_are_blurred(self):
+        sheet = copy.deepcopy(self.sheet)
+        shot = sheet["shots"][0]
+        shot["actors"] = [dict(who=next(iter(sheet["cast"])), does="fall", at="corner", begin=0.5, look=[["camera", 0], ["left", 1.0]])]
+        self.assertEqual(sh.problems(sheet), [])
+        self.assertEqual(scene.build(sheet)[0].blurred, [[0.5, 0.5 + rig.FALL_SECONDS]])
+        shot["motion_blur"] = False
+        self.assertEqual(scene.build(sheet)[0].blurred, [])
+        shot["actors"][0]["look"] = [["camera", 0], ["left", 0.1]]
+        self.assertIn("looks", "".join(sh.problems(sheet)))
 
     def test_edit_cancels_approval(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -118,6 +143,20 @@ class Sheets(unittest.TestCase):
                 sound.mix(dict(shots=[]), folder, [], 6.0, out, voice=spoken)
                 with wave.open(str(out)) as f:
                     self.assertAlmostEqual(f.getnframes() / f.getframerate(), 6.0, delta=1 / 30)
+
+
+    def test_music_steps_back_for_the_voice(self):
+        with tempfile.TemporaryDirectory() as folder:
+            spoken, music, out = (Path(folder) / n for n in ("voice.wav", "music.wav", "mix.wav"))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=300:r=48000:d=4", str(spoken)], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=3000:r=48000:d=3", str(music)], check=True)
+            sound.mix(dict(shots=[]), folder, [], 9.0, out, voice=spoken, music=music, music_db=-12)
+            with wave.open(str(out)) as f:
+                heard = np.frombuffer(f.readframes(-1), np.int16)[::2].astype(float)
+            tone = np.exp(-2j * np.pi * 3000 * np.arange(48000) / 48000)
+            during, after = (abs(heard[t * 48000:(t + 1) * 48000] @ tone) for t in (2, 5))
+            self.assertGreater(after, 2 * during)
+            self.assertEqual(pack.sound_offset(out, out), (1.0, 0.0))
 
 
 class Studio(unittest.TestCase):

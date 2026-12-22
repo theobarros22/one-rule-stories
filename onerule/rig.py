@@ -19,12 +19,16 @@ TORSO = {"fay": 0.639}
 STAND_HIP = 0.69
 SIT_HIP = 0.40
 SIT_BACK = 0.30
+FALL_SECONDS = 0.9
+HEAD_DELAY = 0.15  # the eyes arrive first, then the head and the chest
 Z = [0.0, 0.0, 1.0]
 
 # contact: share of the cycle each foot spends on the ground
 GAITS = {
     "walk": dict(rate=2.0, contact=0.62, hip=0.675, bounce=0.018, lean=0.06, lift=0.10, swing=0.13, arm=0.38),
     "run": dict(rate=3.0, contact=0.36, hip=0.635, bounce=0.032, lean=0.30, lift=0.30, swing=0.24, arm=0.30),
+    # running scared: high knees, arms out and flailing, the torso thrown from side to side
+    "flee": dict(rate=3.0, contact=0.33, hip=0.62, bounce=0.05, lean=0.40, lift=0.44, swing=0.26, arm=0.20, open=0.17, sway=0.13),
 }
 
 
@@ -144,7 +148,7 @@ def seat(who, at, forward, size, height):
 
 
 def pose(o, t, right, value):
-    """53 floats for rigShot(). right = screen-right on the ground; value(x, t) samples a keyed channel."""
+    """54 floats for rigShot(). right = screen-right on the ground; value(x, t) samples a keyed channel."""
     who, s, action = o["rig"], o.get("size", 1.0), o.get("action", "stand")
     legs, camera = leg_scale(who), cross(right, Z)
     t0 = o.get("t0", 0.0)
@@ -180,10 +184,25 @@ def pose(o, t, right, value):
             for side in (-1, 1):
                 ankle = add([x, y, floor + ANKLE * s], mul(right, side * 0.07 * s), mul(camera, 0.03 * side * s))
                 feet.append((ankle, add(ankle, mul(forward, FOOT * s))))
+        elif action == "fall":
+            forward = facing(o, right)
+            slip, down = ease(t0, t0 + 0.22, t), ease(t0 + 0.14, t0 + 0.5, t)
+            bounce = 0.07 * math.sin(math.pi * ease(t0 + 0.5, t0 + 0.74, t))
+            hips = add(lerp(hips, [x, y, floor + 0.11 * s], down * down), mul(forward, -0.26 * s * down), mul(Z, bounce * s))
+            lean = 0.02 - 0.62 * slip + 0.3 * ease(t0 + 0.46, t0 + FALL_SECONDS, t)
+            feet = []
+            for k, side in enumerate((-1, 1)):  # the feet shoot forward first, one higher than the other, then the heels land
+                kick = math.sin(math.pi * ease(t0, t0 + 0.62 + 0.08 * k, t)) * (0.30 + 0.12 * k)
+                ankle = add([x, y, floor + (ANKLE + kick) * s], mul(right, side * 0.09 * s * (1 - slip)), mul(camera, 0.07 * side * s * slip),
+                            mul(forward, (0.27 + 0.05 * k) * s * slip))
+                toe = 0.3 * slip + 1.0 * down
+                feet.append((ankle, add(ankle, mul(forward if slip else mul(right, side), FOOT * s * math.cos(toe)), mul(Z, FOOT * s * math.sin(toe)))))
         elif action == "hug":
             forward = norm([*o["face_dir"], 0.0])
             lean = -0.14 * ease(t0, t0 + 0.6, t)  # heads are large: torsos lean away so they do not intersect
     up = norm(add(mul(Z, math.cos(lean)), mul(forward, math.sin(lean))))
+    if arm.get("sway"):
+        up = norm(add(up, mul(right, arm["sway"] * math.sin(2 * math.pi * gait.phase(t, 0)))))
     neck = add(hips, mul(up, torso(who) * s))
     hip = [add(hips, mul(right, side * 0.06 * s), mul(camera, 0.031 * s)) for side in (-1, 1)]
     knees, ankles, toes = [], [], []
@@ -201,6 +220,14 @@ def pose(o, t, right, value):
                    mul(forward, s * arm["swing"] * swing[k]), mul(right, side * (0.05 + 0.17 * dangle) * s),
                    mul(Z, 0.16 * dangle * s))
         pole = add(mul(forward, -1.0), mul(Z, -0.4))
+        if arm.get("open"):
+            goal = add(goal, mul(right, side * arm["open"] * s), mul(Z, 0.22 * s * swing[k]))
+            pole = add(pole, mul(right, side * 1.2))
+        if action == "fall":  # the arms fly up, then catch the ground behind the body
+            thrown = add(shoulder, mul(right, side * 0.30 * s), mul(Z, 0.34 * s))
+            caught = add(hips, mul(forward, -0.30 * s), mul(right, side * 0.06 * s), mul(camera, side * 0.14 * s))
+            caught[2] = floor + 0.03 * s
+            goal = lerp(lerp(goal, thrown, slip), caught, ease(t0 + 0.32, t0 + 0.54, t))
         if action == "sit":
             goal = lerp(goal, add(knees[k], mul(Z, 0.05 * s)), 0.85 * down)
         reach = o.get("reach")
@@ -216,7 +243,8 @@ def pose(o, t, right, value):
         elbows.append(elbow)
         hands.append(hand)
     points = [hips, neck, *hip, *knees, *ankles, *toes, *shoulders, *elbows, *hands]
-    return [c for p in points for c in p] + [s] + [value(o.get(k, 0.0), t) for k in ("look", "gaze", "blink", "tilt")]
+    return [c for p in points for c in p] + [s] + [value(o.get(k, 0.0), t) for k in ("look", "gaze", "blink", "tilt")] \
+        + [value(o.get("look", 0.0), t - HEAD_DELAY)]
 
 
 def bone_lengths(flat):

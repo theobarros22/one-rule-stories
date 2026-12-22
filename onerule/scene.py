@@ -1,6 +1,7 @@
 """Sheet -> renderer scene. Camera, actors and props for every shot, in 9:16 and 16:9."""
 from . import moves
-from .sheet import ANGLES, FRAMINGS, HEIGHTS, LIGHT, SheetError, timing
+from .rig import FALL_SECONDS
+from .sheet import ANGLES, FRAMINGS, HEIGHTS, LIGHT, MOVING, SheetError, timing
 from stage import Stage, camera, key, travel
 
 
@@ -12,6 +13,7 @@ def _pair(v, default):
 def build(sheet, words=None):
     starts, duration, words = timing(sheet, words)
     stage = Stage(sheet["shots"][0]["world"], duration, primary="9:16")
+    stage.blurred = []  # [start, end] of the moments drawn with motion blur
     for i, shot in enumerate(sheet["shots"]):
         t0 = starts[i]
         t1 = starts[i + 1] if i + 1 < len(starts) else duration
@@ -36,14 +38,17 @@ def _shot(stage, sheet, index, shot, t0, t1):
         at[a["who"]] = where(a.get("at") or a["from"], a)
         if a.get("does") == "hug":
             at[a["with"]] = at[a["who"]]
-    tracks, lifts = {}, {}
+    tracks, lifts, fast = {}, {}, []
     for a in actors:
         who, does, spot = a["who"], a.get("does", "stand"), at[a["who"]]
         member = sheet["cast"][who]
         model, size = member["model"], member.get("size", 1.0)
         mood = a.get("emotion", shot["emotion"])
         look = a.get("look")
-        look = at.get(look) or (where(look) if look in sheet["places"] else look)
+
+        def target(name):
+            return at.get(name) or (where(name) if name in sheet["places"] else name)
+        look = [[target(name), dt] for name, dt in look] if isinstance(look, list) else target(look)
         begin = a.get("begin", 0.0)
         reach = None
         if a.get("reach"):
@@ -52,8 +57,13 @@ def _shot(stage, sheet, index, shot, t0, t1):
             reach = dict(hand=r.get("hand", "right"), at=t0 + r.get("begin", 0.0),
                          to=[spot[0] + right[0] * r.get("side", 0.5), spot[1] + right[1] * r.get("side", 0.5) - 0.1,
                              spot[2] + r.get("up", 1.7) * size])
-        if does in ("walk", "run"):
+        if does in MOVING:
             tracks[who] = moves.travel_on_foot(s, who, model, spot, where(a["to"], a), mood, does, size, begin, a.get("end"), look)
+            if does != "walk":
+                fast.append([t0 + begin, t0 + a["end"] if a.get("end") else t1])
+        elif does == "fall":
+            moves.fall(s, who, model, spot, mood, size, look, a.get("facing", "right"), begin)
+            fast.append([t0 + begin, min(t1, t0 + begin + FALL_SECONDS)])
         elif does == "sit":
             moves.sit(s, who, model, spot, mood, size, look, a.get("facing", "right"), a.get("change"), begin, a.get("bench", True))
         elif does == "hug":
@@ -65,6 +75,8 @@ def _shot(stage, sheet, index, shot, t0, t1):
             moves.floating(s, who, model, spot, mood, size, look, lifts[who], begin, reach)
         else:
             moves.stand(s, who, model, spot, mood, size, look, reach)
+    chosen = shot.get("motion_blur")
+    stage.blurred += [[t0, t1]] if chosen else fast if chosen is None else []
     for n, p in enumerate(shot.get("props", [])):
         moves.place_prop(s, n, p["kind"], where(p["at"], p), _pair(p.get("height"), 0.0), p.get("color"),
                          p.get("bob", False), p.get("begin", 0.0), p.get("size", 1.0))

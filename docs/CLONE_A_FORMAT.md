@@ -62,7 +62,8 @@ and missed one of 141. It was corrected on those same three videos and now gets 
 dissolves are not counted as cuts. Always look at `contact.jpg`.
 
 `pack` writes `video.mp4`, `cover.jpg`, `captions.srt`, `post.txt` and `checks.txt`. It says "ready to post" only when the sheet is
-approved, the size is full HD, the length is right, no picture is black or frozen, and the loudness is between -16 and -13 LUFS.
+approved, the size is full HD, the length is right, no picture is black or frozen, the loudness is between -16 and -13 LUFS, and the
+sound in the file is the one that was mixed, in time with the picture.
 
 ## Numbers from our own examples
 
@@ -75,7 +76,7 @@ Measured on the three example stories. Use them when you have no reference.
 | Median shot | 3.1 to 3.5 s |
 | Opening shot | 2.8 to 3.7 s |
 | Camera movement | 0.60 to 0.65 |
-| Subject movement | 0.89 to 1.04 |
+| Subject movement | 0.90 to 1.12 |
 
 ## What it cannot promise
 

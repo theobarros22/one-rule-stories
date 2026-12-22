@@ -22,6 +22,7 @@ A story is one JSON file. `onerule check` explains anything it does not understa
 | `camera_height` | `eye`, `high`, `low` |
 | `camera_move` | `still`, `push_in`, `pull_back`, `follow`, `rise` |
 | `arc` | How far the camera circles during the shot, so the scenery slides behind the subject. 1 by default, 0 to hold still, up to 3, negative for the other way. `follow` shots have their own movement |
+| `motion_blur` | Fast moments (`run`, `flee`, `fall`) are blurred by themselves. `true` blurs the whole shot, `false` none of it. A blurred frame takes up to eight times longer to draw |
 | `focus`, `aim_height` | Role or place the camera looks at, and the height in metres |
 | `emotion` | One emotion, or a sequence: `[["surprised", 0], ["happy", 1.2]]` |
 | `say` | The exact narrated words. They also become the captions, with the spoken word in yellow |
@@ -37,12 +38,14 @@ Emotions: `neutral`, `happy`, `tender`, `laughing`, `proud`, `sad`, `crying`, `w
 | `does` | Needs | Also accepts |
 |---|---|---|
 | `stand` (default) | `at` | `reach` |
-| `walk`, `run` | `from`, `to` | `begin`, `end` in seconds |
+| `walk`, `run`, `flee` | `from`, `to` | `begin`, `end` in seconds. `flee` is a scared run: high knees, arms flailing |
+| `fall` | `at` | `facing` (where the feet shoot to), `begin`. Slips and lands sitting, in 0.9 s |
 | `sit` | `at` | `facing`, `change` (`sit` or `stand`), `begin`, `bench` |
 | `float` | `at` | `lift` in metres, one number or `[start, end]`, `begin`, `reach` |
 | `hug` | `at`, `with` | `their_emotion`, `begin` |
 
 Every actor takes `who`, `emotion`, `look` (a role, a place, `camera`, `up`, `down`, `left`, `right`), `dx` and `dy`.
+`look` can also change during the shot: `[["camera", 0], ["door", 1.2]]`. The eyes arrive first and the head follows.
 `reach` raises a hand: `{"hand": "right", "begin": 0.5, "up": 1.7, "side": 0.5}`. `hand` can be `left`, `right` or `both`.
 
 ## Props
@@ -65,4 +68,5 @@ times are estimates inside each sentence, off by about 0.1 s on average in our E
 `seconds` in a shot then means the least it lasts.
 
 `align` works offline and in English. For another language, write `words.json` from your voice tool: `[{"text": "In", "start": 0.0, "end": 0.18}, ...]`. The words must match `say`.
+Music steps back while the voice speaks and returns in the pauses; `--music-db` sets its level (-12 by default).
 The final mix aims for -14 LUFS; the narrated test of the example measured -15.

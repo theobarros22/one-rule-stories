@@ -63,6 +63,16 @@ to someone. Meet the agents and see how it measures in **[Clone a format](docs/C
 
 Original stories, with narration. Click one to watch it in full HD. The sheets are in [`examples/`](examples), so you can make them again.
 
+### What got better
+
+<p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="The same two lines before and now: the character runs in fear and slips, instead of jogging and standing still"></p>
+
+Characters now flee, slip and fall, with motion blur on the fast moments. Their eyes move before the head. Music steps back for the voice,
+and captions stay clear of the buttons in the apps.
+
+**Movement on top of the camera's own: 0.42 in the first version, 0.90 now**, for the same story (pixels per frame at 180 x 320). Three
+popular shorts by other people measured 0.85, 1.42 and 1.84, so there is still ground to cover.
+
 ---
 
 ## 🔥 Why One-Rule Stories? Real Format Proof (20.5M+ Real Views)

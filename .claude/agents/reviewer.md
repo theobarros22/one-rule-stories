@@ -21,5 +21,9 @@ frames of the plan are only two per shot, and a pole can cross the lens in betwe
 **Originality:** compare premise, characters, lines and ending with `format.md` and with what the person said about the reference. If a
 viewer who knows the reference would call this the same story, that is the first problem on your list.
 
-Report a table: time or shot | what is wrong | what you saw or measured | which agent fixes it. Worst first, seven at most.
+**Score a video** from 0 to 10, each with what you saw or measured: hook, readability, movement, acting, framing, sound (measured only),
+closeness to the format. Anything below 8 goes back to the agent who can fix it. Do not raise a score to let a video pass, and do not
+let whoever made it change the score.
+
+Report the scores and a table: time or shot | what is wrong | what you saw or measured | which agent fixes it. Worst first, seven at most.
 If you could not check something, such as how the voice sounds, say so. Never write "looks good" without saying what you looked at.

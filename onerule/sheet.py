@@ -16,9 +16,10 @@ FRAMINGS = {"wide": (1.2, 4.2, 7.5, 2.2), "group": (1.2, 3.0, 6.0, 2.3), "medium
 ANGLES = {"front": 0.0, "three_quarter_left": -0.45, "three_quarter_right": 0.45, "side_left": -1.2, "side_right": 1.2}
 HEIGHTS = {"eye": 0.08, "high": 0.45, "low": -0.04}
 CAMERA_MOVES = ("still", "push_in", "pull_back", "follow", "rise")
-ACTIONS = ("stand", "walk", "run", "sit", "hug", "float")
+MOVING = ("walk", "run", "flee")
+ACTIONS = ("stand", *MOVING, "sit", "hug", "float", "fall")
 SHOT_FIELDS = {"id", "what", "framing", "angle", "camera_height", "camera_move", "focus", "aim_height", "seconds", "emotion",
-               "say", "world", "light", "actors", "props", "sounds", "wide_adjust", "note", "arc"}
+               "say", "world", "light", "actors", "props", "sounds", "wide_adjust", "note", "arc", "motion_blur"}
 ACTOR_FIELDS = {"who", "does", "at", "from", "to", "with", "emotion", "their_emotion", "look", "begin", "end", "facing",
                 "change", "bench", "lift", "reach", "dx", "dy"}
 PROP_FIELDS = {"kind", "at", "height", "color", "bob", "begin", "dx", "dy", "size"}
@@ -88,6 +89,8 @@ def problems(sheet):
         arc = shot.get("arc", 1)
         if isinstance(arc, bool) or not isinstance(arc, (int, float)) or abs(arc) > 3:
             out.append(f"{sid}: arc must be a number from -3 to 3 (0 = no arc)")
+        if shot.get("motion_blur") not in (None, True, False):
+            out.append(f"{sid}: motion_blur must be true or false")
         light = shot.get("light", "day")
         if not isinstance(light, (int, float)) and light not in LIGHT:
             out.append(f"{sid}: light must be one of {list(LIGHT)} or a number")
@@ -110,18 +113,23 @@ def problems(sheet):
                 present.add(role)
             if does not in ACTIONS:
                 out.append(f"{sid}: action '{does}' does not exist; use {ACTIONS}")
-            for k in ("from", "to") if does in ("walk", "run") else ("at",):
+            for k in ("from", "to") if does in MOVING else ("at",):
                 if not a.get(k):
                     out.append(f"{sid}: '{does}' needs '{k}'")
                 else:
                     place(sid, shot, a[k])
+            looks = a.get("look")
+            if isinstance(looks, list):
+                if not looks or not all(isinstance(x, list) and len(x) == 2 and isinstance(x[0], str) and isinstance(x[1], (int, float)) for x in looks) \
+                        or any(q[1] - p[1] < 0.25 for p, q in zip(looks, looks[1:])):
+                    out.append(f'{sid}: a sequence of looks is [["camera", 0], ["left", 1.2]], at least 0.25 s apart')
             if a.get("change") not in (None, "sit", "stand"):
                 out.append(f"{sid}: change must be 'sit' or 'stand'")
             emotion(sid, a.get("emotion", shot.get("emotion", "neutral")))
         if shot.get("focus") and shot["focus"] not in present and shot["focus"] not in sheet["places"]:
             out.append(f"{sid}: focus '{shot['focus']}' is neither in the shot nor a place")
-        if shot.get("camera_move") == "follow" and not any(a.get("does") in ("walk", "run") for a in shot.get("actors", [])):
-            out.append(f"{sid}: camera_move 'follow' needs someone who walks or runs")
+        if shot.get("camera_move") == "follow" and not any(a.get("does") in MOVING for a in shot.get("actors", [])):
+            out.append(f"{sid}: camera_move 'follow' needs someone who walks, runs or flees")
         for p in shot.get("props", []):
             out += [f"{sid}: prop has unknown field '{k}'" for k in sorted(set(p) - PROP_FIELDS)]
             if p.get("kind") not in moves.PROPS:

@@ -53,6 +53,14 @@ claude
 
 均为原创故事，带旁白。点击即可观看全高清版本，分镜表在 [`examples/`](examples)。
 
+### 改进了什么
+
+<p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="The same two lines before and now: the character runs in fear and slips, instead of jogging and standing still"></p>
+
+角色现在会惊慌奔跑、滑倒，快速动作带有动态模糊；眼睛先动，头再跟上。旁白响起时音乐自动降低，字幕避开各平台的按钮区域。
+
+**除镜头运动之外的画面运动量：第一版 0.42，现在 0.90**（同一个故事，180 x 320 下每帧像素数）。我们测量的三条他人热门短片为 0.85、1.42 和 1.84，仍有差距。
+
 ---
 
 ## 🔥 借势全新 Opus 5.6，打造海外变现爆款动画（真实 2050 万+ 播放验证）

@@ -1,6 +1,7 @@
 """Collects what a person needs to post a finished video, and refuses to call it ready while a check fails.
 It never logs in anywhere and never posts."""
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -26,10 +27,30 @@ def stuck(video, what):
     return round(sum(map(float, re.findall(pattern, log))), 2)
 
 
-def checks(video, expected_seconds, approved):
+def sound_offset(video, mix):
+    """(likeness, seconds) between the sound inside the video and the mix it was made from."""
+    import numpy as np
+
+    def samples(path):
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", "8000", "-f", "f32le", "-"],
+                             capture_output=True).stdout
+        return np.frombuffer(raw, np.float32)
+    a, b, most = samples(video), samples(mix), 2000  # looks a quarter of a second each way
+    n = min(len(a), len(b)) - 2 * most
+    if n < 4000:
+        return 0.0, 0.0
+    size = 2 ** math.ceil(math.log2(n + 2 * most))
+    likeness = np.fft.irfft(np.fft.rfft(b[:n + 2 * most], size) * np.conj(np.fft.rfft(a[most:most + n], size)), size)[:2 * most + 1]
+    best = int(likeness.argmax())
+    pair = np.corrcoef(a[most:most + n], b[best:best + n])[0, 1]
+    return round(float(np.nan_to_num(pair)), 3), round((most - best) / 8000, 3)
+
+
+def checks(video, expected_seconds, approved, mix=None):
     info = study.probe(video)
     level, peak = study.loudness(video) if info["sound"] else (None, None)
     size = (info["width"], info["height"])
+    like, late = sound_offset(video, mix) if mix and level is not None else (0.0, 0.0)
     return [
         ("the sheet is approved as it stands", approved, "yes" if approved else "no"),
         ("full size", size in ((1080, 1920), (1920, 1080)), "%d x %d" % size),
@@ -38,7 +59,8 @@ def checks(video, expected_seconds, approved):
         ("no black picture", (dark := stuck(video, "black")) == 0, f"{dark} s"),
         ("no frozen picture", (still := stuck(video, "frozen")) == 0, f"{still} s"),
         ("loudness between -16 and -13 LUFS", level is not None and -16 <= level <= -13, "silent" if level is None else f"{level} LUFS"),
-        ("peak under -1 dB", peak is not None and peak <= -1, "silent" if peak is None else f"{peak} dB")]
+        ("peak under -1 dB", peak is not None and peak <= -1, "silent" if peak is None else f"{peak} dB"),
+        ("the sound is the one that was mixed, in time", like > 0.95 and abs(late) <= 1 / 30, f"likeness {like}, off by {late * 1000:.0f} ms")]
 
 
 def pack(sheet, video, project, folder, approved, cover=None, text=None):
@@ -49,7 +71,7 @@ def pack(sheet, video, project, folder, approved, cover=None, text=None):
     ids = [s["id"] for s in sheet["shots"]]
     if cover and cover not in ids:
         raise SystemExit(f"no shot '{cover}'; use one of {', '.join(ids)}")
-    results = checks(video, seconds, approved)
+    results = checks(video, seconds, approved, project / "mix.wav")
     folder.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(video, folder / "video.mp4")
     i = ids.index(cover) if cover else 0

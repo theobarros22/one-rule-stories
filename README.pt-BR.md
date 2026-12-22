@@ -63,6 +63,16 @@ dono. Conheça os agentes e as medições em **[Clone a format](docs/CLONE_A_FOR
 
 Histórias originais, com narração. Clique em uma para assistir em Full HD. As fichas estão em [`examples/`](examples), para você refazer.
 
+### O que melhorou
+
+<p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="As mesmas duas falas antes e agora: o personagem foge com medo e escorrega, em vez de trotar e ficar parado"></p>
+
+Os personagens agora fogem, escorregam e caem, com desfoque de movimento nos momentos rápidos. Os olhos se movem antes da cabeça. A música
+abaixa quando a voz fala, e a legenda fica longe dos botões dos aplicativos.
+
+**Movimento além do da câmera: 0,42 na primeira versão, 0,90 agora**, na mesma história (pixels por quadro em 180 x 320). Três vídeos curtos
+populares de outras pessoas mediram 0,85, 1,42 e 1,84, então ainda há o que melhorar.
+
 ---
 
 ## 🔥 Aproveite o Lançamento do Opus 5.6 & Monetize Animações Virais (20,5M+ Views Reais)
