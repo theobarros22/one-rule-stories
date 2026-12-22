@@ -66,6 +66,28 @@
 
 ---
 
+## 🎨 如何用 Opus 5.6 搭建完整动态设计工作室（全流程视觉指南）
+
+> **Claude Opus 5.6** 在视觉与 3D 空间推理上大幅超越 Opus 5.5——一个人即可协同 **7 位专业智能体**（**导演、动画师、3D 美术、灯光摄影、音效师、剪辑师与审核员**）运转整套动画工作室。
+
+![如何用 Opus 5.6 搭建动态设计工作室](docs/assets/opus-studio-guide/01-opus-5-6-motion-studio-cover.jpg)
+
+| Opus 5.6 对比 Opus 5.5 (`91.4%` vs `65.3%`) | 7 位智能体协同工作室 |
+| :---: | :---: |
+| ![Opus 5.6 vs Opus 5.5](docs/assets/opus-studio-guide/02-opus-5-6-vs-5-5-benchmark.jpg) | ![7 Agents, One Studio](docs/assets/opus-studio-guide/03-seven-agents-one-studio.jpg) |
+
+| 弹跳与挤压物理参数 (`Light` vs `Heavy`) | 单脚本四视图一致性 (`0° · 35° · 90° · 180°`) |
+| :---: | :---: |
+| ![Bounce Settings](docs/assets/opus-studio-guide/04-bounce-settings.jpg) | ![One Script, Four Sides](docs/assets/opus-studio-guide/05-one-script-four-sides.jpg) |
+
+| 三点布光与三焦段镜头 (`35mm · 50mm · 85mm`) | 声音同步与母带 (`-14 LUFS` & `timing.json`) |
+| :---: | :---: |
+| ![3 Lights, 3 Lenses](docs/assets/opus-studio-guide/06-three-lights-three-lenses.jpg) | ![How the Sound Works](docs/assets/opus-studio-guide/07-how-the-sound-works.jpg) |
+
+![成片前 5 项核查 — Sheet · Ghosts · Contact · Seam · Squint](docs/assets/opus-studio-guide/08-five-checks-before-the-final.jpg)
+
+---
+
 ## ⚡ 快速生成你的第一条 3D 短片
 
 ```bash

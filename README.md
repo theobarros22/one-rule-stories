@@ -72,6 +72,28 @@
 
 ![Cast, Worlds & Verified Engine Guarantees](docs/assets/showcase/en/cast-and-tests-en.png)
 
+---
+
+## 🎨 How to Build a Motion Design Studio with Opus 5.6 (Full Visual Guide)
+
+> **Claude Opus 5.6** is a massive leap in visual and 3D spatial reasoning over Opus 5.5 — run a complete 7-agent animation studio (**Director, Animator, 3D Artist, Camera & Light, Sound, Editor, Reviewer**) from a single machine.
+
+![How to Build a Motion Design Studio with Opus 5.6 — Full Guide](docs/assets/opus-studio-guide/01-opus-5-6-motion-studio-cover.jpg)
+
+| Opus 5.6 vs Opus 5.5 (`91.4%` vs `65.3%`) | 7 Agents, One Studio |
+| :---: | :---: |
+| ![Opus 5.6 vs Opus 5.5](docs/assets/opus-studio-guide/02-opus-5-6-vs-5-5-benchmark.jpg) | ![7 Agents, One Studio](docs/assets/opus-studio-guide/03-seven-agents-one-studio.jpg) |
+
+| Bounce & Squash Physics (`damping 0.5` / `squash 0.88` vs `0.70`) | One Script, Four Sides (`0° · 35° · 90° · 180°`) |
+| :---: | :---: |
+| ![Bounce Settings](docs/assets/opus-studio-guide/04-bounce-settings.jpg) | ![One Script, Four Sides](docs/assets/opus-studio-guide/05-one-script-four-sides.jpg) |
+
+| 3 Lights, 3 Lenses (`35mm · 50mm · 85mm`) | How the Sound Works (`-14 LUFS` & `timing.json`) |
+| :---: | :---: |
+| ![3 Lights, 3 Lenses](docs/assets/opus-studio-guide/06-three-lights-three-lenses.jpg) | ![How the Sound Works](docs/assets/opus-studio-guide/07-how-the-sound-works.jpg) |
+
+![5 Checks Before the Final — Sheet, Ghosts, Contact, Seam, Squint](docs/assets/opus-studio-guide/08-five-checks-before-the-final.jpg)
+
 `fay`, `kit`, `bruno`, `edd`, and `ivy`, from Stickman Video Director. Any of them can be a child with `"size": 0.7`.
 
 ---

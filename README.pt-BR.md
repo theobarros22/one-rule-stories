@@ -69,6 +69,28 @@ O `one-rule-stories` transforma um **shot sheet** (um pequeno arquivo JSON) em u
 
 ---
 
+## 🎨 Como Construir um Motion Design Studio com Opus 5.6 (Guia Visual Completo)
+
+> O **Claude Opus 5.6** dá um salto enorme em raciocínio visual e 3D frente ao Opus 5.5 — trabalhe com **7 agentes em equipe** (**Diretor, Animador, Artista 3D, Câmera & Luz, Som, Editor e Revisor**) rodando um estúdio completo em uma única máquina.
+
+![Como Construir um Motion Design Studio com Opus 5.6](docs/assets/opus-studio-guide/01-opus-5-6-motion-studio-cover.jpg)
+
+| Opus 5.6 vs Opus 5.5 (`91,4%` vs `65,3%`) | 7 Agentes, Um Estúdio |
+| :---: | :---: |
+| ![Opus 5.6 vs Opus 5.5](docs/assets/opus-studio-guide/02-opus-5-6-vs-5-5-benchmark.jpg) | ![7 Agentes, Um Estúdio](docs/assets/opus-studio-guide/03-seven-agents-one-studio.jpg) |
+
+| Física de Bounce & Squash (`Light` vs `Heavy`) | Um Script, Quatro Ângulos (`0° · 35° · 90° · 180°`) |
+| :---: | :---: |
+| ![Configurações de Bounce](docs/assets/opus-studio-guide/04-bounce-settings.jpg) | ![Um Script, Quatro Ângulos](docs/assets/opus-studio-guide/05-one-script-four-sides.jpg) |
+
+| 3 Luzes, 3 Lentes (`35mm · 50mm · 85mm`) | Como o Som Funciona (`-14 LUFS` e `timing.json`) |
+| :---: | :---: |
+| ![3 Luzes, 3 Lentes](docs/assets/opus-studio-guide/06-three-lights-three-lenses.jpg) | ![Como o Som Funciona](docs/assets/opus-studio-guide/07-how-the-sound-works.jpg) |
+
+![5 Checagens Antes do Final — Sheet, Ghosts, Contact, Seam, Squint](docs/assets/opus-studio-guide/08-five-checks-before-the-final.jpg)
+
+---
+
 ## ⚡ Faça seu primeiro vídeo
 
 Você precisa de Git, FFmpeg e Python 3.12+ (`uv` é usado automaticamente se estiver instalado). No Linux, também `clang++`/`g++` e driver Vulkan.
