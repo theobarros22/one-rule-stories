@@ -55,9 +55,11 @@ They also work without any agent.
 ./story pack sheet.json final.mp4 ready/ --cover S08 --text post.txt
 ```
 
-`study` measures the length, every cut, the loudness and two kinds of movement, in pixels per frame at 180 x 320: the camera's, and what
-moves on top of it. On four videos where we knew the 66 shots, it found every cut and no false one. Those were all made with this
-renderer. Fades, flashes and very fast edits may fool it, so look at `contact.jpg`.
+`study` measures the length, the cuts, the loudness and two kinds of movement, in pixels per frame at 180 x 320: the camera's, and what
+moves on top of it. On four videos where we knew the 66 shots, it found every cut and no false one, but those were all made with
+this renderer. On three animated shorts by other people, checked by eye, an earlier version took ten changes of light or pose for cuts
+and missed one of 141. It was corrected on those same three videos and now gets them right, so expect some mistakes on yours. Fades and
+dissolves are not counted as cuts. Always look at `contact.jpg`.
 
 `pack` writes `video.mp4`, `cover.jpg`, `captions.srt`, `post.txt` and `checks.txt`. It says "ready to post" only when the sheet is
 approved, the size is full HD, the length is right, no picture is black or frozen, and the loudness is between -16 and -13 LUFS.

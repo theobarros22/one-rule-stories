@@ -46,7 +46,7 @@ claude
 
 | | |
 |---|---|
-| 1. **Medir** | Cada corte, a duração de cada plano, o movimento, o volume |
+| 1. **Medir** | Onde ele corta, a duração de cada plano, o movimento, o volume |
 | 2. **Escrever** | Três ideias novas com a mesma estrutura. Você escolhe uma |
 | 3. **Encenar** | Planos, atuação e câmera, com dois quadros de cada. Nada renderiza antes do seu sim |
 | 4. **Renderizar** | No seu computador, e depois comparar com a referência, número por número |

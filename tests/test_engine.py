@@ -1,5 +1,6 @@
 """Run with: .venv/bin/python -m unittest discover tests   (no GPU needed)"""
 import copy
+import importlib.util
 import json
 import math
 import subprocess
@@ -120,10 +121,20 @@ class Sheets(unittest.TestCase):
 
 
 class Studio(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("cv2"), "needs ./setup.sh studio")
     def test_cuts_are_found_and_movement_is_not_a_cut(self):
         noise = np.random.default_rng(1).integers(0, 255, (3, 40, 90, 3), np.uint8).repeat(8, 1).repeat(4, 2)
         shots = [np.stack([np.roll(noise[k], i, 1)[:study.H, :study.W] for i in range(n)]) for k, n in enumerate((20, 31, 12))]
         self.assertEqual(study.cuts(np.concatenate(shots)), [0, 20, 51])
+
+    @unittest.skipUnless(importlib.util.find_spec("cv2"), "needs ./setup.sh studio")
+    def test_light_and_pose_are_not_cuts(self):
+        noise = np.random.default_rng(2).integers(60, 255, (2, 40, 45, 3), np.uint8).repeat(8, 1).repeat(4, 2)
+        dark = (noise[0] * 0.4).astype(np.uint8)
+        pose = dark.copy()
+        pose[120:260, 50:130] = 250
+        shots = [np.stack([picture] * 15) for picture in (noise[0], dark, pose, noise[1])]
+        self.assertEqual(study.cuts(np.concatenate(shots)), [0, 45])
 
     def test_subtitles(self):
         self.assertEqual(pack.srt([dict(text="Hi.", start=0.5, end=61.25)]), "1\n00:00:00,500 --> 00:01:01,250\nHi.\n")

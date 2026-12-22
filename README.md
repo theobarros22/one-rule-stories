@@ -46,7 +46,7 @@ claude
 
 | | |
 |---|---|
-| 1. **Measure** | Every cut, the length of every shot, the movement, the loudness |
+| 1. **Measure** | Where it cuts, the length of every shot, the movement, the loudness |
 | 2. **Write** | Three new ideas with the same structure. You choose one |
 | 3. **Stage** | Shots, acting and camera, with two frames of each. Nothing renders before your yes |
 | 4. **Render** | On your computer, then compared with the reference, number by number |

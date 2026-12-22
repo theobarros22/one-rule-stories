@@ -50,15 +50,32 @@ def frames(video):
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 
 
+def same_camera(before, after, tile=20, reach=8):
+    """True when most of the detail is still where it was, give or take a few pixels. Each tile is compared by its pattern, not its
+    brightness, so a light going out, a flash or a sudden pose does not count as a new shot."""
+    cv2 = _tools()
+    a, b = (cv2.cvtColor(f, cv2.COLOR_RGB2GRAY) for f in (before, after))
+    kept = []
+    for y in range(reach, H - tile - reach + 1, tile):
+        for x in range(reach, W - tile - reach + 1, tile):
+            patch = a[y:y + tile, x:x + tile]
+            if patch.std() >= 6:  # a flat tile matches anything
+                around = b[y - reach:y + tile + reach, x - reach:x + tile + reach]
+                kept.append(cv2.matchTemplate(around, patch, cv2.TM_CCOEFF_NORMED).max() > 0.8)
+    return bool(kept) and sum(kept) / len(kept) > 0.5
+
+
 def cuts(video):
-    """Frame numbers where a new shot starts. A cut changes the picture far more than the frames around it do."""
+    """Frame numbers where a new shot starts. A cut changes the picture far more than the frames around it do, and moves the camera.
+    A slow fade or dissolve is not a cut."""
     import numpy as np
     small = video[:, ::5, ::5].astype(np.int16)
     change = np.abs(np.diff(small, axis=0)).mean((1, 2, 3))
     found = [0]
     for i, value in enumerate(change):
         around = np.concatenate([change[max(0, i - 6):i], change[i + 1:i + 7]])
-        if len(around) and value > 9 and value > 3 * np.median(around) + 4 and value >= change[max(0, i - 3):i + 4].max() and i + 1 - found[-1] >= 6:
+        if len(around) and value > 9 and value > 3 * np.median(around) + 4 and value >= change[max(0, i - 3):i + 4].max() and i + 1 - found[-1] >= 6 \
+                and not same_camera(video[i], video[i + 1]):
             found.append(i + 1)
     return found
 

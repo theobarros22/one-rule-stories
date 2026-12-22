@@ -49,7 +49,9 @@ jobs:
           ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames smoke/video.mp4
       - name: Studio tools
         run: |
+          python=.venv/bin/python; [ -f .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
           ./setup.sh studio
+          "$python" -m unittest discover tests -k Studio
           ./story study smoke/video.mp4 smoke/study
           if ./story pack smoke/half.json smoke/video.mp4 smoke/ready; then echo "packed a silent, tiny video"; exit 1; fi
           grep "NOT READY" smoke/ready/checks.txt
