@@ -67,10 +67,10 @@ Original stories, with narration. Click one to watch it in full HD. The sheets a
 
 ### If you came from our evolution video
 
-That video shows two things. On the left is the painted stickman style, and **that is what this repository makes**: the five characters and
-four painted worlds you see in the three stories above. On the right is our own studio engine, with rooms built in 3D, fabric, food and new
-faces. **It is not in this repository**, so you will not get that look from this code. What you get here is a small, free engine that takes a
-story from a sheet to a finished video on your computer.
+The first scenes on the left, with the painted garden and street, show **the style this repository makes**: the five characters and four
+painted worlds in the three stories above. The rooms on the left and everything on the right come from our own studio engine, with sets built
+in 3D, fabric, food and new faces. **That engine is not in this repository**, so you will not get that look from this code. What you get here
+is a small, free engine that takes a story from a sheet to a finished video on your computer.
 
 ### What got better
 

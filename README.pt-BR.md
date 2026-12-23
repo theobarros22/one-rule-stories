@@ -67,10 +67,10 @@ Histórias originais, com narração. Clique em uma para assistir em Full HD. As
 
 ### Se você veio do nosso vídeo de evolução
 
-O vídeo mostra duas coisas. À esquerda está o estilo de bonequinho pintado, e **é isso que este repositório faz**: os cinco personagens e os
-quatro cenários pintados que aparecem nas três histórias acima. À direita está o motor do nosso estúdio, com cômodos construídos em 3D, tecido,
-comida e rostos novos. **Ele não está neste repositório**, então este código não entrega aquele visual. Aqui você tem um motor pequeno e gratuito,
-que leva uma história da ficha ao vídeo pronto no seu computador.
+As primeiras cenas à esquerda, com o jardim e a rua pintados, mostram **o estilo que este repositório faz**: os cinco personagens e os quatro
+cenários pintados das três histórias acima. Os cômodos à esquerda e tudo o que está à direita vêm do motor do nosso estúdio, com cenários
+construídos em 3D, tecido, comida e rostos novos. **Esse motor não está neste repositório**, então este código não entrega aquele visual. Aqui
+você tem um motor pequeno e gratuito, que leva uma história da ficha ao vídeo pronto no seu computador.
 
 ### O que melhorou
 
