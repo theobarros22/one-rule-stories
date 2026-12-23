@@ -10,8 +10,9 @@ import wave
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
-from onerule import pack, rig, scene, sheet as sh, sound, study, voice
+from onerule import pack, render, rig, scene, sheet as sh, sound, study, voice
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = sorted(ROOT.glob("examples/*/sheet.json"))
@@ -101,6 +102,32 @@ class Sheets(unittest.TestCase):
         self.assertEqual(scene.build(sheet)[0].blurred, [])
         shot["actors"][0]["look"] = [["camera", 0], ["left", 0.1]]
         self.assertIn("looks", "".join(sh.problems(sheet)))
+
+    def test_the_dark_leaves_a_pool_of_light(self):
+        sheet = copy.deepcopy(self.sheet)
+        sheet["shots"][1]["darkness"] = [0, 0.9]
+        self.assertEqual(sh.problems(sheet), [])
+        stage, starts, _, _ = scene.build(sheet)
+        self.assertEqual(len(stage.dark), 1)
+        moment = stage.dark[0]
+        for ratio, size in (("9:16", (180, 320)), ("16:9", (320, 180))):
+            white = Image.new("RGBA", size, "white")
+            self.assertEqual(render._darken(white, moment, starts[1], ratio).getextrema()[0], (255, 255))
+            end = render._darken(white, moment, starts[2], ratio)
+            self.assertGreater(end.getpixel((size[0] // 2, size[1] // 2))[0], 250)
+            corner = end.getpixel((0, 0))
+            self.assertLess(corner[0], 60)
+            self.assertGreater(corner[2], corner[0])  # the dark leans to blue
+        sheet["shots"][1]["darkness"] = 2
+        self.assertIn("darkness", "".join(sh.problems(sheet)))
+
+    def test_captions_move_only_where_asked(self):
+        shots = copy.deepcopy(self.sheet["shots"])
+        shots[1]["caption_height"] = 0.2
+        starts, _, words = sh.timing(self.sheet)
+        for cue in sh.place_captions(sh.captions(words), shots, starts):
+            self.assertEqual(cue.get("height"), 0.2 if starts[1] <= cue["start"] < starts[2] else None)
+        self.assertIn("caption_height", "".join(sh.problems(dict(self.sheet, shots=[dict(shots[0], caption_height=5)]))))
 
     def test_edit_cancels_approval(self):
         with tempfile.TemporaryDirectory() as folder:

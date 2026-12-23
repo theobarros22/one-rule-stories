@@ -112,7 +112,7 @@ def main():
         project = work / f"{a.sheet.stem}-{a.ratio.replace(':', 'x')}"
         mix = partial(sound.mix, sheet, a.sheet.resolve().parent, starts, duration, voice=a.voice,
                       music=getattr(a, "music", None), music_db=getattr(a, "music_db", 0.0))
-        render.write_project(project, stage, a.ratio, duration, sh.captions(words), mix)
+        render.write_project(project, stage, a.ratio, duration, sh.place_captions(sh.captions(words), sheet["shots"], starts), mix)
         if a.command == "frames":
             render.contact_sheet(project, starts, [s["id"] for s in sheet["shots"]], duration, out)
             print(out)

@@ -1,4 +1,6 @@
 """Sheet -> renderer scene. Camera, actors and props for every shot, in 9:16 and 16:9."""
+import math
+
 from . import moves
 from .rig import FALL_SECONDS
 from .sheet import ANGLES, FRAMINGS, HEIGHTS, LIGHT, MOVING, SheetError, timing
@@ -14,6 +16,7 @@ def build(sheet, words=None):
     starts, duration, words = timing(sheet, words)
     stage = Stage(sheet["shots"][0]["world"], duration, primary="9:16")
     stage.blurred = []  # [start, end] of the moments drawn with motion blur
+    stage.dark = []  # shots where the light goes away, except around whoever the camera looks at
     for i, shot in enumerate(sheet["shots"]):
         t0 = starts[i]
         t1 = starts[i + 1] if i + 1 < len(starts) else duration
@@ -120,6 +123,12 @@ def _camera(stage, sheet, index, shot, t0, t1, az, at, lifts, tracks, where):
         turn = key(t0, az + daz - swing, t1, az + daz + swing, e="linear") if swing else az + daz
         return camera(key(t0, a, t1, b), key(t0, span * zoom[0] * factor, t1, span * zoom[1] * factor), distance,
                       turn, tilt, blur, light=light)
+
+    dark = _pair(shot.get("darkness"), 0.0)
+    if any(dark):
+        reach = 0.0 if focus else max(math.dist(p, base) for p in at.values())
+        stage.dark.append(dict(start=t0, end=t1, darkness=dark, radius=max(0.65 if span < 1.6 else 1.1, reach + 0.7 if reach else 0),
+                               span={"9:16": [span * z for z in zoom], "16:9": [span * z * wide * adjust.get("span", 1.0) for z in zoom]}))
 
     c = view(1.0)
     args = [c.pop(k) for k in ("aim", "span", "distance", "azimuth", "elevation", "blur", "roll", "light")]

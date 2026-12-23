@@ -61,10 +61,31 @@ def _labels(plan):
                 draw.text((x, edge + 6), word, font=font, fill=SPOKEN if i == j else WAITING, stroke_width=edge, stroke_fill=OUTLINE)
                 x += widths[j] + gap
             tile = tile.resize((tile.width // big, tile.height // big), Image.Resampling.LANCZOS)
-            place = (plan.width - tile.width) // 2, round(plan.height * (0.838 if plan.wide else 0.735) - tile.height / 2)
+            place = (plan.width - tile.width) // 2, round(plan.height * cue.get("height", 0.838 if plan.wide else 0.735) - tile.height / 2)
             for f in range(begins[i], min(begins[i + 1], last)):
                 out[f] = tile, place
     return out
+
+
+def _darken(image, moment, t, ratio):
+    """Takes the light away, except for a pool around the middle of the picture, where the camera keeps its subject.
+    The dark leans to blue. Drawn at a quarter of the size: it has no detail."""
+    import numpy as np
+    from PIL import Image, ImageChops
+    q = min(1.0, max(0.0, (t - moment["start"]) / (moment["end"] - moment["start"])))
+    darkness, span = (a + (b - a) * q for a, b in (moment["darkness"], moment["span"][ratio]))
+    if darkness < 0.005:
+        return image
+    width, height = image.size
+    w, h = max(1, width // 4), max(1, height // 4)
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    radius = moment["radius"] / span * w
+    away = np.hypot((x + 0.5 - w / 2) / radius, (y + 0.5 - h / 2) / (1.35 * radius))
+    near = 1 - np.clip((away - 0.75) / 0.75, 0, 1)
+    light = 1 - darkness * (1 - near * near * (3 - 2 * near))
+    mask = np.stack([light ** 1.12, light ** 1.05, light ** 0.86, np.ones_like(light)], -1)
+    mask = Image.fromarray((mask * 255).round().astype(np.uint8), "RGBA").resize(image.size, Image.Resampling.BICUBIC)
+    return ImageChops.multiply(image, mask)
 
 
 def _rig_plan(studio):
@@ -121,7 +142,8 @@ class Film:
         self.plan = _rig_plan(self.studio)(Path(project), short)
         self.size = (self.plan.width, self.plan.height)
         self.aa, self.screen = aa, None
-        self.blurred = json.loads((Path(project) / "project.json").read_text(encoding="utf-8")).get("blurred", [])
+        meta = json.loads((Path(project) / "project.json").read_text(encoding="utf-8"))
+        self.blurred, self.dark, self.ratio = meta.get("blurred", []), meta.get("dark", []), meta["ratio"]
 
     def picture(self, i):
         if self.screen is None:
@@ -131,6 +153,9 @@ class Film:
         else:
             raw = self.screen.render(i / FPS)
         image = self.director.Image.frombuffer("RGBA", self.size, raw, "raw", "RGBA", 0, 1)
+        for moment in self.dark:
+            if moment["start"] - 1e-3 <= i / FPS < moment["end"] - 1e-3:
+                image = _darken(image, moment, i / FPS, self.ratio)
         if i in self.plan.labels:
             image.alpha_composite(*self.plan.labels[i])
         return image
@@ -150,7 +175,7 @@ def write_project(folder, stage, ratio, duration, captions, mix):
 
     def save(name, data):
         (folder / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    save("project.json", dict(style="B6", renderer="b6-studio-62", ratio=ratio, duration=duration, scene="shots.json", blurred=stage.blurred))
+    save("project.json", dict(style="B6", renderer="b6-studio-62", ratio=ratio, duration=duration, scene="shots.json", blurred=stage.blurred, dark=stage.dark))
     save("shots.json", stage.data(ratio))
     save("captions.json", captions)
     mix(folder / "mix.wav")
@@ -201,7 +226,8 @@ def film(project, out, cache, short=1080, aa=1):
         tracks = {k: doc["tracks"][k] for k in sorted(_references(shot, set()))}
         text = [c for c in cues if c["end"] * FPS > a and c["start"] * FPS < b]
         blurred = [m for m in meta["blurred"] if m[1] * FPS > a and m[0] * FPS < b]
-        name = digest([{k: v for k, v in shot.items() if k != "beat"}, tracks, text, blurred, a, b, short, aa, meta["ratio"], code])
+        dark = [m for m in meta["dark"] if m["end"] * FPS > a and m["start"] * FPS < b]
+        name = digest([{k: v for k, v in shot.items() if k != "beat"}, tracks, text, blurred, dark, a, b, short, aa, meta["ratio"], code])
         parts.append(cache / f"{name}.mp4")
         if not parts[-1].exists():
             todo.append((i, a, b, parts[-1]))

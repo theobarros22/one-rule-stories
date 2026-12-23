@@ -19,7 +19,7 @@ CAMERA_MOVES = ("still", "push_in", "pull_back", "follow", "rise")
 MOVING = ("walk", "run", "flee")
 ACTIONS = ("stand", *MOVING, "sit", "hug", "float", "fall")
 SHOT_FIELDS = {"id", "what", "framing", "angle", "camera_height", "camera_move", "focus", "aim_height", "seconds", "emotion",
-               "say", "world", "light", "actors", "props", "sounds", "wide_adjust", "note", "arc", "motion_blur"}
+               "say", "world", "light", "actors", "props", "sounds", "wide_adjust", "note", "arc", "motion_blur", "darkness", "caption_height"}
 ACTOR_FIELDS = {"who", "does", "at", "from", "to", "with", "emotion", "their_emotion", "look", "begin", "end", "facing",
                 "change", "bench", "lift", "reach", "dx", "dy"}
 PROP_FIELDS = {"kind", "at", "height", "color", "bob", "begin", "dx", "dy", "size"}
@@ -42,6 +42,10 @@ def digest(value):
 
 
 # ---------------------------------------------------------------- validation
+def _number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
 def problems(sheet):
     """Every problem at once, in plain words, so a person or an agent can fix them in one pass."""
     from . import moves
@@ -95,7 +99,12 @@ def problems(sheet):
         if not isinstance(light, (int, float)) and light not in LIGHT:
             out.append(f"{sid}: light must be one of {list(LIGHT)} or a number")
         if light == "night" and shot.get("world") != "street":
-            out.append(f"{sid}: only the street world gets dark at night")
+            out.append(f"{sid}: 'light' only turns the street into night; anywhere else use \"darkness\": 0.8")
+        dark = shot.get("darkness", 0)
+        if not all(_number(x) and 0 <= x <= 1 for x in (dark if isinstance(dark, list) and len(dark) == 2 else [dark])):
+            out.append(f"{sid}: darkness must be a number from 0 to 1, or [start, end]")
+        if "caption_height" in shot and not (_number(shot["caption_height"]) and 0.1 <= shot["caption_height"] <= 0.9):
+            out.append(f"{sid}: caption_height must be a number from 0.1 (top) to 0.9 (bottom)")
         emotion(sid, shot.get("emotion", "neutral"))
         if not shot.get("actors") and not shot.get("props"):
             out.append(f"{sid}: a shot needs actors or props")
@@ -236,6 +245,15 @@ def captions(words, limit=17):
     for a, b in zip(out, out[1:]):
         a["end"] = min(max(a["end"], a["start"] + 0.5), b["start"])
     return out
+
+
+def place_captions(cues, shots, starts):
+    """A caption goes where the shot it begins in asks for it. Shots that say nothing keep the usual height."""
+    for cue in cues:
+        shot = next(s for s, t in reversed(list(zip(shots, starts))) if t <= cue["start"] + 1e-3)
+        if "caption_height" in shot:
+            cue["height"] = shot["caption_height"]
+    return cues
 
 
 def table(path, sheet):

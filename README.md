@@ -17,6 +17,8 @@
 
 ![one-rule-stories — Ride Opus 5.6. Build Viral 3D Shorts.](docs/assets/showcase/en/hero-en.png)
 
+<p align="center"><i>The four pictures above are from shorts by other creators, as examples of the format. What this engine draws is right below.</i></p>
+
 ### 🎬 Animated Project Tour
 
 ![Animated Project Tour — one-rule-stories](docs/assets/showcase/one-rule-presentation.gif)
@@ -63,12 +65,20 @@ to someone. Meet the agents and see how it measures in **[Clone a format](docs/C
 
 Original stories, with narration. Click one to watch it in full HD. The sheets are in [`examples/`](examples), so you can make them again.
 
+### If you came from our evolution video
+
+That video shows two things. On the left is the painted stickman style, and **that is what this repository makes**: the five characters and
+four painted worlds you see in the three stories above. On the right is our own studio engine, with rooms built in 3D, fabric, food and new
+faces. **It is not in this repository**, so you will not get that look from this code. What you get here is a small, free engine that takes a
+story from a sheet to a finished video on your computer.
+
 ### What got better
 
 <p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="The same two lines before and now: the character runs in fear and slips, instead of jogging and standing still"></p>
 
 Characters now flee, slip and fall, with motion blur on the fast moments. Their eyes move before the head. Music steps back for the voice,
-and captions stay clear of the buttons in the apps.
+and captions stay clear of the buttons in the apps. New: `darkness` turns the light off around a character, and `caption_height`
+moves a caption that would cover something.
 
 **Movement on top of the camera's own: 0.42 in the first version, 0.90 now**, for the same story (pixels per frame at 180 x 320). Three
 popular shorts by other people measured 0.85, 1.42 and 1.84, so there is still ground to cover.
@@ -81,6 +91,8 @@ popular shorts by other people measured 0.85, 1.42 and 1.84, so there is still g
 > Below are **real view counts from actual one-rule animations** (translated to English captions for the global Shorts/Reels audience):
 
 ![Real Viral Proof — 20.5M+ Real Views Across One-Rule Shorts](docs/assets/showcase/en/viral-proof-en.png)
+
+*These shorts were made by other creators, not with this engine. They show that the format gets views. They do not promise yours will.*
 
 `one-rule-stories` turns a **shot sheet** (a short JSON file) into a vertical (`1080×1920`) or horizontal (`16:9`) 3D short, with characters who walk, run, sit, float, cry, and hug. Write the sheet yourself or let **Claude Opus 5.6** (via the built-in `.claude/skills/one-rule-story` skill) write and refine it with you:
 
@@ -225,7 +237,8 @@ With your own recording, `align` finds the words:
 
 ## What it cannot do yet
 
-- Five characters and four worlds. Only the street gets dark at night.
+- Five characters and four worlds. Only the street has a real night.
+- No 3D rooms, fabric textures or detailed props. The worlds are painted.
 - No lip sync. Characters act with face and body while a narrator speaks.
 - Setup and a short render are tested on Linux, macOS and Windows at every change, on machines without a real graphics card.
   The whole README was also followed on a Windows laptop with an RTX 3050. Reports from other cards are welcome.

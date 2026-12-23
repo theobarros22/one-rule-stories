@@ -28,6 +28,8 @@ You write the shot sheet. The person approves it. The engine draws exactly what 
 - The camera circles a little in every shot. If a pole or wall enters the frame, set `"arc"` to a negative or smaller number.
 - Characters always face the camera like paper dolls; `look` turns them left or right **on screen**.
 - In the `street` world keep people between x -1.5 and 1.5 and y 13 to 15. Only the street gets dark at night.
+- For fear or loneliness at night add `"darkness": 0.8`: only a pool of light stays around the focus. `[0, 0.8]` turns the light off during the shot.
+- If a caption covers a hand, a face or a prop, move it with `"caption_height"` (0.2 is near the top).
 - `fay` turns blue in the street world. Use her in the garden.
 - Floating props read well at heights 2.0 to 2.6 with `"size": 1.6` in wide shots.
 - A shot under 1.5 seconds rarely has time to show an action and a reaction.

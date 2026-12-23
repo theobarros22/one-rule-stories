@@ -17,6 +17,8 @@
 
 ![one-rule-stories — Aproveite o Opus 5.6. Lucre com Animações Virais.](docs/assets/showcase/pt/hero-pt.png)
 
+<p align="center"><i>As quatro imagens acima são de vídeos de outros criadores, como exemplo do formato. O que este motor desenha está logo abaixo.</i></p>
+
 ### 🎬 Apresentação Animada do Projeto
 
 ![Apresentação Animada — one-rule-stories](docs/assets/showcase/one-rule-presentation.gif)
@@ -63,12 +65,20 @@ dono. Conheça os agentes e as medições em **[Clone a format](docs/CLONE_A_FOR
 
 Histórias originais, com narração. Clique em uma para assistir em Full HD. As fichas estão em [`examples/`](examples), para você refazer.
 
+### Se você veio do nosso vídeo de evolução
+
+O vídeo mostra duas coisas. À esquerda está o estilo de bonequinho pintado, e **é isso que este repositório faz**: os cinco personagens e os
+quatro cenários pintados que aparecem nas três histórias acima. À direita está o motor do nosso estúdio, com cômodos construídos em 3D, tecido,
+comida e rostos novos. **Ele não está neste repositório**, então este código não entrega aquele visual. Aqui você tem um motor pequeno e gratuito,
+que leva uma história da ficha ao vídeo pronto no seu computador.
+
 ### O que melhorou
 
 <p align="center"><img src="docs/videos/before-and-now.gif" width="440" alt="As mesmas duas falas antes e agora: o personagem foge com medo e escorrega, em vez de trotar e ficar parado"></p>
 
 Os personagens agora fogem, escorregam e caem, com desfoque de movimento nos momentos rápidos. Os olhos se movem antes da cabeça. A música
-abaixa quando a voz fala, e a legenda fica longe dos botões dos aplicativos.
+abaixa quando a voz fala, e a legenda fica longe dos botões dos aplicativos. Novidade: `darkness` apaga a luz em volta do personagem, e `caption_height`
+muda de lugar a legenda que cobriria algo importante.
 
 **Movimento além do da câmera: 0,42 na primeira versão, 0,90 agora**, na mesma história (pixels por quadro em 180 x 320). Três vídeos curtos
 populares de outras pessoas mediram 0,85, 1,42 e 1,84, então ainda há o que melhorar.
@@ -81,6 +91,8 @@ populares de outras pessoas mediram 0,85, 1,42 e 1,84, então ainda há o que me
 > Os números abaixo são **visualizações reais de animações desse formato**, já com legendas adaptadas para o público global em inglês:
 
 ![Prova Real — 20,5M+ Views Reais em Animações de Uma Regra](docs/assets/showcase/pt/viral-proof-pt.png)
+
+*Esses vídeos são de outros criadores e não foram feitos com este motor. Eles mostram que o formato tem público, não prometem o mesmo resultado para você.*
 
 O `one-rule-stories` transforma um **shot sheet** (um pequeno arquivo JSON) em um curta animado 3D vertical (`1080×1920`) ou horizontal (`16:9`), com personagens que andam, correm, sentam, flutuam, choram e abraçam:
 
@@ -200,7 +212,8 @@ ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
 
 ## O que ainda não faz
 
-- São cinco personagens e quatro cenários. Só a rua escurece à noite.
+- São cinco personagens e quatro cenários. Só a rua tem noite de verdade.
+- Não há cômodos em 3D, textura de tecido nem objetos detalhados. Os cenários são pintados.
 - Não há sincronia labial. Os personagens atuam com rosto e corpo enquanto um narrador fala.
 - A instalação e um render curto são testados em Linux, macOS e Windows a cada mudança, em máquinas sem placa de vídeo dedicada.
   O README inteiro também foi seguido num notebook Windows com RTX 3050. Relatos de outras placas são bem-vindos.

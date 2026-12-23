@@ -17,6 +17,7 @@ A story is one JSON file. `onerule check` explains anything it does not understa
 |---|---|
 | `id`, `what` | Unique id, and what the viewer sees in one sentence |
 | `world`, `light` | A world; `day`, `dusk`, `night` or a number from 0 to 1. Night only works in `street` |
+| `darkness` | 0 to 1, or `[start, end]`: the light goes away except for a pool around whoever the camera looks at. Best with `"light": "night"` in `street`; in the other worlds it reads as a spotlight, because their sky stays blue |
 | `framing` | `wide`, `group`, `medium`, `close`, `detail` |
 | `angle` | `front`, `three_quarter_left`, `three_quarter_right`, `side_left`, `side_right` |
 | `camera_height` | `eye`, `high`, `low` |
@@ -26,6 +27,7 @@ A story is one JSON file. `onerule check` explains anything it does not understa
 | `focus`, `aim_height` | Role or place the camera looks at, and the height in metres |
 | `emotion` | One emotion, or a sequence: `[["surprised", 0], ["happy", 1.2]]` |
 | `say` | The exact narrated words. They also become the captions, with the spoken word in yellow |
+| `caption_height` | From 0.1 (top) to 0.9 (bottom), when the caption would cover something that matters. Usual: 0.735 upright, 0.838 in 16:9 |
 | `seconds` | Length when there is no narration. Estimated from `say` if missing |
 | `actors`, `props`, `sounds` | See below |
 | `wide_adjust` | Small camera fixes for 16:9 only: `span`, `dz`, `angle` |
