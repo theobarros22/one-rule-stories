@@ -9,6 +9,7 @@ from pathlib import Path
 FPS = 30
 WORLDS = ("street", "garden", "sea", "sky")
 CAST = ("fay", "kit", "bruno", "edd", "ivy")
+PET_FIELDS = {"who", "does", "at", "from", "to", "emotion", "look", "begin", "end", "facing", "change", "dx", "dy"}
 LIGHT = {"day": 1.0, "dusk": 0.55, "night": 0.3}
 # framing -> aim height for a size-1 character, horizontal field at 9:16, camera distance, 16:9 field factor
 FRAMINGS = {"wide": (1.2, 4.2, 7.5, 2.2), "group": (1.2, 3.0, 6.0, 2.3), "medium": (1.3, 2.4, 5.0, 2.4),
@@ -48,13 +49,16 @@ def _number(x):
 
 def problems(sheet):
     """Every problem at once, in plain words, so a person or an agent can fix them in one pass."""
-    from . import moves
+    from . import moves, pets
     out = [f"missing '{k}' at the top of the sheet" for k in ("title", "rule", "cast", "places", "shots") if not sheet.get(k)]
     if out:
         return out
     for role, c in sheet["cast"].items():
-        if c.get("model") not in CAST:
-            out.append(f"cast '{role}': model must be one of {CAST}")
+        if c.get("model") not in CAST + pets.PETS:
+            out.append(f"cast '{role}': model must be one of {CAST + pets.PETS}")
+        for k in ("color", "collar"):
+            if k in c and (c["model"] not in pets.PETS or not re.fullmatch("[0-9a-fA-F]{6}", str(c[k]))):
+                out.append(f"cast '{role}': '{k}' is only for a dog, as six hex digits like \"d9a05c\"")
     for name, p in sheet["places"].items():
         if p.get("world") not in WORLDS or not all(isinstance(p.get(k), (int, float)) for k in "xy"):
             out.append(f"place '{name}': needs world {WORLDS}, x and y")
@@ -120,6 +124,12 @@ def problems(sheet):
                 elif role in present:
                     out.append(f"{sid}: '{role}' appears twice")
                 present.add(role)
+            if sheet["cast"].get(a.get("with"), {}).get("model") in pets.PETS:
+                out.append(f"{sid}: only people can hug")
+            if sheet["cast"].get(who, {}).get("model") in pets.PETS:
+                if does not in pets.ACTIONS:
+                    out.append(f"{sid}: a dog can only {', '.join(pets.ACTIONS)}")
+                out += [f"{sid}: '{k}' does not work with a dog" for k in sorted(set(a) & ACTOR_FIELDS - PET_FIELDS)]
             if does not in ACTIONS:
                 out.append(f"{sid}: action '{does}' does not exist; use {ACTIONS}")
             for k in ("from", "to") if does in MOVING else ("at",):

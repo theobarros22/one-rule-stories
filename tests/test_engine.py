@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from onerule import library, pack, render, rig, scene, sheet as sh, sound, study, voice
+from onerule import library, pack, pets, render, rig, scene, sheet as sh, sound, study, voice
 from onerule.paths import STUDIO
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -236,6 +236,40 @@ class Studio(unittest.TestCase):
         for path in agents:
             self.assertIn(f"\nname: {path.stem}\n", path.read_text(encoding="utf-8"))
             self.assertIn(path.stem, guide)
+
+
+class Dog(unittest.TestCase):
+    def walk(self, action="walk", distance=1.5, begin=0.0):
+        return dict(pet="dog", face="smile", action=action, start=[0, 0], end=[distance, 0], t0=begin, t1=2.0, ground="flat", waits=begin > 0)
+
+    def test_paws_stay_where_they_land(self):
+        o = self.walk()
+        for paw, (_, _, shift) in enumerate(pets.PAWS):
+            g = pets.Gait(o, [1.0, 0.0, 0.0], [0.0, 1.0, 0.0])
+            down = [t / 60 for t in range(120) if (g.rate * t / 60 + shift) % 1 < g.g["contact"] and int(g.rate * t / 60 + shift) == 1]
+            spots = [g.pose(t)[2][paw] for t in down]
+            self.assertGreater(len(spots), 5)
+            for spot in spots:
+                self.assertLess(math.dist(spot, spots[0]), 1e-6)
+
+    def test_never_jumps(self):
+        for o in (self.walk(), self.walk(distance=-1.5), self.walk("run", 3), self.walk("walk", 1.2, 0.6), self.walk("run", -2, 0.6)):
+            frames = [pets.pose(o, i / 30, RIGHT) for i in range(80)]
+            for a, b in zip(frames, frames[1:]):
+                for p, q in zip([a[0], a[1], *a[2]], [b[0], b[1], *b[2]]):
+                    self.assertLess(math.dist(p, q), 0.16)
+
+    def test_what_a_dog_cannot_do_is_explained(self):
+        def told(actor, member=None):
+            data = json.loads(EXAMPLES[0].read_text(encoding="utf-8"))
+            data["cast"]["rex"] = {"model": "dog", **(member or {})}
+            shot = data["shots"][0]
+            shot["actors"] = [dict(at=next(iter(data["places"])), who="rex", **actor)]
+            return " ".join(sh.problems(data))
+        self.assertIn("a dog can only", told({"does": "hug", "with": "rex"}))
+        self.assertIn("'reach' does not work with a dog", told({"reach": [0, 0, 1]}))
+        self.assertIn("six hex digits", told({}, {"color": "brown"}))
+        self.assertNotIn("dog", told({"does": "sit"}, {"color": "4a4452"}))
 
 
 if __name__ == "__main__":

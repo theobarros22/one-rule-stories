@@ -255,12 +255,12 @@ Duas regras vêm junto:
 - **Peça antes.** Foto de outra pessoa precisa da autorização dela. Foto de criança precisa da autorização do pai, da mãe ou do responsável.
   Sem essa resposta, a skill para ali. Criança sempre recebe roupa comum e o mesmo corpo simples de boneco.
 
-O que falta no motor: um jeito de dar cabelo, tom de pele e roupa próprios a um personagem, e um corpo para animais. Se quiser construir uma
+O que falta no motor: um jeito de dar cabelo, tom de pele e roupa próprios a um personagem, e a raça e as manchas do seu cachorro. Se quiser construir uma
 dessas partes com a gente, [comece por aqui](CONTRIBUTING.md) (em inglês).
 
 ## O que ainda não faz
 
-- São cinco personagens e quatro cenários. Só a rua tem noite de verdade.
+- São cinco personagens, um cachorro e quatro cenários. O cachorro fica em pé, senta, anda e corre, e mais nada. Só a rua tem noite de verdade.
 - Não há cômodos em 3D, textura de tecido nem objetos detalhados. Os cenários são pintados.
 - Não cria personagem a partir de foto. [Está planejado](#planejado-vire-personagem-da-história).
 - Não há sincronia labial. Os personagens atuam com rosto e corpo enquanto um narrador fala.

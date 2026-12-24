@@ -7,7 +7,7 @@ A story is one JSON file. `onerule check` explains anything it does not understa
 | Field | Meaning |
 |---|---|
 | `title`, `rule` | Name of the story and its one rule |
-| `cast` | Role name to `{"model": "edd", "size": 1}`. Models: `fay`, `kit`, `bruno`, `edd`, `ivy`. Use size 0.7 for a child |
+| `cast` | Role name to `{"model": "edd", "size": 1}`. Models: `fay`, `kit`, `bruno`, `edd`, `ivy`, and `dog`. Use size 0.7 for a child. A dog also takes `color` and `collar`, six hex digits like `"4a4452"` |
 | `places` | Place name to `{"world": "street", "x": 0, "y": 13.6}`. Worlds: `street`, `garden`, `sea`, `sky` |
 | `shots` | The shots, in order |
 
@@ -45,6 +45,9 @@ Emotions: `neutral`, `happy`, `tender`, `laughing`, `proud`, `sad`, `crying`, `w
 | `sit` | `at` | `facing`, `change` (`sit` or `stand`), `begin`, `bench` |
 | `float` | `at` | `lift` in metres, one number or `[start, end]`, `begin`, `reach` |
 | `hug` | `at`, `with` | `their_emotion`, `begin` |
+
+A **dog** can `stand`, `sit`, `walk` and `run`, with `facing`, `look`, `change`, `begin` and `end` like a person. Its tail wags with happy
+emotions and hangs with sad ones. It has no hands: it cannot hug, hold or reach. Do not put it closer than 0.55 to a person's feet.
 
 Every actor takes `who`, `emotion`, `look` (a role, a place, `camera`, `up`, `down`, `left`, `right`), `dx` and `dy`.
 `look` can also change during the shot: `[["camera", 0], ["door", 1.2]]`. The eyes arrive first and the head follows.

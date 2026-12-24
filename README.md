@@ -279,12 +279,12 @@ Two rules come with it:
 - **Ask first.** For a photo of someone else, you need that person's permission. For a child, you need a parent's or guardian's.
   Without an answer, the skill stops there. A child always gets everyday clothes and the same simple doll body.
 
-What is missing in the engine: a way to add your own hair, skin tone and clothes to a character, and a body for animals. If you want to
+What is missing in the engine: a way to add your own hair, skin tone and clothes to a character, and your own dog's breed and markings. If you want to
 build one of these with us, [start here](CONTRIBUTING.md).
 
 ## What it cannot do yet
 
-- Five characters and four worlds. Only the street has a real night.
+- Five characters, one dog and four worlds. The dog stands, sits, walks and runs, and nothing else. Only the street has a real night.
 - No 3D rooms, fabric textures or detailed props. The worlds are painted.
 - No characters made from photos. [It is planned](#planned-become-a-character-in-the-story).
 - No lip sync. Characters act with face and body while a narrator speaks.

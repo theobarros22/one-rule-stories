@@ -150,6 +150,21 @@ def sit(s, who, model, at, expression, size=1.0, look=None, facing="right", chan
                         [0.3 * size, 0.06, max(0.04, top - floor - 0.05)], "5a3a22", "wood", yaw=yaw)
 
 
+def pet(s, who, member, a, b, expression, action, look=None, facing="right", change=None, begin=0.0, end=None):
+    """A dog. b is where it goes, for walk and run."""
+    channels = {}
+    if look is not None:
+        channels["look"], gaze = s.look(a, look)
+    else:
+        gaze = 0.0
+    t0, t1 = s.t0 + begin, s.t0 + end if end else s.t1
+    s.stage.add(pet=member["model"], face=face(expression, s.t0), size=member.get("size", 1.0), ground=s.ground, action=action,
+                start=a[:2], t0=t0, facing=facing, **life(f"{s.id}/{who}", s.t0, s.t1, gaze), **channels,
+                **{k: member[k] for k in ("color", "collar") if k in member}, **({"change": change} if change else {}),
+                **({"end": b[:2], "t1": t1, "waits": begin > 0} if b else {}))
+    return s.stage.track(f"{s.id}_{who}", lin(t0, a, t1, b)) if b else None
+
+
 def fall(s, who, model, at, expression, size=1.0, look=None, facing="right", begin=0.0):
     """Slips and lands sitting. `facing` is where the feet shoot to."""
     side, gaze = s.look(at, look)

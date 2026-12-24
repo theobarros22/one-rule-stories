@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import library, rig
+from . import library, pets, rig
 from .paths import HERE, STUDIO, require_upstream
 from .sheet import FPS, digest
 
@@ -112,12 +112,16 @@ def _rig_plan(studio):
         def frame(self, lib, t):
             shot = next(s for s in reversed(self.shots) if s["start"] <= t)
             rigs = [o for o in shot["objects"] if "rig" in o]
-            others = [o for o in shot["objects"] if "rig" not in o]
+            others = [o for o in shot["objects"] if "rig" not in o and "pet" not in o]
             az = studio.fields(shot["camera"], studio.CAMS, t, self.tracks)[4]
             right = [math.cos(az), math.sin(az), 0.0]
 
             def value(x, when):
                 return studio.value(x, when, self.tracks)
+
+            for o in shot["objects"]:
+                if "pet" in o:
+                    others = others + pets.shapes(o, t, right, value)
 
             def draw():
                 for o in rigs:
@@ -216,7 +220,7 @@ def film(project, out, cache, short=1080, aa=1):
     doc = json.loads((project / "shots.json").read_text(encoding="utf-8"))
     meta = json.loads((project / "project.json").read_text(encoding="utf-8"))
     cues = json.loads((project / "captions.json").read_text(encoding="utf-8"))
-    code = digest([(HERE / n).read_text(encoding="utf-8") for n in ("rig.py", "render.py", "library.py", "native/rig.h", "native/body.h")]
+    code = digest([(HERE / n).read_text(encoding="utf-8") for n in ("rig.py", "pets.py", "render.py", "library.py", "native/rig.h", "native/body.h")]
                   + [(STUDIO / "studio.py").read_text(encoding="utf-8")])
     cuts = [round(s["start"] * FPS) for s in doc["shots"]] + [round(meta["duration"] * FPS)]
     cache.mkdir(parents=True, exist_ok=True)

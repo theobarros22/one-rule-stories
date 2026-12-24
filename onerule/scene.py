@@ -1,7 +1,7 @@
 """Sheet -> renderer scene. Camera, actors and props for every shot, in 9:16 and 16:9."""
 import math
 
-from . import moves
+from . import moves, pets
 from .rig import FALL_SECONDS
 from .sheet import ANGLES, FRAMINGS, HEIGHTS, LIGHT, MOVING, SheetError, timing
 from stage import Stage, camera, key, travel
@@ -60,7 +60,14 @@ def _shot(stage, sheet, index, shot, t0, t1):
             reach = dict(hand=r.get("hand", "right"), at=t0 + r.get("begin", 0.0),
                          to=[spot[0] + right[0] * r.get("side", 0.5), spot[1] + right[1] * r.get("side", 0.5) - 0.1,
                              spot[2] + r.get("up", 1.7) * size])
-        if does in MOVING:
+        if model in pets.PETS:
+            going = where(a["to"], a) if does in MOVING else None
+            tracks[who] = moves.pet(s, who, member, spot, going, mood, does, look, a.get("facing", "right"), a.get("change"), begin, a.get("end"))
+            if not going:
+                del tracks[who]
+            elif does == "run":
+                fast.append([t0 + begin, t0 + a["end"] if a.get("end") else t1])
+        elif does in MOVING:
             tracks[who] = moves.travel_on_foot(s, who, model, spot, where(a["to"], a), mood, does, size, begin, a.get("end"), look)
             if does != "walk":
                 fast.append([t0 + begin, t0 + a["end"] if a.get("end") else t1])
@@ -88,13 +95,17 @@ def _shot(stage, sheet, index, shot, t0, t1):
 
 def _camera(stage, sheet, index, shot, t0, t1, az, at, lifts, tracks, where):
     focus = shot.get("focus")
+
+    def stature(role):
+        member = sheet["cast"][role]
+        return member.get("size", 1.0) * (pets.SCALE if member["model"] in pets.PETS else 1.0)
     if focus in at:
-        base, size = at[focus], sheet["cast"][focus].get("size", 1.0)
+        base, size = at[focus], stature(focus)
     elif focus:
         base, size = where(focus), 1.0
     else:
         base = [sum(p[k] for p in at.values()) / len(at) for k in range(3)]
-        size = max(sheet["cast"][w].get("size", 1.0) for w in at)
+        size = max(stature(w) for w in at)
     height, span, distance, wide = FRAMINGS[shot["framing"]]
     height = shot.get("aim_height", height * size)
     tilt = HEIGHTS[shot.get("camera_height", "eye")]
