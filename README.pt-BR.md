@@ -73,7 +73,7 @@ Mais em [Faça a sua história](#faça-a-sua-história).
 Um dos grandes diferenciais planejados para o fluxo interativo da skill do estúdio: logo ao rodar a skill, o agente vai perguntar se você deseja **se transformar em personagem** (ou incluir **familiares, amigos e até o seu cachorro/pet**) na historinha:
 
 - **Basta enviar uma foto de referência:** mande uma foto sua, da família, de amigos ou do seu pet, escolha o estilo de personagem disponível no repositório e a skill adapta os traços marcantes (cabelo, óculos, barba, roupas, características do pet) em um personagem pronto para estrelar as suas fichas (`shot sheets`).
-- **Privacidade 100% local:** suas fotos pessoais ficam exclusivamente no seu computador durante a criação do personagem e nunca vão para repositórios públicos no Git.
+- **A sua foto não entra no Git nem no vídeo.** Ela serve só de referência. O seu assistente de IA precisa olhar para ela, então os termos de privacidade dele valem para a foto.
 
 ### Feitos com este motor
 

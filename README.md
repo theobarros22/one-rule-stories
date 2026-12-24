@@ -73,7 +73,7 @@ More in [Make your own story](#-make-your-own-story-with-claude-opus-56).
 A signature differentiator planned for the interactive studio skill: whenever you launch the workflow, the agent will ask whether you want to **turn yourself — or your family, friends, or pet — into a character in the story**:
 
 - **Just share a reference photo:** send a photo of yourself, a family member, a friend, or your dog, pick any character style available in the repository, and the skill maps key visual traits (hair, glasses, beard, outfit, pet markings) into a reusable cast member for your shot sheets.
-- **100% local privacy:** your personal reference photos stay strictly on your own computer during character creation and never leave your machine or enter public Git repositories.
+- **Your photo stays out of Git and out of the video.** It is only a reference. Your AI assistant has to look at it, so its privacy terms apply to the photo.
 
 ### Made with this engine
 
