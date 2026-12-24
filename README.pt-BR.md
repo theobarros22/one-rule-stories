@@ -214,16 +214,18 @@ ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
 
 **Isto ainda não funciona.** É o próximo passo que queremos dar na skill do Claude Code, e a ideia é ser assim:
 
-1. Você pede uma história, e a skill pergunta: *quer ser um personagem dela?*
-2. Você manda uma foto. Pode ser sua, da família, de um amigo ou do seu cachorro.
-3. Você escolhe um dos estilos que este repositório tem. Hoje existe um, o bonequinho pintado, e outros podem vir.
-4. A skill desenha um personagem com o seu cabelo, óculos, roupa ou pelo, e mostra para você. Ele só entra no elenco depois do seu sim.
+1. Você pede uma história, e a skill pergunta: *quer ser um personagem dela?* Se a resposta for não, ela segue com os personagens que já existem.
+2. Você escolhe um dos estilos que este repositório tem. Hoje existe um, o bonequinho pintado, e outros podem vir.
+3. Você confirma que pode usar a foto e a envia. Pode ser sua, da família, de um amigo ou do seu cachorro.
+4. A skill lista o que viu, como cabelo, óculos, roupa ou pelo, e você corrige.
+5. Ela desenha o personagem e mostra para você. Ele só entra no elenco depois do seu sim, antes de qualquer vídeo.
 
 Duas regras vêm junto:
 
 - **A foto é só referência.** Ela nunca vai para o repositório nem para o vídeo. O seu assistente de IA precisa olhar a foto, então valem
   para ela os termos de privacidade dele.
 - **Peça antes.** Foto de outra pessoa precisa da autorização dela. Foto de criança precisa da autorização do pai, da mãe ou do responsável.
+  Sem essa resposta, a skill para ali. Criança sempre recebe roupa comum e o mesmo corpo simples de boneco.
 
 O que falta no motor: um jeito de dar cabelo, tom de pele e roupa próprios a um personagem, e um corpo para animais. Se quiser construir uma
 dessas partes com a gente, [comece por aqui](CONTRIBUTING.md) (em inglês).

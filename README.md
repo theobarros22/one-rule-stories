@@ -239,16 +239,18 @@ With your own recording, `align` finds the words:
 
 **This does not work yet.** It is the next thing we want the Claude Code skill to do, and this is how it should feel:
 
-1. You ask for a story, and the skill asks: *do you want to be a character in it?*
-2. You send a photo. It can be you, your family, a friend or your dog.
-3. You choose one of the styles this repository has. Today there is one, the painted stickman, and more can come.
-4. It draws a character with your hair, glasses, clothes or fur, and shows it to you. It joins the cast only after your yes.
+1. You ask for a story, and the skill asks: *do you want to be a character in it?* If you say no, it goes on with the characters that exist.
+2. You choose one of the styles this repository has. Today there is one, the painted stickman, and more can come.
+3. You confirm that you may use the photo, and send it. It can be you, your family, a friend or your dog.
+4. It lists what it saw, such as hair, glasses, clothes or fur, and you correct it.
+5. It draws the character and shows it to you. It joins the cast only after your yes, before any video is made.
 
 Two rules come with it:
 
 - **The photo is only a reference.** It never goes into the repository or the video. Your AI assistant has to look at it, so its privacy
   terms apply to the photo.
 - **Ask first.** For a photo of someone else, you need that person's permission. For a child, you need a parent's or guardian's.
+  Without an answer, the skill stops there. A child always gets everyday clothes and the same simple doll body.
 
 What is missing in the engine: a way to add your own hair, skin tone and clothes to a character, and a body for animals. If you want to
 build one of these with us, [start here](CONTRIBUTING.md).
