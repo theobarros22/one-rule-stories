@@ -57,6 +57,17 @@ claude
 It clones the **format**: rhythm, structure, movement. The story, characters, lines, voice and music are new, because the old ones belong
 to someone. Meet the agents and see how it measures in **[Clone a format](docs/CLONE_A_FORMAT.md)**.
 
+## ✍️ Or write an original story, with no reference
+
+**You do not need a video to start from.** Open this folder in Claude Code and ask for a story. If you have no idea yet, it offers three
+strange rules and you choose one:
+
+> *Make a sad story with a funny start. I have no idea what about.*
+
+It writes a story of 25 to 60 seconds: the rule, how people live with it, and the moment it turns on the narrator. Then it plans the shots,
+shows you the script and two frames of each shot, and renders only after your yes. The three stories below are original.
+More in [Make your own story](#-make-your-own-story-with-claude-opus-56).
+
 ### Made with this engine
 
 | **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |

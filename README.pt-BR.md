@@ -57,6 +57,17 @@ claude
 O que se clona é o **formato**: ritmo, estrutura, movimento. História, personagens, falas, voz e música são novos, porque os antigos têm
 dono. Conheça os agentes e as medições em **[Clone a format](docs/CLONE_A_FORMAT.md)** (em inglês).
 
+## ✍️ Ou crie uma história original, sem referência
+
+**Você não precisa de um vídeo para começar.** Abra esta pasta no Claude Code e peça uma história. Se ainda não tiver ideia, ele oferece três
+regras estranhas e você escolhe uma:
+
+> *Faça uma história triste que comece engraçada. Não tenho ideia do tema.*
+
+Ele escreve uma história de 25 a 60 segundos: a regra, como as pessoas vivem com ela e a hora em que ela se volta contra o narrador. Depois
+planeja os planos, mostra o roteiro e dois quadros de cada um, e só renderiza depois do seu sim. As três histórias abaixo são originais.
+Mais em [Faça a sua história](#faça-a-sua-história).
+
 ### Feitos com este motor
 
 | **A mala do segredo** | **Lost things float** (inglês) | **Every lie makes you shorter** (inglês) |
