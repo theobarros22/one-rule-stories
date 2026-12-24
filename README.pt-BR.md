@@ -57,6 +57,13 @@ claude
 O que se clona é o **formato**: ritmo, estrutura, movimento. História, personagens, falas, voz e música são novos, porque os antigos têm
 dono. Conheça os agentes e as medições em **[Clone a format](docs/CLONE_A_FORMAT.md)** (em inglês).
 
+### 📸 Diferencial em Construção na Skill: Transforme Você, Família, Amigos e Pets em Personagens (`Foto → Personagem`)
+
+Um dos grandes diferenciais planejados para o fluxo interativo da skill do estúdio: logo ao rodar a skill, o agente vai perguntar se você deseja **se transformar em personagem** (ou incluir **familiares, amigos e até o seu cachorro/pet**) na historinha:
+
+- **Basta enviar uma foto de referência:** mande uma foto sua, da família, de amigos ou do seu pet, escolha o estilo de personagem disponível no repositório e a skill adapta os traços marcantes (cabelo, óculos, barba, roupas, características do pet) em um personagem pronto para estrelar as suas fichas (`shot sheets`).
+- **Privacidade 100% local:** suas fotos pessoais ficam exclusivamente no seu computador durante a criação do personagem e nunca vão para repositórios públicos no Git.
+
 ### Feitos com este motor
 
 | **A mala do segredo** | **Lost things float** (inglês) | **Every lie makes you shorter** (inglês) |

@@ -57,6 +57,13 @@ claude
 It clones the **format**: rhythm, structure, movement. The story, characters, lines, voice and music are new, because the old ones belong
 to someone. Meet the agents and see how it measures in **[Clone a format](docs/CLONE_A_FORMAT.md)**.
 
+### 📸 Coming in the Studio Skill: Turn Yourself, Family, Friends & Pets into Characters (`Photo → Cast`)
+
+A signature differentiator planned for the interactive studio skill: whenever you launch the workflow, the agent will ask whether you want to **turn yourself — or your family, friends, or pet — into a character in the story**:
+
+- **Just share a reference photo:** send a photo of yourself, a family member, a friend, or your dog, pick any character style available in the repository, and the skill maps key visual traits (hair, glasses, beard, outfit, pet markings) into a reusable cast member for your shot sheets.
+- **100% local privacy:** your personal reference photos stay strictly on your own computer during character creation and never leave your machine or enter public Git repositories.
+
 ### Made with this engine
 
 | **Lost things float** | **Every lie makes you shorter** | **A mala do segredo** (Portuguese) |
