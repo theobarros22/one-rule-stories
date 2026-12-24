@@ -235,10 +235,29 @@ With your own recording, `align` finds the words:
 ./story render sheet.json video.mp4 --voice voice.mp3 --words words.json --music song.mp3
 ```
 
+## Planned: become a character in the story
+
+**This does not work yet.** It is the next thing we want the Claude Code skill to do, and this is how it should feel:
+
+1. You ask for a story, and the skill asks: *do you want to be a character in it?*
+2. You send a photo. It can be you, your family, a friend or your dog.
+3. You choose one of the styles this repository has. Today there is one, the painted stickman, and more can come.
+4. It draws a character with your hair, glasses, clothes or fur, and shows it to you. It joins the cast only after your yes.
+
+Two rules come with it:
+
+- **The photo is only a reference.** It never goes into the repository or the video. Your AI assistant has to look at it, so its privacy
+  terms apply to the photo.
+- **Ask first.** For a photo of someone else, you need that person's permission. For a child, you need a parent's or guardian's.
+
+What is missing in the engine: a way to add your own hair, skin tone and clothes to a character, and a body for animals. If you want to
+build one of these with us, [start here](CONTRIBUTING.md).
+
 ## What it cannot do yet
 
 - Five characters and four worlds. Only the street has a real night.
 - No 3D rooms, fabric textures or detailed props. The worlds are painted.
+- No characters made from photos. [It is planned](#planned-become-a-character-in-the-story).
 - No lip sync. Characters act with face and body while a narrator speaks.
 - Setup and a short render are tested on Linux, macOS and Windows at every change, on machines without a real graphics card.
   The whole README was also followed on a Windows laptop with an RTX 3050. Reports from other cards are welcome.

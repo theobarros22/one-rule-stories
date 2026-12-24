@@ -210,10 +210,29 @@ download de 200 MB:
 Com a sua própria gravação, o `align` acha o tempo das palavras só em inglês. Em português, passe em `--words` o arquivo de tempos da sua
 ferramenta de voz: `[{"text": "Nesta", "start": 0.0, "end": 0.3}, ...]`.
 
+## Planejado: vire personagem da história
+
+**Isto ainda não funciona.** É o próximo passo que queremos dar na skill do Claude Code, e a ideia é ser assim:
+
+1. Você pede uma história, e a skill pergunta: *quer ser um personagem dela?*
+2. Você manda uma foto. Pode ser sua, da família, de um amigo ou do seu cachorro.
+3. Você escolhe um dos estilos que este repositório tem. Hoje existe um, o bonequinho pintado, e outros podem vir.
+4. A skill desenha um personagem com o seu cabelo, óculos, roupa ou pelo, e mostra para você. Ele só entra no elenco depois do seu sim.
+
+Duas regras vêm junto:
+
+- **A foto é só referência.** Ela nunca vai para o repositório nem para o vídeo. O seu assistente de IA precisa olhar a foto, então valem
+  para ela os termos de privacidade dele.
+- **Peça antes.** Foto de outra pessoa precisa da autorização dela. Foto de criança precisa da autorização do pai, da mãe ou do responsável.
+
+O que falta no motor: um jeito de dar cabelo, tom de pele e roupa próprios a um personagem, e um corpo para animais. Se quiser construir uma
+dessas partes com a gente, [comece por aqui](CONTRIBUTING.md) (em inglês).
+
 ## O que ainda não faz
 
 - São cinco personagens e quatro cenários. Só a rua tem noite de verdade.
 - Não há cômodos em 3D, textura de tecido nem objetos detalhados. Os cenários são pintados.
+- Não cria personagem a partir de foto. [Está planejado](#planejado-vire-personagem-da-história).
 - Não há sincronia labial. Os personagens atuam com rosto e corpo enquanto um narrador fala.
 - A instalação e um render curto são testados em Linux, macOS e Windows a cada mudança, em máquinas sem placa de vídeo dedicada.
   O README inteiro também foi seguido num notebook Windows com RTX 3050. Relatos de outras placas são bem-vindos.
