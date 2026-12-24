@@ -70,9 +70,9 @@ Mais em [Faça a sua história](#faça-a-sua-história).
 
 ### 📸 Diferencial em Construção na Skill: Transforme Você, Família, Amigos e Pets em Personagens (`Foto → Personagem`)
 
-Um dos grandes diferenciais planejados para o fluxo interativo da skill do estúdio: logo ao rodar a skill, o agente vai perguntar se você deseja **se transformar em personagem** (ou incluir **familiares, amigos e até o seu cachorro/pet**) na historinha:
+Um dos grandes diferenciais planejados para o fluxo interativo da skill do estúdio: logo ao rodar a skill, o agente vai perguntar se você deseja **se transformar em personagem** (ou incluir **familiares, amigos e até o seu cachorro/pet**) na historinha. **Isso ainda não funciona.** [Veja o plano](#planejado-vire-personagem-da-história):
 
-- **Basta enviar uma foto de referência:** mande uma foto sua, da família, de amigos ou do seu pet, escolha o estilo de personagem disponível no repositório e a skill adapta os traços marcantes (cabelo, óculos, barba, roupas, características do pet) em um personagem pronto para estrelar as suas fichas (`shot sheets`).
+- **Vai bastar uma foto de referência:** você vai mandar uma foto sua, da família, de amigos ou do seu pet, escolher o estilo de personagem disponível no repositório e a skill vai adaptar os traços marcantes (cabelo, óculos, barba, roupas, características do pet) em um personagem pronto para estrelar as suas fichas (`shot sheets`).
 - **A sua foto não entra no Git nem no vídeo.** Ela serve só de referência. O seu assistente de IA precisa olhar para ela, então os termos de privacidade dele valem para a foto.
 
 ### Feitos com este motor
@@ -92,11 +92,13 @@ propositalmente a **versão base aberta e funcional**, para você rodar de graç
 
 | Recurso | Incluído no `one-rule-stories` (Base Aberta Gratuita) | Desenvolva a Partir Daqui (Sua Própria Evolução) |
 | :--- | :---: | :--- |
-| **Shot Sheet → Vídeo Full HD 9:16 (`R$ 0` de API)** | ✅ Incluído | Expanda com novas câmeras, transições e iluminação |
-| **5 Personagens Base + 4 Cenários Pintados** | ✅ Incluído | Crie personagens próprios (`Foto → Personagem`), roupas e cenários 3D |
+| **Shot Sheet → Vídeo Full HD 9:16 (`R$ 0` para renderizar)** | ✅ Incluído | Expanda com novas câmeras, transições e iluminação |
+| **5 Personagens Base + 4 Cenários Pintados** | ✅ Incluído | Crie personagens próprios (`Foto → Personagem` está planejado), roupas e cenários 3D |
 | **Equipe de 8 Agentes Claude Code (`/clone-format` e Original)** | ✅ Incluído | Personalize prompts, vozes e regras de estilo do seu canal |
 | **Aprovação antes do Render + Cache por Plano** | ✅ Incluído | Adicione seus próprios testes automáticos de qualidade visual/áudio |
 | **Sincronia de Voz, Legendas e Mix `-14 LUFS`** | ✅ Incluído | Integre sua biblioteca de SFX, trilhas e publicador multicanal |
+
+A última coluna não está neste código. São ideias para você construir. Renderizar é de graça, mas escrever com o Claude usa o seu próprio plano do Claude.
 
 ### O que melhorou
 

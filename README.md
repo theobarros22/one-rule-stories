@@ -70,9 +70,9 @@ More in [Make your own story](#-make-your-own-story-with-claude-opus-56).
 
 ### 📸 Coming in the Studio Skill: Turn Yourself, Family, Friends & Pets into Characters (`Photo → Cast`)
 
-A signature differentiator planned for the interactive studio skill: whenever you launch the workflow, the agent will ask whether you want to **turn yourself — or your family, friends, or pet — into a character in the story**:
+A signature differentiator planned for the interactive studio skill: whenever you launch the workflow, the agent will ask whether you want to **turn yourself — or your family, friends, or pet — into a character in the story**. **This does not work yet.** [See the plan](#planned-become-a-character-in-the-story):
 
-- **Just share a reference photo:** send a photo of yourself, a family member, a friend, or your dog, pick any character style available in the repository, and the skill maps key visual traits (hair, glasses, beard, outfit, pet markings) into a reusable cast member for your shot sheets.
+- **A reference photo will be enough:** you will send a photo of yourself, a family member, a friend, or your dog, pick any character style available in the repository, and the skill will map key visual traits (hair, glasses, beard, outfit, pet markings) into a reusable cast member for your shot sheets.
 - **Your photo stays out of Git and out of the video.** It is only a reference. Your AI assistant has to look at it, so its privacy terms apply to the photo.
 
 ### Made with this engine
@@ -91,11 +91,13 @@ in 3D, fabric, food and new faces. **That private studio engine is not in this r
 
 | Capability | Included in `one-rule-stories` (Free Open Base) | Build & Extend From Here (Your Own Evolution) |
 | :--- | :---: | :--- |
-| **Shot Sheet → Full HD 9:16 Video (`$0` API cost)** | ✅ Included | Extend with custom camera rigs, transitions & lenses |
-| **5 Starter Characters + 4 Painted Worlds** | ✅ Included | Plug in custom characters (`Photo → Cast`), outfits & 3D sets |
+| **Shot Sheet → Full HD 9:16 Video (`$0` to render)** | ✅ Included | Extend with custom camera rigs, transitions & lenses |
+| **5 Starter Characters + 4 Painted Worlds** | ✅ Included | Plug in custom characters (`Photo → Cast` is planned), outfits & 3D sets |
 | **8-Agent Claude Code Workflow (`/clone-format` & Original)** | ✅ Included | Customize agent prompts, voices & brand style rules |
 | **Pre-Render Approval Gate + Shot Cache** | ✅ Included | Add your own automated visual/audio QA checks |
 | **Word-Level Timing, Captions & `-14 LUFS` Mix** | ✅ Included | Integrate your own SFX library, music & multi-channel publisher |
+
+The last column is not in this code. Those are ideas for you to build. Rendering is free, but writing with Claude uses your own Claude plan.
 
 ### What got better
 
