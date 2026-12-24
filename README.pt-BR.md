@@ -83,12 +83,20 @@ Um dos grandes diferenciais planejados para o fluxo interativo da skill do estú
 
 Histórias originais, com narração. Clique em uma para assistir em Full HD. As fichas estão em [`examples/`](examples), para você refazer.
 
-### Se você veio do nosso vídeo de evolução
+### Se você veio do nosso vídeo de evolução (Base Aberta vs. Estúdio Privado)
 
 As primeiras cenas à esquerda, com o jardim e a rua pintados, mostram **o estilo que este repositório faz**: os cinco personagens e os quatro
-cenários pintados das três histórias acima. Os cômodos à esquerda e tudo o que está à direita vêm do motor do nosso estúdio, com cenários
-construídos em 3D, tecido, comida e rostos novos. **Esse motor não está neste repositório**, então este código não entrega aquele visual. Aqui
-você tem um motor pequeno e gratuito, que leva uma história da ficha ao vídeo pronto no seu computador.
+cenários pintados das três histórias acima. Os cômodos à esquerda e tudo o que está à direita vêm do motor privado do nosso estúdio, com cenários
+construídos em 3D, tecido, comida e rostos novos. **Esse motor completo do estúdio não está neste repositório** — aqui compartilhamos
+propositalmente a **versão base aberta e funcional**, para você rodar de graça e desenvolver suas próprias evoluções a partir dela:
+
+| Recurso | Incluído no `one-rule-stories` (Base Aberta Gratuita) | Desenvolva a Partir Daqui (Sua Própria Evolução) |
+| :--- | :---: | :--- |
+| **Shot Sheet → Vídeo Full HD 9:16 (`R$ 0` de API)** | ✅ Incluído | Expanda com novas câmeras, transições e iluminação |
+| **5 Personagens Base + 4 Cenários Pintados** | ✅ Incluído | Crie personagens próprios (`Foto → Personagem`), roupas e cenários 3D |
+| **Equipe de 8 Agentes Claude Code (`/clone-format` e Original)** | ✅ Incluído | Personalize prompts, vozes e regras de estilo do seu canal |
+| **Aprovação antes do Render + Cache por Plano** | ✅ Incluído | Adicione seus próprios testes automáticos de qualidade visual/áudio |
+| **Sincronia de Voz, Legendas e Mix `-14 LUFS`** | ✅ Incluído | Integre sua biblioteca de SFX, trilhas e publicador multicanal |
 
 ### O que melhorou
 

@@ -83,12 +83,19 @@ A signature differentiator planned for the interactive studio skill: whenever yo
 
 Original stories, with narration. Click one to watch it in full HD. The sheets are in [`examples/`](examples), so you can make them again.
 
-### If you came from our evolution video
+### If you came from our evolution video (Open Base vs. Private Studio)
 
 The first scenes on the left, with the painted garden and street, show **the style this repository makes**: the five characters and four
-painted worlds in the three stories above. The rooms on the left and everything on the right come from our own studio engine, with sets built
-in 3D, fabric, food and new faces. **That engine is not in this repository**, so you will not get that look from this code. What you get here
-is a small, free engine that takes a story from a sheet to a finished video on your computer.
+painted worlds in the three stories above. The rooms on the left and everything on the right come from our own private studio engine, with sets built
+in 3D, fabric, food and new faces. **That private studio engine is not in this repository** — we intentionally share the **clean open-source base engine** here so you have a complete, working foundation to run, learn, and build your own extensions on top of it:
+
+| Capability | Included in `one-rule-stories` (Free Open Base) | Build & Extend From Here (Your Own Evolution) |
+| :--- | :---: | :--- |
+| **Shot Sheet → Full HD 9:16 Video (`$0` API cost)** | ✅ Included | Extend with custom camera rigs, transitions & lenses |
+| **5 Starter Characters + 4 Painted Worlds** | ✅ Included | Plug in custom characters (`Photo → Cast`), outfits & 3D sets |
+| **8-Agent Claude Code Workflow (`/clone-format` & Original)** | ✅ Included | Customize agent prompts, voices & brand style rules |
+| **Pre-Render Approval Gate + Shot Cache** | ✅ Included | Add your own automated visual/audio QA checks |
+| **Word-Level Timing, Captions & `-14 LUFS` Mix** | ✅ Included | Integrate your own SFX library, music & multi-channel publisher |
 
 ### What got better
 
