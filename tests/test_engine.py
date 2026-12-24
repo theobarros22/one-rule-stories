@@ -12,7 +12,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from onerule import pack, render, rig, scene, sheet as sh, sound, study, voice
+from onerule import library, pack, render, rig, scene, sheet as sh, sound, study, voice
+from onerule.paths import STUDIO
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = sorted(ROOT.glob("examples/*/sheet.json"))
@@ -21,6 +22,13 @@ RIGHT = [1.0, 0.0, 0.0]
 
 def value(x, t):
     return x if isinstance(x, (int, float, list)) else 0.0
+
+
+class Library(unittest.TestCase):
+    @unittest.skipUnless((STUDIO / "src").is_dir(), "needs ./setup.sh")
+    def test_every_change_to_upstream_still_applies(self):
+        for name, old, _, times in library.CHANGES:
+            self.assertGreaterEqual((STUDIO / "src" / name).read_text(encoding="utf-8").count(old), times, name)
 
 
 class Skeleton(unittest.TestCase):
@@ -55,6 +63,22 @@ class Skeleton(unittest.TestCase):
                         checked += 1
             self.assertGreater(checked, 3)
 
+
+    def test_starts_and_stops_without_a_jump(self):
+        for who in ("edd", "fay"):
+            for action, way in ((a, w) for a in ("walk", "run", "flee") for w in (1, -1)):
+                o = dict(rig=who, action=action, start=[0, 0], end=[1.2 * way, 0], t0=1.0, t1=2.0, waits=True)
+                self.assertEqual(rig.pose(o, 0.0, RIGHT, value)[0], 0.0)  # it waits where it starts
+                legs = rig.leg_scale(who)
+                for i in range(25, 75):
+                    a, b = (rig.pose(o, t / 30, RIGHT, value) for t in (i - 1, i))
+                    for joint in range(16):
+                        moved = math.dist(a[3 * joint:3 * joint + 3], b[3 * joint:3 * joint + 3])
+                        self.assertLess(moved, 0.25, f"{who} {action} joint {joint} at frame {i}")
+                    for name, pair in rig.bone_lengths(b).items():
+                        want = {"thigh": .36 * legs, "shin": .36 * legs, "upper_arm": .27, "forearm": .25}[name]
+                        for got in pair:
+                            self.assertAlmostEqual(got, want, places=4, msg=f"{who} {action} {name} at frame {i}")
 
     def test_a_fall_ends_on_the_ground(self):
         for who in ("edd", "fay"):

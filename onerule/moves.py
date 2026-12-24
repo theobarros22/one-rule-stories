@@ -128,7 +128,8 @@ def travel_on_foot(s, who, model, a, b, expression, action, size=1.0, begin=0.0,
     gaze = 0.0
     if look:
         side, gaze = s.look(a, look)
-    s.rig(who, model, expression, size, side, gaze, action=action, start=a[:2], end=b[:2], t0=t0, t1=t1)
+    s.rig(who, model, expression, size, side, gaze, action=action, start=a[:2], end=b[:2], t0=t0, t1=t1,
+          **({"waits": True} if begin else {}))
     return s.stage.track(f"{s.id}_{who}", lin(t0, a, t1, b))
 
 

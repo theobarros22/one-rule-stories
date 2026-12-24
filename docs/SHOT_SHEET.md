@@ -40,7 +40,7 @@ Emotions: `neutral`, `happy`, `tender`, `laughing`, `proud`, `sad`, `crying`, `w
 | `does` | Needs | Also accepts |
 |---|---|---|
 | `stand` (default) | `at` | `reach` |
-| `walk`, `run`, `flee` | `from`, `to` | `begin`, `end` in seconds. `flee` is a scared run: high knees, arms flailing |
+| `walk`, `run`, `flee` | `from`, `to` | `begin`, `end` in seconds: stands still before and after. `flee` is a scared run: high knees, arms flailing |
 | `fall` | `at` | `facing` (where the feet shoot to), `begin`. Slips and lands sitting, in 0.9 s |
 | `sit` | `at` | `facing`, `change` (`sit` or `stand`), `begin`, `bench` |
 | `float` | `at` | `lift` in metres, one number or `[start, end]`, `begin`, `reach` |

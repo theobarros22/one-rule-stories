@@ -8,6 +8,7 @@ Thank you to its contributors: without that renderer this project would not exis
 
 - `setup.sh` downloads it from the original repository at a fixed commit. It is not copied into this one.
   When the native library is built, `onerule/library.py` makes a local copy with one line changed, so that small balls look round.
+- `onerule/library.py` changes a few lines in the copy it compiles; each change says why.
 - `onerule/native/rig.h` contains code adapted from it: `fayHead` is based on `gardenerHead` in `straw.h`,
   and `rigShot` follows the drawing order of `hero` in `actors.h`.
 - The pictures shown in this repository were rendered with its characters and worlds.

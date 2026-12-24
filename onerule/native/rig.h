@@ -186,11 +186,13 @@ PUB void rigShot(int role,const char* faceC,float* p){
   if(girl||kit||strong)tailored(who,hip,neck,axis,n,size,chest,pelvis);
   else sprite("cast_"+who+"body",lerp(hip,neck,.48f)+n*(.018f*size),u,Z,(strong?1.003f:.862f)*size,(girl?.843f:.809f)*size,-lean);
   // Arms: shoulder, elbow and hand arrive already solved.
+  body.set(hip,neck,axis,n,size,strong,girl||kit||strong);
   for(int k=0;k<2;k++){
     F side=k?1.f:-1.f;
     penJoint(P(10+k),P(12+k),P(14+k),w,ink,u*side,.97f,side*2);
-    orb(P(14+k),w*1.57f,ink);
+    orb(body.clear(P(14+k),w*1.57f),w*1.57f,ink);
   }
+  body.on=false;
   // Head: same attachment as hero(), starting from the neck.
   F angle=-lean*.59f+tilt;
   V head=neck+size*(Z*(.288f*cosf(lean*.81f))+u*(.30f*sinf(lean*.81f)));

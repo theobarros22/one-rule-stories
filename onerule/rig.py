@@ -20,6 +20,7 @@ STAND_HIP = 0.69
 SIT_HIP = 0.40
 SIT_BACK = 0.30
 FALL_SECONDS = 0.9
+SETTLE = 0.3  # seconds between standing still and walking, and back
 HEAD_DELAY = 0.15  # the eyes arrive first, then the head and the chest
 Z = [0.0, 0.0, 1.0]
 
@@ -147,8 +148,44 @@ def seat(who, at, forward, size, height):
     return [x, y, height(at[1]) + SIT_HIP * size * (1 + (leg_scale(who) - 1) * 0.5)]
 
 
+def between(a, b, f, who, size):
+    """From pose a to pose b. Knees and elbows are solved again, so no bone changes length, and a foot that has to move takes a small step."""
+    p, q = ([flat[3 * i:3 * i + 3] for i in range(16)] for flat in (a, b))
+    m = [lerp(u, v, f) for u, v in zip(p, q)]
+    m[1] = add(m[0], mul(norm(sub(m[1], m[0])), torso(who) * size))
+    for k in (0, 1):
+        up = mul(Z, min(0.07 * size, 0.35 * math.dist(p[6 + k], q[6 + k])) * math.sin(math.pi * f))
+        m[6 + k], m[8 + k] = add(m[6 + k], up), add(m[8 + k], up)
+    legs = leg_scale(who)
+    for root, joint, tip, upper, lower in ((2, 4, 6, THIGH * legs, SHIN * legs), (10, 12, 14, UPPER_ARM, FOREARM)):
+        for k in (0, 1):
+            bend = lerp(*(norm(sub(v[joint + k], lerp(v[root + k], v[tip + k], 0.5))) for v in (p, q)), f)
+            m[joint + k], end = two_bone(m[root + k], m[tip + k], upper * size, lower * size, bend)
+            if tip == 6:
+                m[8 + k] = add(m[8 + k], sub(end, m[6 + k]))
+            m[tip + k] = end
+    return [c for v in m for c in v] + b[48:]
+
+
 def pose(o, t, right, value):
-    """54 floats for rigShot(). right = screen-right on the ground; value(x, t) samples a keyed channel."""
+    """54 floats for rigShot(). Whoever walks or runs stands still after 't1' (and before 't0', if it 'waits')
+    and eases in and out of it."""
+    if o.get("action") in GAITS:
+        still = {k: v for k, v in o.items() if k != "action"}
+        if o.get("waits") and t < o["t0"] + SETTLE:
+            f = ease(0, SETTLE, t - o["t0"])
+            if f == 0:
+                return _pose(still, t, right, value)
+            return between(_pose(still, t, right, value), _pose(o, t, right, value), f, o["rig"], o.get("size", 1.0))
+        if o["t1"] <= t < o["t1"] + SETTLE:
+            f = 1 - (1 - (t - o["t1"]) / SETTLE) ** 2.2  # arrives fast, then brakes
+            last = _pose(o, o["t1"] - 1e-3, right, value)
+            return between(last, _pose(o, t, right, value), f, o["rig"], o.get("size", 1.0))
+    return _pose(o, t, right, value)
+
+
+def _pose(o, t, right, value):
+    """right = screen-right on the ground; value(x, t) samples a keyed channel."""
     who, s, action = o["rig"], o.get("size", 1.0), o.get("action", "stand")
     legs, camera = leg_scale(who), cross(right, Z)
     t0 = o.get("t0", 0.0)
@@ -164,6 +201,8 @@ def pose(o, t, right, value):
     else:
         height = ground_height(o.get("ground"))
         x, y = o["end"] if action in GAITS else o["start"]
+        if "end" in o:  # knees keep bending the way the person walks
+            forward = norm([o["end"][0] - o["start"][0], o["end"][1] - o["start"][1], 0.0])
         floor = height(y)
         lift = value(o.get("lift", 0.0), t)
         dangle = ease(0.0, 0.25, lift)
@@ -221,8 +260,10 @@ def pose(o, t, right, value):
                    mul(Z, 0.16 * dangle * s))
         pole = add(mul(forward, -1.0), mul(Z, -0.4))
         if arm.get("open"):
-            goal = add(goal, mul(right, side * arm["open"] * s), mul(Z, 0.22 * s * swing[k]))
-            pole = add(pole, mul(right, side * 1.2))
+            out = side * (1 if dot(forward, right) >= 0 else -1)  # up on the way out, down on the way in: the hand never crosses the shoulder
+            goal = add(goal, mul(right, side * arm["open"] * s), mul(Z, 0.22 * s * swing[k] * out))
+            # The arm sweeps through every direction of the screen. A pole in that plane made the elbow change side in one frame.
+            pole = add(mul(forward, -0.5), mul(Z, -0.8), mul(camera, 0.9))
         if action == "fall":  # the arms fly up, then catch the ground behind the body
             thrown = add(shoulder, mul(right, side * 0.30 * s), mul(Z, 0.34 * s))
             caught = add(hips, mul(forward, -0.30 * s), mul(right, side * 0.06 * s), mul(camera, side * 0.14 * s))

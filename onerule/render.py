@@ -216,7 +216,7 @@ def film(project, out, cache, short=1080, aa=1):
     doc = json.loads((project / "shots.json").read_text(encoding="utf-8"))
     meta = json.loads((project / "project.json").read_text(encoding="utf-8"))
     cues = json.loads((project / "captions.json").read_text(encoding="utf-8"))
-    code = digest([(HERE / n).read_text(encoding="utf-8") for n in ("rig.py", "render.py", "library.py", "native/rig.h")]
+    code = digest([(HERE / n).read_text(encoding="utf-8") for n in ("rig.py", "render.py", "library.py", "native/rig.h", "native/body.h")]
                   + [(STUDIO / "studio.py").read_text(encoding="utf-8")])
     cuts = [round(s["start"] * FPS) for s in doc["shots"]] + [round(meta["duration"] * FPS)]
     cache.mkdir(parents=True, exist_ok=True)
